@@ -10,8 +10,8 @@ ends: the drawn poly of every file inside the rectangle is rasterised at 1 px an
 centre lines; each centre line's end where the poly is at most 30 px wide is a "poly end". Each is
 classed by what is drawn at it:
 
-    pad     a metal contact (C) within 14 px of the end
-    tie     a buried contact (B) within 14 px
+    pad     a metal contact (C) within 14 px of the end, on the end's poly
+    tie     a buried contact (B) within 14 px, on the end's poly
     gate    a drawn diffusion within 14 px: the end is the overhang of a gate that is drawn (with
             --all: the diffusion's distance and whether the end's own poly item crosses it)
     edge    the end lies within 3 px of the rectangle's edge (the poly goes on outside)
@@ -83,9 +83,16 @@ def ends(a):
             continue
         # walk the centre line 12 px in from the end: the tip itself sits in the end's corner
         pt = Point(X, Y)
-        if near('C', pt, 14 + dist[yy, xx]):
+        ps = [it for it in by['P'] if it.geom.buffer(1).contains(pt)]
+        # a contact or a box counts only if it lies on poly that touches the end's own poly item
+        # (a rail's contact 25 px from a gate row's end is not that row's pad: review round 8)
+        own = [q for q in by['P'] if any(q.geom.intersects(p.geom) for p in ps)]
+
+        def onpoly(L):
+            return [c for c in near(L, pt, 14 + dist[yy, xx]) if any(c.geom.intersects(q.geom) for q in own)]
+        if onpoly('C'):
             k = 'pad'
-        elif near('B', pt, 14 + dist[yy, xx]):
+        elif onpoly('B'):
             k = 'tie'
         elif near('D', pt, 14 + dist[yy, xx]):
             k = 'gate'
@@ -93,7 +100,6 @@ def ends(a):
             k = 'edge'
         else:
             k = 'free'
-        ps = [it for it in by['P'] if it.geom.buffer(1).contains(pt)]
         ms = []
         for m in near('M', pt, a.near + dist[yy, xx]):
             w = 2 * m.geom.area / max(m.geom.length, 1)

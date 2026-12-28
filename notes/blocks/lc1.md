@@ -21,7 +21,8 @@ extraction (`lc2`'s cell copy carries the thin metal on).
 `rst_c`'s pad (5583,7519) (the metal from the west and the branch north are both on it) and `eof`'s pad
 (5537,7561) (its metal leaves west; `ral_stb`'s arm east of it is a separate metal, 10 px of open poly between):
 both as drawn. R94: no drawn poly of the strip ends over field without a pad, a tie or a gate at its end
-(`tools/lc1_r94.py`), and the three gate ends beside thin metals are overhangs of drawn gates.
+(`tools/lc1_r94.py`: pad 18, tie 18, gate 17, free 0), and the three gate ends beside thin metals are overhangs
+of drawn gates. Review round 8: no findings that change a connection.
 
 **Run 5 re-read every gate and diffusion of the file that lies in the open (no metal above) in the two chip-2
 shots (R16; "Run 5")**: the column had been calibrated "in the open" with `tools/classmap.py --open` in 2026-11.
@@ -563,13 +564,15 @@ gate), or nothing (free), and lists each free end with the thin metals (mean wid
 A free end beside a thin metal is trap 47's suspect.
 
 `.venv/bin/python tools/lc1_r94.py ends 4400 6350 6450 8067 --all` (the whole strip and the band above it, every
-file): **pad 22, tie 18, gate 13, free 0.** No drawn poly of the strip ends over field without a contact, a tie or
+file): **pad 18, tie 18, gate 17, free 0** (as corrected after review round 8: a contact or a box now counts only
+when it lies on the end's own poly; the first version gave pad 22, gate 13, with four gate overhangs classed
+"pad" for a rail's contact 24-25 px away). No drawn poly of the strip ends over field without a contact, a tie or
 a gate at its end. (The tool does find free ends where there are some: `ends 6250 2500 7100 4450` lists
 (7020,3987), a poly of `trace/tc1.txt` line 377 that ends under the thin metal of line 811: not this package's;
 in the handoff as a lead for R94 at `tc1`.)
 
-Each of the 13 gate ends is the overhang of a gate its own poly makes on a drawn diffusion 2-14 px from the end
-(the tool prints the diffusion and "crossed by this poly" for all 13). Three have a thin metal within 30 px, all in
+Each of the 17 gate ends is the overhang of a gate its own poly makes on a drawn diffusion 0-14 px from the end
+(the tool prints the diffusion and "crossed by this poly" for all 17). Three have a thin metal within 30 px, all in
 latch D's upper unit (the copy of `tl1_ub`), and were read with `tools/lc1_r94.py cut` down the metal:
 
 | End | Thin metal | Reading |
@@ -948,6 +951,47 @@ wiring east of x 5110; gate 1's tie under the arm; `tools/unsure.py` (the file h
 No change to `trace/lc1.txt` after the round.
 
 Round 7 (at 0195a6e2): no findings.
+
+### Round 8: full review of the batch of run 6 (2026-12-28 16:05 +0000)
+
+One fresh reviewer (Claude Fable 5.2), commit 4ead6601, images in `cache/scratch/lc1/review-8/`. **The
+coordinating session started the reviewer from the tracer's brief** (`cache/scratch/lc1/brief-8.md`, passed
+verbatim) and sent its report back unedited: the tracing agent of this run had no Agent tool. Pieces: R11 at
+`rst_c`'s pad (5583,7519); R11 at `eof`'s pad (5537,7561); R94 for the strip. Told to suspect: the north metal at
+the first pad (19-21 px of dark with a half-bright sliver: ground or poly, so that the metal ends short?) and
+whether either metal only grazes it; whether the arm east of the second pad is on it after all (the 10 px read
+as open poly from colour), whether its metal leaves only west, the notch (5492-5506, 7552-7568) and the corner
+(5476-5488, 7562-7568) as contacts; for R94 the tool's limits (an end classed by geometry of something else, a
+row crossing a hidden strip just before a pad or tie, wide shapes and overlapped ends) and the region's thin
+metals.
+
+What it checked, at 4x in two to four shots and by measurement: piece 1 (`p1_metal.png`, `p1_clean.png`; `px.py`
+col 5584, row 7488, col 5552, row 7520): the north metal x 5576-5588 and the west metal y 7514-7528 each arrive
+head-on, the clean shot protected pink unbroken from each body to the hole, the sliver y 7504-7506 salmon there
+(the pad's poly inside the ring, not ground); south, green ground y 7544-7550; east, orange open poly x 5602-5612,
+then the crossing metal x 5618-5632 with no hole under it. Piece 2 (`p2_strip.png`, four shots; `px.py` rows
+7555, 7562, 7569; `textmap.py 5462 7544 5522 7580 2 --acid`): x 5558-5568 orange in both chips (blue 52-61 and
+38-47), like the control east of `rst_c`'s pad, no ghost there in chip 2's stripped shot, the arm's own end line
+at x 5570-5572; the metal leaves west only; the notch (chip 2 only, no ring, the wedge open northward) and the
+corner (full-bright, no ring, clean pink) are not contacts. Piece 3: its own enumeration of the centre lines'
+ends (140, wide ones included) finds none without a contact, a tie or a drawn diffusion; the three listed ends
+by `px.py row 7878`, `7921`, `7999` and `x6103.png` (bare ground x 5988-6010 and 5986-6008; uniform tan under the
+rail west of (6087,7999), col 6050); `lc1_r94.py cut v` along x 5473, 5516, 5560, 5974, 6103, 5083, 6213, 6255,
+6297: no tan-flanked or channel-bright row but the drawn gates; unit u7900's two L gates separate under the thin
+metal x 5756 (`u7900.png`); views at 2.4x with all traces (`L1`-`L3`, `R5440`, `R5690`, `R5940`): nothing undrawn
+seen.
+
+| Finding | Changes a connection? | Outcome |
+|---|---|---|
+| `tools/lc1_r94.py` classed three gate overhangs as "pad" because another feature's contact lies within its radius: (4941,7170), (4931,7691) (west ends of gate rows; the rail's VSS contact 24-25 px off) and (6061,8057) (`lc2`'s copy of `tl1_ua`); all three cross drawn diffusion, with 10-12 px of bare ground beyond the first two; the notes' "13 gate ends" is too few | no (the tool's counts and a sentence; no geometry) | confirmed, and a fourth of the kind found with it, (6024,7734) (gate E1's row, `trace/lc1.txt` line 285). The tool now counts a contact or a box only on the end's own poly: pad 18, tie 18, gate 17, free 0; none of the four has a thin metal within 30 px. "Run 6" corrected |
+
+Not checked by the reviewer: `tools/follow.py` was not re-run; the band y 6350-6900 and the west channel by
+enumeration only, not by views; run 4's ties and thin-metal readings; cell copies beyond these views.
+
+No trace file changed in the run or after the round. `tools/t.sh lc1 sameconn.py 4ead6601`: `connections
+identical`; `.venv/bin/python tools/sameconn.py 4ead6601`: `connections identical`.
+
+Round 8 (at 4ead6601): no findings that change a connection.
 
 ## Not done
 
