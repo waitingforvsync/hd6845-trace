@@ -1027,7 +1027,7 @@ protected over it (about x 9256-9288).
    1's fringed shot (201/179/110); the south one is between in both. Whether the window reaches under them is not
    told apart; nothing depends on it.
 4. **The tab and the capacitor** (`bc2`'s `?D 9245,16922:9262,16942`, `trace/bc2.txt`; not edited, and no equation
-   depends on it). It reads joined: on the tab's rows one bar of 5.8 px lies between the capacitor's body and the
+   depends on it). (**Settled 2026-12-28**, `bc2` run 18: the control is measured, firm; see Corrections at the end.) It reads joined: on the tab's rows one bar of 5.8 px lies between the capacitor's body and the
    bare tab, with no pink (green 1-13 over blue), in the middle of the 29 px gap between the thin metals x 9228 and
    x 9271 (trap 2's gap bar), where the rows north and south have 14 px of dark with pink in it; and in chip 2's
    metal shot the capacitor's bright body runs 3 px further east on the tab's rows (100-110 at x 9252 against 59-67).
@@ -2181,3 +2181,13 @@ Round 15 (at 05a1a85d): no findings that change a connection.
 
 - The first line ("Nothing of this region's logic is traced yet") and Not done ("Everything else ..."): out of date. All is drawn, by `eof`, `bc4` and
   `bc2` run 13 (2026-12-17); the diffusion rectangle "drawn by no package" is `bc2`'s `cap16b` (AMB-076).
+
+## Corrections (coordinator, from the handoffs of 2026-12-28: `bc2` run 18)
+
+- "Run 11", Ambiguity 4 (the tab and `cap16b`; "wants a control"): the control is measured. The same kind of gap over the capacitor's own body, between the
+  metals x 9185 and x 9228, has a bar of 11 px, lowest 48, against 7 px, lowest 57 on the tab's rows, and 15-17 px of dark north and south of the tab. The
+  join is drawn firm in `trace/bc2.txt`.
+- Not done, item 1: the four `?M` of `bc2_e15343` and the tab are read and firm; `eof_w17427` is FIRM. The M rail's east edge and `eof`'s
+  `D 10490,16266:10618,16332` are still open (R102).
+- "Run 7", **T10**: questioned, not changed (re-read item R106). Its diffusion entry has one flank, and `bc2` run 18 kept its twin at (9787,16257) `?` on the
+  same reading. Whether T10 goes back to `?` waits for the owner.

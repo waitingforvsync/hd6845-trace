@@ -700,6 +700,10 @@ Updated 2026-12-22 (`tcw` runs 6 and 7, Tom Seddon, merged 5b56a075, 110591db): 
 output of the field latch, so `tc1_x1_u` = NOT `tcw_o3820`, firm: with the join, `tc1_x1` = NOR(`ras_o0_sel1`, `tcw_o3820`). The second
 driver is real; only the join is in question.
 
+Updated 2026-12-28 (`tc1` run 13, merged 31239bf8): J2 measured, not changed. The poly is in the gap, and the only dark line between it and the pad lies at a
+different x in the metal shots (6980-6982) and in the clean shot (6972-6978), which by trap 32 is one poly. Left `?P` because the join gives `tc1_x1` two
+drivers. Evidence, not a closure.
+
 **Settle by: trace.** J3 re-read in the clean shot (R12), the thin metal x 6968's other ends, the open join `tc1_x1_u`. Re-read item R86.
 
 ## AMB-021: a contact from pin D6's input line to the `d0_out_n` inverter? (2026-11-17)
@@ -1842,7 +1846,7 @@ the chip once its inputs are identified (`eof_w16040`, `lc2_w8907`, `bc2_p15520`
 
 **Settle by: simulate.** The latch on the six-input NOR feeds CUDISP's pipeline; the cursor's timing on a real chip would show a wrong tie.
 
-## AMB-065: `bc2_e15343`'s thin metal x 9552 over boxes and edges, `bc2` to `bc4` (2026-11-27)
+## AMB-065: `bc2_e15343`'s thin metal x 9552 over boxes and edges, `bc2` to `bc4` (2026-11-27)  (resolved 2026-12-28, `bc4` run 12 and `bc2` run 18: one metal, no contact, drawn `M`)
 
 From `bc2` run 11 (the block's Ambiguity 17: four `?M`) and `bc4` run 2 (its Ambiguity 1: six `?M`; Matt Godbolt).
 The cursor-skew decode line `bc2_e15343` (low for R8 bits 7,6 = 0,0) runs on a thin metal x 9552 from the row
@@ -1859,7 +1863,12 @@ the metal's own edge lines run on across what lies beneath; at the sixth, over a
 centre against three uncovered copies (`notes/blocks/bc4.md`, "Run 12"). The line's load is found: `eof_w17427`'s gate (`eof` run 115). Open: `bc2`'s four `?M` alone (`trace/bc2.txt` lines 820-828, over the same builds
 608 px north), by which `eof_w17427` is firm but for this input.
 
-**Settle by: trace.** `bc2`'s four stretches by `bc4` run 12's method. Re-read items R12 and R41. (The label was "simulate" until 2026-12-27.)
+**Resolved 2026-12-28** (proposed by `bc2` run 18, merged 9de9f413; review round 26 saw no break and no pad). `bc2`'s four stretches are drawn `M`: both
+edge lines (x 9542-9543, x 9564-9565) run across each in both metal shots; at the box as wide as the metal the line at x 9542 is apart from the box's own
+at x 9551-9552 and absent from the uncovered mirrored copy; over the upper tie box chip 2 does not show the metal's own lines on the 21 centre rows, and
+the reading rests on chip 1 and the clean shot's protected centre (182/171/130 against 79-95 at uncovered copies); no pad, no contact hole
+(`notes/blocks/bc2.md`, "Run 18", piece B). `eof_w17427` is firm. Limit that stays: a break confined to a box's outline bar (at most 5-10 rows) is not
+excluded by any shot.
 
 ## AMB-066: the tie of `bc4_e17127`'s load (2026-11-27)  (resolved 2026-12-26, `bc4` run 9: tied, as drawn)
 

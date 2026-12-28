@@ -7657,3 +7657,29 @@ bus field shows nothing misplaced.
   whose glossary rows say why both names are kept, as at the last refresh.
 
 **Catch-up for branches in flight**: no package is claimed; a branch that still has the old row label runs `tools/rename.py --catch-up` after merging main.
+
+## 2026-12-28 21:13 UTC  Handoffs applied: lc1, bc2, cdp1, dbus, clock, cdp2, tc1, urch, pads; R25 and R98 done, AMB-065 resolved, R106 new
+
+Run by Matt Godbolt's session on Claude Opus 5.6, under the lock `handoffs`. The session traced and reviewed none of it, but it started the nine tracers and their reviewers (Claude Fable 5.2, one run after
+another, 15:46 to 19:37 UTC) and passed the review reports on unedited. Nine handoffs, one a package, none sent by mistake: `lc1` run 6, `bc2` run 18, `cdp1` run 4, `dbus` run 8, `clock` run 6, `cdp2` run 4, `tc1` run 13,
+`urch` run 3, `pads` run 4. All are re-reads.
+
+**The circuit has not changed.** Against the last pass (dac22aa7) `tools/sameconn.py` lists 12 differences, all of them the refresh's rename eof_w17517 (old name) -> `bc1_dec00_n`; against the refresh's own commit (268fb1a7): connections
+identical. Newly firm: `bc2`'s first cursor latch (`bc2_w16035`, `bc2_p16067`), `bc2_w15915`, `eof_w17427`, `tc1_o4020`. Two transistor sizes are much wrong in copied cells and are put right: the write pass transistor of
+`cdp1_reg` (36/23 is 61/28, eleven copies) and of `cdp2_lat` (36/23 is 64/23, twelve copies).
+
+**Lists.** Done: R25, R98. Narrowed: R11 (`lc1`), R12 (`bc2`), R19 (`cdp1`), R20, R28, R34 (`dbus`), R21 (`clock`; `busc` is left), R22 (`cdp1_reg`, `cdp2`'s latch rows; three places in `cdp2` added), R23, R33 (`tc1`), R24 (`urch`), R35, R41
+(`bc2`), R94 (`lc1`). AMB-065 is resolved as `bc2` run 18 proposes, with its limit (a break confined to a box's outline bar is not excluded). AMB-020 has `tc1` run 13's measurement of J2, as evidence. Corrected: `bc4`'s Ambiguity 4 of run 11
+(`cap16b`'s tab is firm), `eof`'s Ambiguity 233 (the rounded box's frame). `notes/operation.md`: counts, the row of `bc2_e15343` gone, the first cursor latch and `eof_w17427` firm.
+
+**Added by this pass, not a tracer's finding:** R106 as an item (the question is `bc2` run 18's: T10 of `bc4` is firm on the reading that left its twin at (9787,16257) `?`; perhaps `tl3`'s latches A and B too); the Block columns of R19 (`inrow`, `clock`,
+`regs` for "the bottom rows"), R23 (`larr` for the left column), R24 and R33 (a grep of the notes, R33's not checked for what rests on the tool); `t24`/`t20` of `tc1` put with R86.
+
+**Not taken up:** an ambiguity number for the tie (9787,16257), which `bc2` run 18 leaves optional: R106 covers it. **For the owner:** whether T10 goes back to `?` (this pass recommends it); `tools/nextwork.py` does not see that a Block entry
+such as `cdp1_reg` belongs to the waiting prefix `cdp1` (`cdp2` run 4); `tools/railprof.py` has no executable bit; `costs/Claude.json` holds these runs' costs under the container's git name; whether R28 is worth going on with.
+
+**Checked here** in the photographs: one copy each of `cdp1_reg`'s and `cdp2_lat`'s pass transistor (chip 2's metal shot and the clean shot, trace over them): the land runs on east under the gate as redrawn. **Not looked at**: everything else, the
+four stretches of AMB-065 among it; no handoff says that a connection changed.
+
+2,580 nets, 5,421 transistors, 0 errors, 0 warnings; 1,501 of 1,648 equations firm, 46 INPUT?, 101 DEPENDS; 355 uncertain items; 0 names outside the glossary, no former names left. `out/` is rebuilt but for the floor plan, which the
+refresh redrew after its rename and whose inputs have not changed since. Coverage: 0.2 % untraced and in no Queue row.

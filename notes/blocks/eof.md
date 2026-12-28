@@ -14697,7 +14697,7 @@ No port at (8831-8845, 16030) (`eof_w16000`), (8226-8242, 17560) (`eof_w17472`) 
    the same strip shows rings in both metal shots and holes in the clean shot. For it: nothing but that the
    strip passes under the line. Working assumption: no contact, drawn so without `?`. What follows: g6's
    output is not on `ck_a`; it leaves only by its poly to the bus line y 18455-18480.
-233. **g6's tie box, and the bright patch of line B east of it** (run 73, piece `g56`; `clock`'s `B
+233. (Corrected 2026-12-28, `clock` run 6: see Corrections at the end.) **g6's tie box, and the bright patch of line B east of it** (run 73, piece `g56`; `clock`'s `B
    12001,18738:12040,18770` with the poly `P 12003,18742:12060,18770`, left as drawn). Under line B the
    photos show, from west to east: the gate poly's top box (to x 11998), a strip x 12003-12025 that is olive
    in the clean shot with no bright metal over it, a rounded box x 12026-12046 that is tan at y 18754 and
@@ -24596,3 +24596,15 @@ No connection changed. The sentences above are marked where they stand; the evid
   the upper rail, the head of the pad (12650,3550), the four contact boxes under the lower rail.
 - Run 5: the row's load ties stand as drawn (R81). The east gate's tie box (8 `?P`, Ambiguity 308) stays undecided. The trace's comment at `B 13908,3805:13932,3837` ("a plain centre
   ... to y 3830") describes the clean shot under the metal; in the metal shots the thin metal's edge line darkens the centre from y 3819.
+
+## Corrections (coordinator, from the handoffs of 2026-12-28: `bc2` run 18, `clock` run 6, `lc1` run 6)
+
+No connection changed.
+
+- Ambiguity 233 (`clock` run 6 and its review round 8): the rounded box is framed at x 12024-12048, y 18744-18766 (lines x 12023-12027 and 12048-12051 on row
+  y 18756 in four shots), not x 12026-12046. The bright-green patch north of it, (12032-12038, 18732-18740), is 8 x 10 px of enclosed bare ground in the gap
+  between lines A and B, cut off from the wide strip by a line x 12024-12030. No net differs.
+- The latch east of the M rail (`bc2` run 18, commits 840b94bc, 73662a4d): the upper load tie at (9781,16140) is redrawn to its frame and firm; the lower one at
+  (9787,16257) is redrawn to its frame and stays `?B`, `?D` as an assumption (R106), by which `eof_w16303` and `eof_w16477` are DEPENDS.
+- `eof_w17427` is firm: `bc2_e15343`'s last four stretches are read (AMB-065, resolved).
+- R11: the contact (5537,7561) is connected as drawn (`lc1` run 6): its metal leaves west, and `ral_stb`'s arm east of it is a separate metal.

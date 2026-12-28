@@ -2,7 +2,7 @@
 
 This is the short version. The block notes (`notes/blocks/`) are the reference; the
 glossary of names is `notes/signals.md`. Last checked against the extraction on
-2026-12-27 (2,580 nets, 5,421 transistors, after the seven re-read runs of `tr1` and `bc3` merged since the twenty-eighth refresh of the same day; twenty-ninth refresh).
+2026-12-28 (2,580 nets, 5,421 transistors, after the nine re-read runs of that day: `lc1`, `bc2`, `cdp1`, `dbus`, `clock`, `cdp2`, `tc1`, `urch`, `pads`; handoff pass, the last refresh being the twenty-ninth, 2026-12-27).
 
 ## How to read this page
 
@@ -10,14 +10,14 @@ Every statement carries one of three marks.
 
 | Mark | Meaning |
 |---|---|
-| **Firm** | The extracted netlist says it, and still says it when every item marked uncertain (`?`) is deleted from the trace: the gate, and the wire that brings each of its inputs from that input's driver. `tools/unsure.py --equations NAME` prints this for any equation: 1,496 of the 1,648 extracted equations are firm (2026-12-27: `bc3` runs 4-8 read the load ties of the DISPTMG latches, inverters and NORs in the bottom-centre logic and the exit boxes of the two select drivers `eof_ga`, `eof_gb`; 1,479 before them, since `bc1` runs 5-7 read those of the west gate column and of column B, `bc4` run 11 the box on `eof_w17000`'s input; 1,467 before those, since `bc4` runs 6-10, 2026-12-26; 1,454 before those, since `sel` run 3, 2026-12-23; 1,442 after `r9c` run 2; counted this way since that day: the wires were not looked at before). |
+| **Firm** | The extracted netlist says it, and still says it when every item marked uncertain (`?`) is deleted from the trace: the gate, and the wire that brings each of its inputs from that input's driver. `tools/unsure.py --equations NAME` prints this for any equation: 1,501 of the 1,648 extracted equations are firm (2026-12-28, since `bc2` run 18 and `tc1` run 13; 1,496 before them, since `bc3` runs 4-8, 2026-12-27, read the load ties of the DISPTMG latches, inverters and NORs in the bottom-centre logic and the exit boxes of the two select drivers `eof_ga`, `eof_gb`; 1,479 before them, since `bc1` runs 5-7 read those of the west gate column and of column B, `bc4` run 11 the box on `eof_w17000`'s input; 1,467 before those, since `bc4` runs 6-10, 2026-12-26; 1,454 before those, since `sel` run 3, 2026-12-23; 1,442 after `r9c` run 2; counted this way since that day: the wires were not looked at before). |
 | **Marked** | Extracted, but it depends on at least one uncertain item or on a join that is believed and not drawn. The assumption is named. |
 | **Open** | Not traced. Nothing is claimed. |
 
 "Firm" means the drawing says so without any flagged doubt. It does not mean the chip
 has been simulated: nothing has been.
 
-**Firm gate, marked input** (`INPUT?` in `tools/unsure.py --equations`; 47 equations, 2026-12-27, as since `r9c` run 2 of 2026-12-23, `cudisp_pu` having left the list and `eof_w17427` joined it; 58 before that run). The gate is
+**Firm gate, marked input** (`INPUT?` in `tools/unsure.py --equations`; 46 equations, 2026-12-28, `eof_w17427` having left the list with `bc2` run 18; 47 since `r9c` run 2 of 2026-12-23, 58 before that run). The gate is
 firm, but one input's wire reaches its driver only through a `?` item. **Where a row below calls one of
 these equations firm, read: firm for the gate, marked for the input named here.**
 
@@ -30,7 +30,6 @@ these equations firm, read: firm for the gate, marked for the input named here.*
 | `r3_hi_zero` | `tla_w3417`, `tla_w3505` | ten stretches of `tla`'s thin metal E (AMB-032, R41) |
 | `tcw_b`; `tcw_o3240` | `fld_a_in`; `tcw_m6320` | 34 px of thin metal at (6471,3966-4000) (R41); a poly corner at (6636,3210) (R97) |
 | `h_eq_r0half`; `eof_w16432` | `h_eq_r0half_n`; `eof_w15955` | comparator D's exit (AMB-080); the load tie complex in `bd1` (R96) |
-| `bc2_e15343` | `eof_w17427` | its thin metal x 9552 over four boxes and edges in `bc2`'s region, `?M` (AMB-065; `bc4`'s six stretches are firm since `bc4` run 12, 2026-12-27) |
 | `tc1_ns3` | `hsync_drv_in_n` | the driver's box in `cdp2` at (7987,7086) (R96) |
 | `tc2_sr_q_n` | `tc2_sr_q` | a 14 px poly join in `tc2` at (8145,6236) (R97) |
 
@@ -358,7 +357,7 @@ clear two latches of the bottom-centre logic's centre block as well: the cross-c
 (`bc2_p16067`) and the latch on NOT `ck_out` under its east rail (`eof_w16303`), by line y 14742 of the 13-line bus
 and a metal of 3,000 px down the block's west side; it also gates two units south of them that are not traced
 (`notes/blocks/eof.md`, "Run 108": firm for the wire, about 6,400 px from the left bus field with no uncertain
-item; the two latches' equations are marked by their ties as before). Open: what the bottom-left unit is.
+item; the west rail's pair is firm since `bc2` run 18, 2026-12-28, the east rail's latch, `eof_w16303` and `eof_w16477`, is marked by its lower load tie: R106). Open: what the bottom-left unit is.
 One of those two units is traced (2026-12-06, `notes/blocks/eof.md`, "Run 109"): a second latch of the same build
 on the west rail, 607 px south of the pair, upper node `bc4_m17040` (an input of `bc4`'s west NOR), lower node
 `eof_w16674` = NOT(`bc4_m17040` OR (`eof_w16522` AND `ck_out`) OR `lc2_w8907`), `eof_w16522` = NOT
@@ -369,7 +368,7 @@ first pair is open while `ck_out` is low and the second while it is high. Since 
 under the rail are drawn, inverters of one build: the second's data `eof_w16562` = NOT `bc2_w16035` (firm since
 `bc4` run 8), so the two latches are a master and a slave: `bc4_m17040` = NOT `bc2_w15739` as
 it stood when `ck_out` last rose, and `lc2_w8907` sets it to 1 (by the equations; not simulated). The second
-inverter gives `eof_w17000` = NOT `eof_w16674` (**firm** since `bc4` run 11, 2026-12-26: the node reaches the inverter by one poly, through a buried contact at (9272,16932) that also puts it on a tab of the capacitor `cap16b`; the tab's join to the capacitor's body is marked, `bc2`'s `?D`), a copy of `bc4_m17040` on a thin metal going south. Open: where
+inverter gives `eof_w17000` = NOT `eof_w16674` (**firm** since `bc4` run 11, 2026-12-26: the node reaches the inverter by one poly, through a buried contact at (9272,16932) that also puts it on a tab of the capacitor `cap16b`; the tab's join to the capacitor's body is firm since `bc2` run 18, 2026-12-28), a copy of `bc4_m17040` on a thin metal going south. Open: where
 that metal ends, and what `bc2_w15739` is. Since "Run 112": `bc2_w15739` (a six-input NOR of `bc2`, firm) also
 drives, by its thin metal x 9357, a third unit under the same rail further south, `eof_w17290` = NOT `bc2_w15739`
 (firm since `bc4` run 10), whose output gates the next unit there (not drawn); and `eof_w17000`'s metal passes that unit
@@ -384,7 +383,7 @@ of `bc4`'s east NOR (`bc4_e17127` = NOR(`bc4_m17062`, `bc2_e15690`), firm since 
 west one. Its data `eof_w16518` = NOT `eof_w16477` ("Run 115": an inverter of the third latch's upper node, firm
 since `bc4` run 8), so the four latches are two master-slave pairs in series (by the equations, not simulated).
 "Run 115" also has the unit that `eof_w17290` (NOT `bc2_w15739`) gates: `eof_w17427` = NOR(`eof_w17290`,
-`bc2_e15343`) (firm for the gate, marked by one input: `bc2_e15343` comes by `bc2`'s four `?M` of AMB-065). With `bc4`'s two NORs that makes three gates on R8's bits 7,6:
+`bc2_e15343`) (firm since `bc2` run 18, 2026-12-28, which read the last four stretches of `bc2_e15343`'s metal: AMB-065, resolved). With `bc4`'s two NORs that makes three gates on R8's bits 7,6:
 `bc2_w15739` itself for 0,0 (`eof_w17427`), the second latch's state for 0,1 (`bc4_w17127`), the fourth latch's
 for 1,0 (`bc4_e17127`): the shape of the datasheet's skew by none, one or two characters. They meet at a NOR
 under the E rail's south end ("Run 117"): `cudisp_drv_in` = NOR(`bc4_e17127`, `bc4_w17127`, `eof_w17427`) (firm
@@ -394,8 +393,7 @@ the M rail, a thin metal west, a wide poly under the bottom band, a thin metal w
 the cell's input poly; no uncertain item on the wire). So the CUDISP pin, the inverse of `cudisp_drv_in`
 (`pads_out`: `cudisp_pu` = NOT `cudisp_drv_in`, firm), is high while the chosen one of `bc2_w15739`, its copy
 one master-slave pair later and its copy two pairs later is high, and stays low while R8's bits 7,6 are 1,1
-(by the equations, not simulated; the three NORs, the NOR they meet at and the second and fourth latch are firm, marked are the first and third latch by their load ties,
-and `eof_w17427` by its input `bc2_e15343`): the datasheet's cursor skew. That makes `bc2_w15739`
+(by the equations, not simulated; the three NORs, the NOR they meet at and the first, second and fourth latch are firm, marked is the third latch by its lower load tie): the datasheet's cursor skew. That makes `bc2_w15739`
 the cursor signal before the skew (an assumption from the datasheet). Its six inputs (`notes/blocks/eof.md`, "Run
 122"): `bc2_w15042` and `bc2_w15216` (two NORs of `bc2` on R10's blink bits: `r10_b6_q` is bit 6,
 and `r10_b5_q`, behind `lc2_w9079` and `lc2_w9125`, is bit 5; firm wires, `cdp2`'s piece `r10`, 2026-12-17), the bus lines `cur_eq_q_n` (**the cursor match, active low**:
