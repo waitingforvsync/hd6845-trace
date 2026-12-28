@@ -29,7 +29,11 @@ C 9182,6096 s=22x20                  # VSS rail to the band of the hold device
 # --- pass transistor T1: bus -> node a, gate = row strobe (the strobe line loops round
 # the bus contact in every cell and runs on to the next one)
 D 9226,6290:9270,6341                # bus contact land
-D 9228,6212:9264,6296                # strip up through the gate to node a
+D 9228,6212:9264,6232                # the strip's top, under node a's pad and buried contact (as first drawn)
+D 9233,6228:9252,6253                # neck under the bus line metal, as wide as the metal (edge lines x 9228, 9256)
+D 9228,6251:9292,6308                # head: the land widens east of the bus line metal in the open and crosses the
+                                     #   gate there (R22, 2026-12-28: edge lines x 9227 and x 9296, y 6247 and y 6311;
+                                     #   in s3 it lies under track b, where the clean shot shows it protected)
 P 9196,6264:9219,6334                # strobe: up on the left of the contact,
 P 9196,6266:9320,6289                #   across the strip (the gate),
 P 9298,6266:9320,6334                #   down on the right,

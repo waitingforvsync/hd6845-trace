@@ -23,7 +23,7 @@ the most significant of the five compared bits, s7 the least.**
 
 ## Status
 
-State at the end of run 3, 2026-12-24 (159 transistors, 123 nets in `trace/cdp2.txt`; extracts clean).
+State at the end of run 4, 2026-12-28 (159 transistors, 123 nets in `trace/cdp2.txt`; extracts clean).
 
 - **Traced, nothing open in them**: row A (R11, five latch bits s3..s7), row C (R10, seven latch bits s1..s7),
   channel 1 (x 8480-10850), the chain output's line of channel 2, the supply rails.
@@ -41,6 +41,9 @@ State at the end of run 3, 2026-12-24 (159 transistors, 123 nets in `trace/cdp2.
   re-read along its whole length. One connection changed: **track b ends on its pad at the top of row C** in s3..s7; the
   cell's metal at its place over row C is a piece on nothing (`cdp2_c_s#_bfloat`). Two rail stretches that no file drew
   are drawn (slice 1's VSS and VCC through channel 2). Everything else is one metal each, as drawn.
+- **Re-read item R22 is done for the latch rows** (run 4, 2026-12-28): the write pass transistor of `cdp2_lat` is 64 wide,
+  not 36, in all twelve copies (its land widens east of the bus line metal in the open and crosses the gate there); the
+  two pull-downs and the two load strips lie on their edge lines as drawn. A size only; no connection changed.
 - What it does (believed; the equations are the extraction's, the reading of `cdp2_w7128` is not traced):
   `cdp2_w7272` is high while RA >= R10; `cdp2_w7128`, the line of the undrawn comparator of R11 in `cdp1`'s rows D
   and E, is high while RA <= R11; `cdp2_w7092` = their NAND is latched by `ral_stb` (the RA latches' strobe), and
@@ -101,7 +104,7 @@ that cell onto this one within a few px. Each feature was nevertheless placed fr
 row's photos. Six transistors:
 
 ```
-a   <- bus    pass transistor T1 (36/23 at 9246,6278), gate wr_r11
+a   <- bus    pass transistor T1 (64/23 at 9260,6278; drawn 36/23 until run 4, 2026-12-28), gate wr_r11
 n2  = NOT a   pull-down T2 50/22 at 9243,6175; load 16/51 at 9345,6224
 q   = NOT n2  pull-down T1' 53/22 at 9534,6226; load 28/54 at 9445,6266
 a  <-> q      hold device 15/83 at 9390,6120, gate tied to VSS
@@ -652,6 +655,66 @@ new names and nothing else. The comparator's input still reaches its gates as be
   at (8290, 6656-6667) and (8554, 6419-6430); in chip 1 alone 41 px at (8685, 7041-7081) and 18 px at (8114, 7032-7049), the
   blot. `eof_marm.py v` on each (and on 7988, 6860-7080): no arm. The two `?M` stretches of x 8336 were not re-read (R41).
 
+### Run 4 (2026-12-28): re-read item R22, the widths of the latch cell's transistors
+
+One re-read piece: the six transistors of the cell `cdp2_lat` (master: row A slice s4, x 9160-9560, y 6075-6345; twelve
+copies) against their edge lines. **One size changed, no connection** (`tools/sameconn.py` against fc496df4, the package
+alone and every file: `connections identical`).
+
+**The write pass transistor is 64 wide, not 36.** The cell drew its land as one strip `D 9228,6212:9264,6296`, the part
+under the bus line metal (x 9238-9254). The land has three parts (master coordinates):
+
+- **A head, x 9228-9292, y 6251-6308, that crosses the gate** (the strobe bar y 6266-6289). East of the bus line metal it
+  lies in the open, a box with a closed outline in both metal shots: north line y 6247-6248, south line y 6310-6313, east
+  line x 9295-9299 (`cache/scratch/cdp2/r22_pass5.png`, 5x, four shots; `r22_mosA.png`, `r22_mosC.png`, all twelve copies).
+- **The east line crosses the gate poly**: `tools/t.sh cdp2 px.py row 6278 9218 9304 3 acid1b,metal,metal1,acid` has
+  42 / 32 / 12 at x 9296 in chip 2's metal shot (55 / 20 / 17 in chip 1's) between poly at 157-178 / 131-145 / 56-64 on
+  x 9266-9290 and poly again from x 9302. The same line stands on the rows y 6254 and y 6302 (north and south of the gate);
+  on the control row y 6236, north of the head, there is none (169 / 141 / 85 straight through: field).
+- **North and south of the gate the head is not poly**: blue 85-91 (north flange, (9278,6255)) and 78-85 (south,
+  (9278,6302)) in chip 2's metal shot at the eleven copies in the open, against 55-62 on the gate between them
+  (`tools/cdp2_r22.py`, columns flN, gate, flS; chip 1: 55-70 and 75-82 against 37-53).
+- **The copy in slice s3 (`r11_b4`) lies under track b** (`M 8900,5730 y6392`, x 8892-8908), so chip 1's clean shot
+  shows it protected: `tools/t.sh cdp2 px.py col 8895 6234 6316 2 acid1b` down track b's centre has pink field
+  (190 / 122 / 124) to y 6240, a line at y 6244-6248, tan (192-204 / 137-190 / 131-139) to y 6262, channel-bright
+  (238-244 / 155-183 / 115-129) on y 6270-6284, tan (197-208 / 156-182 / 126-143) on y 6292-6302, a line at y 6308-6312
+  and pink below. The control, the same command down the bus line's centre over the strip (`col 8856`), has the same tan
+  and the same channel-bright (236-242 / 146-183 / 115-134) on the same rows.
+- **The head is one diffusion with the part under the bus line.** In the gate row no line stands between x 9233 and
+  x 9290 in the clean shot (the lowest is 145 / 92 / 84 at x 9266, the edge of the metal's protected margin; the two real
+  edges under the same poly are 85 / 62 / 25 at x 9227 and 56 / 24 / 21 at x 9296), and in both metal shots the only dark
+  stretch there is the bus line's own east edge line (x 9257-9260). In s3, in the 28 px gap between the bus line and
+  track b, the clean shot is green on the field row y 6236 (98 / 162 / 80 at x 8873) and dark without green on the head's
+  rows (57 / 48 / 55 at (8879,6254), 93 / 59 / 48 at (8882,6302)): trap 2's test.
+- **A neck, x 9233-9252, y 6230-6250**, as wide as the bus line metal over it: on the rows y 6228-6244 the clean shot is
+  tan on x 9236-9248 only, with the outline at x 9254-9257 and green field at x 9263
+  (`tools/t.sh cdp2 px.py row 6236 9218 9272 3 acid1b,metal1`). Drawn 36 wide before; no device is on it.
+- The top (y 6212-6232, under node a's pad and its buried contact) is left as first drawn; it was not re-read.
+
+`tools/cdp2_r22.py` (new) prints the three lines, the control row and the three patches for all twelve copies in the four
+shots: the east line at x 9295-9299 on all three rows in every copy and shot (s3: 9297-9304 in the metal shots, where
+track b's own east edge line lies beside it), the north line at y 6245-6248, the south line at y 6309-6313.
+What does not fit: chip 2's stripped shot has red over green by only 0-10 on the north flange at the eleven open copies
+(0-20 on the south one), where a large open diffusion has 13-17; the flange's plain interior is 8 px between two edge
+lines, and strips under about 20 px read as field in that shot (tracing guide, section 2, on `tools/wl_open.py`).
+
+Drawn: the strip is three rectangles in the cell, `D 9228,6212:9264,6232`, `D 9233,6228:9252,6253` and
+`D 9228,6251:9292,6308` (6 px clear of the strobe's east leg `P 9298,6266:9320,6334`, whose own west edge line is at
+x 9303 on the row y 6305; the land's and the leg's lines make one band of about 13 px there, with no box). The extraction
+gives the twelve pass transistors W/L 64/23 (36/23 before). This is what `areg` found in `rdp3_lat`, of which this cell
+is the turned copy (70), and `cdp1` run 4 in `cdp1_reg` (61).
+
+**The cell's other transistors, by their edge lines** (`tools/t.sh cdp2 wl_edges.py`, master; the lines in all four
+shots unless said):
+
+| Transistor | Cut | Lines | Drawn | |
+|---|---|---|---|---|
+| pull-down T2 (gate under the bus line) | `col 9236`, `9244`, `9250` 6100-6240; flanks `col 9224`, `9262` | y 6149-6151 and y 6203-6205; channel-bright between in the clean shot (235 / 166 / 116 against 214 / 158 / 112 on the gate over field) | y 6150-6200 | fits |
+| pull-down T1' (gate between track c and the VSS rail) | `col 9528`, `9534`, `9540` 6150-6285; flanks `col 9512`, `9553` | y 6197-6198 and y 6250-6252 | y 6200-6253 | fits (2 px over the south line) |
+| load 2's strip | `row 6212`, `6225`, `6240` 9300-9385 | the clean shot: x 9333 and x 9357 (the metal shots have track b's own edges at 9332-9334 and 9345-9347) | x 9337-9353 | fits, inside the lines |
+| load 1's strip | `col 9430`, `9445`, `9460` 6190-6305 | y 6252-6254 and y 6281-6283 | y 6252-6280 | fits, to the lines' centres |
+| hold device | not read (`?D`, Ambiguities; R12) | | | |
+
 ## Ports
 
 | Name | Layer | Where it crosses | Direction | What |
@@ -761,7 +824,11 @@ Run of 2026-11-20:
 - `?P` pads at the top contacts of row A's outputs and of the through tracks (y 5728-5752; `trace/cdp2.txt`, channel 1):
   drawn from a 1.4x view; they belong to the wires into `cdp1`'s rows D and E and are to be read with them.
 - Re-read items that still name this file: R54, R55 (piece `ga`'s through line and the knot), R68 (the slices west of x
-  8244), R74 (channel 1's poly lines under the rails), R90 and R96 (two `?B`), R12, R22, R66, R71, R73, R81. R6 is done (run 3).
+  8244), R74 (channel 1's poly lines under the rails), R90 and R96 (two `?B`), R12, R66, R71, R73, R81. R6 is done (run 3), and R22
+  for the latch cell (run 4). **R22 is not done for the comparator cell `cdp2_cmp`** (ten pull-downs a slice, x 9150-9600,
+  y 6950-7472 in the master s4), the logic left of rows B (x 7645-8750) and the latch `s0l` (x 8330-8600, y 5340-5680):
+  their pull-downs' ends in the open have not been read against their edge lines (`tools/wl_edges.py`, as run 4 did for the
+  latch cell; start with the two pull-downs of net y, drawn 41 and 43 wide beside and under a VSS tab).
 - The strobes `wr_r10`, `wr_r11` east of x 10895 are `wrs`'s; channels 2 and 3 are drawn by `busl`, `amrw`, `slbus`,
   `fld`, `eof`, `bw`; row D is `cdp3`'s row A (R14). `tools/undrawn.py` shows nothing else left in x 7600-10850,
   y 5700-8040 (2026-12-17).
