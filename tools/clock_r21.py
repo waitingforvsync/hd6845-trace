@@ -19,7 +19,9 @@ each chip's metal shot: the number of such pixels and their median R G B. A piec
 when it has 25 such pixels or more in a shot; `--all` lists every piece, otherwise only those
 whose median blue is at or above the shot's limit (chip 2: 70, chip 1: 60), with a count of the
 rest. The limits are set between this block's own controls (notes/blocks/clock.md, "Run 6"):
-they are not the guide's figures for other parts of the die.
+they are not the guide's figures for other parts of the die. Chip 2's limit is tight: certain poly
+in the driver logic reads blue 70-72 on 20 px stretches (`--seg 20` lists them), so a listed
+piece is read in chip 1's column before it is taken for bare ground.
 
 `pt`: the same measure for rectangles you name (controls: a certain open poly, bare diffusion
 and field, in a gap of the same kind where there is one). No erosion, no metal mask: choose the

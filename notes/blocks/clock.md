@@ -15,7 +15,8 @@ Run 5: re-read item R11, the five contacts that two metal items touch: as drawn.
 **Run 6 (2026-12-28): re-read item R21** ("Run 6" below): every drawn poly that shows in the open or in a gap between two
 metals is poly in both metal shots (406 pieces read, `tools/clock_r21.py gaps`; the joining bands that lie under metal are poly
 in the clean shot), and each of the eighteen buried-contact boxes (twelve drawn, six cell copies) is a framed box at a poly's end
-in the chip-2 shots, none of them bare diffusion. **Nothing in the trace changed.**
+in the chip-2 shots, none of them bare diffusion. No connection changed; review round 8 moved three things, geometry only: g5's
+copy 4 px east, the lower edge of the pad joining s1 and s2, and the feet of s1 and s2.
 
 
 ## Not done
@@ -35,7 +36,9 @@ is left is not decidable from these photos, or geometry only:
    diffusion edges, not as contacts ("Run 3").
 4. Gate row, geometry only (no net differs): g6's tie box and strip (`eof`'s Ambiguity 233; the strip's lower end y about 18727,
    drawn to 18738; run 6: the framed box is x 12024-12048, y 18744-18766, between the neck x 12010-12022 and the arm, where
-   one box x 12001-12040 with a poly over the neck is drawn); the VCC band's south edge line is y 18672-18676 (drawn 18668). Not
+   one box x 12001-12040 with a poly over the neck is drawn; the strip's south-east corner is cut off by a line x 12024-12030
+   on y 18728-18746, drawn square to x 12033, and the output's piece below it likewise to x 12033; the arm ends at y ~18766,
+   drawn 18770); the VCC band's south edge line is y 18672-18676 (drawn 18668). Not
    seen directly by anyone: the plate's poly entering each tie box of g1-g4 (under and between lines A and B; the reviewer
    found no field colour between g1's plate and its box at 1 px in the clean shot; run 6: in the gap between lines A and B both
    chip-2 shots have one heavy line and no ground between each plate and its box).
@@ -940,7 +943,8 @@ in the clean shot a bright-green box at a row's end was bare diffusion beyond th
 20-25 px gap between two metals that looked like poly was bare diffusion (the two metals' edge lines frame whatever lies in the
 gap). `pads` run 3 named this file for it: drivers whose gates lie in the gaps between contact rows. Read here in the chip-2
 shots (`metal`, `acid`) with chip 1's beside them. Tool: `tools/clock_r21.py` (`gaps`, `pt`, `boxes`; its docstring gives the
-measures). **Result: as drawn, both pieces; no line of `trace/clock.txt` changed.**
+measures). **Result: every connection as drawn, both pieces.** Review round 8 found three places a few pixels off (the Review
+section, Round 8), corrected with the connections shown identical.
 
 ### Piece 1. Every drawn poly in the open or in a gap between two metals: poly in both metal shots
 
@@ -962,7 +966,9 @@ Controls, this block's own (`.venv/bin/python tools/clock_r21.py pt NAME=X0,Y0:X
 | open diffusion, driver logic | 11060,19600:11100,19840 | 164/138/88 | 134/117/76 |
 
 So here poly has blue 55-64 in chip 2 and 43-47 in chip 1 (green 110-126 and 79-90), bare ground of either kind 79-88 and 72-77
-(green 132-142 and 116-135), in gaps as in the open. The tool's limits lie between: blue 70 (chip 2) and 60 (chip 1).
+(green 132-142 and 116-135), in gaps as in the open. The tool's limits lie between: blue 70 (chip 2) and 60 (chip 1). Chip 2's limit is tight in the driver logic, where certain
+poly (gates a, b1, b2, c1) reads blue 70-72 on stretches: `--seg 20` lists 18 pieces against 6, every one of them poly in chip 1
+(blue 39-53) or inside a box (review round 8). A listed piece is read in chip 1 before it is taken for bare ground.
 
 `.venv/bin/python tools/clock_r21.py gaps`: every `P` item of the file, cell copies included, in pieces of at most 60 px; of each
 piece the pixels 4 px or more inside the item, 5 px or more from every drawn metal, not metal-yellow and not dark. 497 pieces:
@@ -1019,8 +1025,21 @@ under or between lines A and B, three under the driver logic's line A.
   the interior plain (clean 177/168/123, stripped 166/147/99), one line and no ground between the interior and the arm. So
   the tie is there, a framed box and not a bare end, in the chip-2 shots as in the clean shot; which part of the drawn box
   holds the contact is Ambiguity 233, as it was (the same net either way), and the box and the poly over the neck are left
-  as drawn (Not done 4). The bright-green patch at (12028-12040, 18728-18738) in the clean shot is the south-east corner of
-  the wide strip in the gap between lines A and B: open diffusion, drawn as diffusion.
+  as drawn (Not done 4). The bright-green patch at (12032-12038, 18732-18740) in the clean shot is **not** the strip's
+  corner, as this said until review round 8: a dark line x 12024-12030 on y 18728-18746 lies between it and the strip in
+  `metal`, `acid` and `acid1b` (`px.py row 18734 12000 12060 2 metal,acid,acid1b`: strip to x 12022, the line, then
+  144/115/73 in chip 2 at x 12032-12036, the arm's edge at x 12040). It is 8 x 10 px of enclosed bare ground in the gap
+  between lines A and B, not poly and joined to nothing; the drawn strip's edge (x 12033) is about 6 px east of the line
+  (Not done 4; the same nets).
+  **Why the box stays firm, not `?B`** (round 8 could not exclude 4-6 px of field in the 9 px band x 12043-12051 between
+  the interior and the arm; trap 46). The guide's rule for one band of 8-10 px between a poly and a box is trap 42's (a
+  tie until field is seen in the band), and what may carry it is trap 46's test: field's own colour, or its absence, in a
+  shot that shows field, against a control at the place. Chip 1's fringed shot shows field green here: east of the arm,
+  x 12060-12064 on y 18752-18760, green is over red by 12-25 (111-136/137-148); in the band on the same rows no sample is
+  green over red, x 12046-12052 has red 55-105 over green 19-43 (`px.py row Y 12036 12072 2 acid1,acid --r 0`, Y = 18752,
+  18756, 18760), and chip 2's stripped shot has no rebound in it either. So the control passes in the shot used and field
+  is not seen; what is not seen is the poly inside the band, as at the tie boxes of g1-g5 (Not done 4), which are firm on
+  the same ground. Nothing else ties this plate: its outline was followed all round by `eof` run 73 and run 1.
 - **The three tie boxes of the driver logic** (y 19278-19312, under line A; `box_drv_l.png`, `box_drv_r.png`): under a metal,
   so not the picture R21 is about. A heavy frame with two tan cells in the clean shot and a dark frame on the line in both
   metal shots, the three alike. As drawn.
@@ -1352,6 +1371,49 @@ Connections before and after the fixes:
 `.venv/bin/python tools/sameconn.py 4f82c136`: `connections identical`.
 
 Round 7 (at 4f82c136): no findings that change a connection.
+
+**Round 8: full review of run 6's batch** (re-read item R21, pieces 1 and 2; 2026-12-28 18:45 +0000; one fresh agent, Claude
+Fable 5.2, 13 images in `cache/scratch/clock/review-8/`), at commit b53d766f. **The coordinating session started the reviewer from
+the tracer's brief** (`cache/scratch/clock/brief-8.md`, unchanged) and passed its report back unedited: in this environment the
+tracing agent has no Agent tool. Covered: every drawn poly in the open or in a gap, the four joining bands under metal, the
+eighteen buried-contact boxes. Told to suspect: the tool's limits and controls, a bare stretch hidden by a 60 px median, the
+fingers' ends, s1 in the gap y 19212-19235, the joining bands read from the clean shot alone; g6's upper box (a tie at all? the
+green patch), the upper boxes of g1-g5 and their copies, `ck_n2`'s tie against its tail, the three boxes under the driver logic's
+line A. Checked and found correct, at 4x or more and by profiles:
+
+- Every finger and the column x 12280-12296 by the reviewer's own centre-line medians every 8 px in both metal shots; s1 in the
+  gap (salmon both sides of the margin bar in the clean shot); the four joining bands salmon throughout (red over green 50-60),
+  the pad continuous at y 19184 and 19205; all feet end free, the gate bar ends at x 9640, the third finger's top is y ~19578,
+  F1 does not run on under the `ck_out` branch, the 14 px field gap between group A's gate end and the F band stands;
+  `wl_open.py` and `amr_r16.py --gaps`: only 1-3 px shoulders; the output strips y 19319-19335 are diffusion.
+- The six lower gate-row boxes alike; g1/g3/g5 upper: chip 1's metal shot keeps poly tint up to the core line; g2/g4 alike; the
+  three driver boxes alike, their legs poly in the gap; the three output-stage ties framed, none green, the green beside
+  `ck_n2`'s box is the tail. g6's upper box: one 9 px band (x 12043-12051) between interior and arm, no rebound in five shots,
+  dark red in chip 1's fringed shot where field east of the arm is green.
+- **Not checked**: poly actually entering any box under lines A and B or under the driver logic's line A (these rest on the
+  band alone); which part of g6's drawn box holds the contact (Ambiguity 233), and a 4-6 px field gap in that band is not
+  excluded (trap 46): the box stays firm, for the reason written under "Run 6", Piece 2; the wiring region by image (text
+  tools only).
+
+Findings, all four confirmed by the tracer in the photos, all **geometry or wording only**:
+
+1. The green patch at g6 (12032-12038, 18732-18740) is not the strip's corner: a dark line x 12024-12030 on y 18728-18746 lies
+   between (confirmed: `px.py row 18734 12000 12060 2 metal,acid,acid1b`, `px.py col 12035 18722 18750 2 ...`). The notes'
+   sentence is corrected; the strip's square corner (6 px) is left as drawn and listed in Not done 4 (the same nets; no poly
+   or box lies in the patch).
+2. g5 lies 4 px east of its `@inst ckg_t 604,-1` (confirmed: g5's edge lines along y 18732 are 606-609 px east of g1's along
+   y 18733, g3's 261). Fixed: `@inst ckg_t 608,-1 tag=g5`; the links to its gate and from its output still overlap.
+3. The pad joining s1 and s2: lower edge y ~19207 between the fingers (confirmed: `px.py col 10325 19176 19232 2 acid1b,metal`,
+   salmon to y 19206, pink y 19208-19216); the feet of s1 and s2 end at y ~19784 (poly to 19782, edge line 19786). Fixed:
+   `P 10283,19180:10375,19208`, s1 `P 10280,19200:10300,19785`, s2 `P 10355,19200:10378,19785`. g6's arm ends y ~18766, drawn
+   18770: left, Not done 4.
+4. The tool's chip-2 limit is tight in the driver logic: written into "Run 6", Piece 1, and the tool's docstring.
+
+Connections before and after the fixes:
+`tools/t.sh clock sameconn.py b53d766f`: `connections identical`;
+`.venv/bin/python tools/sameconn.py b53d766f`: `connections identical`.
+
+Round 8 (at b53d766f): no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-12-22)
 
