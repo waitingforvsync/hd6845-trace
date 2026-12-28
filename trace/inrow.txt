@@ -42,9 +42,11 @@ D 13976,18303:14056,18371          # under the load gate
 P 14010,18283:14050,18384          # load gate
 P 14027,18382:14052,18520          # ... runs on down to the output contact
 P 14038,18512:14086,18556
+P 14038,18482:14076,18514          # the column is already wide from y about 18480 (edge lines x 14028 and 14080 at y 18492; pads run 4, review round 3)
 B 14024,18394:14058,18427
 D 14030,18398:14056,18424          # output under the buried contact
-D 14054,18283:14223,18475          # two-finger pull-down
+D 14054,18283:14223,18432          # two-finger pull-down
+D 14070,18430:14223,18475          # ... its south part: the west outline lies at x 14067-14072 below the rail, with field between it and the output's poly column (drawn from x 14054 until 2026-12-28; pads run 4, review round 3)
 P 14113.5,18262 y18490 w=23        # gate finger
 P 14160.5,18262 y18335 14186.5,18360 y18490 w=25   # gate finger (jogs right)
 P 14102,18477:14198,18504          # fingers joined (the input stub that hangs from this bar is drawn outside the cell: below)

@@ -581,3 +581,48 @@ Proof that no connection changed, against the reviewed commit:
 `.venv/bin/python tools/sameconn.py 0d599556` (every trace file): connections identical.
 
 Round 2 (at 0d599556): no findings that change a connection.
+
+### Round 3: full review of run 4's batch (2026-12-28)
+
+One fresh reviewer (Claude Fable 5.2), at commit `d5ebc802`, one full review of the four re-reads of run 4 (R25): LPSTB's
+and RES's first stage (`topin`), CLK's buffers (`buf3f`, `buf2f`), E's buffers and the two flipped copies of `buf2f`. **The
+coordinating session started the reviewer from the tracer's brief, unchanged, and passed its report back unedited** (the
+tracing agent had no Agent tool in this environment; the user had agreed to this arrangement before the run). Told to
+suspect: that the area west of the arm is diffusion and has no field strip of its own; that the east side joins the ground
+under the rail; that nothing crosses the arm; a channel under the load's plate from the new diffusion; a missed contact or box
+in the pocket; RES's copy differing; in the buffers, the line y 18274-18280 being a gap in the poly, diffusion under the band's
+margin at the tips, the merged band between the fingers at the bar, the east end of `buf3f`'s active area, and the copies read
+by measurement only. 12 images in `cache/scratch/pads/review-3/` (3.6x and 5x in `metal`, `acid`, `acid1b`), `tools/textmap.py
+--acid` at 3 px, `tools/px.py`.
+
+Checked and found as drawn: the area west of the arm one diffusion without an edge line inside it (green in the clean shot,
+red over green by 10-22 in chip 2's stripped shot, field under 0), nothing across the arm from y 1912 to 1954, one line at
+y 1957-1963, the end on field; the east strip's outline x 7453-7456 continuous from under the rail to y 1957 and the clean
+shot tan at x 7446 to y 1888 where x 7470 and x 7310 are pink; no contact or box in the pocket, no channel under the plate;
+RES's copy the same by overlay, text map and profiles. In the buffers: the line y 18274-18280 is the active area's outline (it
+runs on east of the strap and turns down at x 14615); the strip the tips lie on is field in both chip-2 shots; the clean shot
+pink under the band for x 14372-14624 and x 14050-14236; field south of both bars; east of finger 3 diffusion to y 18464, then
+field; E's copies and both flipped copies the same. Three blemishes of chip 1 named as such: (14478,18252), (16983,18255),
+(7602,2016).
+
+One finding, geometry only, confirmed and fixed:
+
+1. `buf2f`, south-west corner: `D 14054,18283:14223,18475` ran 14 px too far west below the rail, and the output poly's wide
+   part was drawn from y 18512. Confirmed at all four copies (`px.py row 18455 14046 14096 3 metal,metal1,acid`, the same at
+   +2798, and `row 1811` at the flipped copies): the poly column's edge line x 14049-14052, field x 14058-14064 (chip 2's red
+   minus green -2 to -10; diffusion +12 to +17 from x 14079), the pull-down's west outline x 14067-14072; at y 18492 the poly is
+   wide, edge lines x 14028 and x 14080 (`px.py row 18492 14020 14096 4`), and the column x 14062 is field down to y 18472 with
+   a line at y 18476-18480. Now `D 14054,18283:14223,18432` and `D 14070,18430:14223,18475`, and `P 14038,18482:14076,18514`
+   added. The same poly and the same nets; no channel made or lost (W/L of both fingers as before: 192/23, 203/25).
+
+Not checked by the reviewer: whether the ground diffusion reaches the L's north edge under the rail's own edge line in
+`topin` (width only); finger 2's line under chip 1's blob at (14478,18252) (chip 2's stripped shot shows no poly there);
+north of LPSTB's flipped bar (y 1743-1752) chip 2's stripped shot is red over green by 10-26 west of x 7190, read as the
+ghost of the wire above (both metal shots plain, the clean shot pink under the wire, RES's copy without a wire is field), not
+independently controlled.
+
+Proof that no connection changed, against the reviewed commit:
+`TRACE=pads_out,pads_in_top,inrow,inprot tools/t.sh pads sameconn.py d5ebc802`: connections identical;
+`.venv/bin/python tools/sameconn.py d5ebc802` (every trace file): connections identical.
+
+Round 3 (at d5ebc802): no findings that change a connection.
