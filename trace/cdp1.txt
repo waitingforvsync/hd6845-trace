@@ -51,9 +51,10 @@ P 8990,3150:9157,3176                  # q1 runs right to the second inverter
 P 9130,3150:9153,3246                  # ... gate of its pull-down
 
 # --- bit-line pass transistor (gate: the row's write line)
-D 8840,3206:8868,3282                  # x island, down through the channel
+D 8840,3206:8868,3282                  # x island, down through the channel (the part under the bit line metal; the land runs on east in the open, below)
 B 8836,3202:8872,3230                  # x poly tail joined to it
 D 8838,3276:8882,3327                  # bit line diffusion
+D 8866,3233:8900,3299                  # the land east of the bit line metal, in the open: a tab north of the write line, the channel, the bit line's side (run 4, R22: the gate is 60 wide, not 28)
 P 8805,3250:8930,3278                  # write line: gate strip
 P 8805,3250:8833,3322                  # ... leg up from the previous slice
 P 8905,3250:8930,3322                  # ... elbow down

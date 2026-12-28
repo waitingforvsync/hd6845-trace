@@ -18,8 +18,12 @@ row C's q pad** (five aliases removed; m6 floats in row C as in row A). The slic
 (drawn). **The bit lines of data bits 0-4 are dark for 53 px over the tie of `ne`'s load in rows D/E (y 5540-5596,
 AMB-019)**: this file draws them plain since 2026-12-17, `trace/rde.txt` drew the same stretch `?M` until the entry was
 resolved (2026-12-23), and without this file's pieces `db_b0`-`db_b4` of `cdp2`-`cdp4` hung on the data bus by those five `?M` alone ("Run 3", piece
-`bl`). Other blocks' drawings inside the region: `shm` (slice 0, y 3770-4280), `eof` (slice 0, y 4700-4880),
-`cdp2`, `rde` and `wrs` (the wires through rows D and E and down the east edge).
+`bl`). **Run 4 (2026-12-28), re-read items R19 and R22** ("Run 4"): no open area of x 8340-10850, y 2950-5750 that
+is drawn as nothing is a diffusion, with one exception found by the scan, which is a size and not a connection: **the
+land of `cdp1_reg`'s write pass transistor runs on east of the bit line metal in the open, so its gate is 61 wide,
+not 36** (one `D` added to the cell, eleven copies; connections identical). The cell's other five transistors are
+within about 6 px of their edge lines. Other blocks' drawings inside the region: `shm` (slice 0, y 3770-4280), `eof`
+(slice 0, y 4700-4880), `cdp2`, `rde` and `wrs` (the wires through rows D and E and down the east edge).
 
 ## Inventory
 
@@ -56,7 +60,7 @@ Master: row A, slice 1, x 8745-9225, y 3040-3330. Six transistors:
 
 | | Gate | Between | W/L | What |
 |---|---|---|---|---|
-| pass | row write line `wr` | bit line `bl` and `x` | 36/23 | write (and the only access to the cell) |
+| pass | row write line `wr` | bit line `bl` and `x` | 61/28 (36/23 until run 4: the land's open part east of the bit line metal was not drawn) | write (and the only access to the cell) |
 | pull-down 1 | `x` | `q1` and VSS | 55/27 | |
 | load 1 | `q1` | VCC and `q1` | 27/58 | depletion load |
 | pull-down 2 | `q1` | `q` and VSS | 61/23 | shares the next slice's VSS diffusion |
@@ -78,7 +82,7 @@ the top of the cell in poly (`pt`). `q1` is used only inside the cell.
 How the nodes are made (so the next reader can check): `x` is one poly piece (gate of
 pull-down 1, an arm to a buried contact at 8898-8928 x 3097-3130 on the feedback
 diffusion, and a tail to a buried contact at 8836-8872 x 3202-3230 on a small diffusion
-island that is the pass transistor's upper side). `q1` is the diffusion right of the
+island that is the pass transistor's upper side; from y 3232 the island is 66 px wide, x 8838-8904: "Run 4"). `q1` is the diffusion right of the
 gate (8868-8894 x 3133-3188), a narrow band along y 3152-3170 to the top of the load
 strip at 8958-8985, a buried contact at 8896-8932 x 3174-3204 to the load's gate, and
 that gate's poly running right along y 3150-3176 to the gate of pull-down 2
@@ -383,6 +387,12 @@ have to be followed east.
   step one track under a rail), which names this block; `tools/cdp1_under.py` lists the rows under each rail.
 - **AMB-019 / R85: resolved 2026-12-23** on this run's evidence (`rde`'s `?M` removed): the five bit lines over the tie of `ne`'s load, y 5540-5596.
   What run 3 measured is in "Run 3", piece `bl`; `cdp2` draws the same cell's copies (y 7318-7374) plain as well.
+- **R19 is done for this block** ("Run 4"): x 8340-10850, y 2950-5750 with every file loaded; the part west of x 8340 was
+  `r9m`'s (run 2). **R22 is done for `cdp1_reg`** (the pass transistor widened; "Run 4", piece `pass`). Not read under
+  R22: the pull-downs of rows B, D and E (`cdp1_xor`, `ra_eq_r9`'s, `cdp2`'s comparator cells placed here) beyond what the
+  R19 scan covers, which is undrawn open diffusion of 13 px or more on both sides, 9 px or more from a metal; a
+  land that widens by less than that beside a gate is not seen by it (the tab found was 15 px high and listed at
+  two of its eleven copies).
 - **Floating metals**: m3 and m6 of the register cell in all eleven copies (Ambiguities 1), and the three pieces
   on track b of slices s3-s5 in rows D and E (`cdp1_s3_mfloat`..`cdp1_s5_mfloat`). None would change the logic.
 - The wires `r8_b0_q_n` and `tc1_w1` go on in `tc1`; their use is in its notes.
@@ -393,6 +403,9 @@ have to be followed east.
   not metal was above*; poly is salmon under or near metal and dark orange-red, textured,
   in the open; field is pink under metal and olive in the open. Olive pockets with a
   thin outline and green rim are open field, not diffusion.
+  (2026-12-28, run 4, R19: the last sentence holds at every such pocket east of x 8340, read in the chip-2 shots.
+  The first is wrong for small diffusions in the open: there the clean shot is dark red-brown, 82-157 / 55-124 /
+  53-98, like open poly, and the chip-2 shots tell the two apart. "Run 4".)
 - `tools/cdp1_sr.py x y w h --offsets "..." --layers metal,acid1b,metal1,acid --up 5`
   aligns all instances of a cell to a fraction of a pixel and takes the median at 5x.
   It is much sharper than a single view or `composite.py` and is what resolved this
@@ -617,6 +630,95 @@ drawn to 4257 before) and the link to the pad is y 4214-4234 (`tools/t.sh cdp1 t
 - `eof_marm.py v` on x 9334 (5120-5715), 8943, 9723, 10113, 10503 (5135/5160-5695), 8727 (3430-4455 and 4935-5150),
   10634 (3400-4250), 10679 (3360-3965): no flank without an edge line but c5's link. The three pieces
   `cdp1_s3_mfloat`-`cdp1_s5_mfloat` have no arm; they stay metals with no contact.
+
+## Run 4 (2026-12-28): re-read items R19 (east of x 8340) and R22 (`cdp1_reg`)
+
+2026-12-28 17:20 +0000, Matt Godbolt's checkout, on Claude Fable 5.2. Two re-read pieces; one `D` added to the cell
+`cdp1_reg`, nothing else changed. `tools/t.sh cdp1 sameconn.py c5d3efb0` and `.venv/bin/python tools/sameconn.py c5d3efb0`
+(the branch before the run) both end `connections identical`.
+
+### Piece `r19`: no open area drawn as nothing is a diffusion (x 8340-10850, y 2950-5750)
+
+R19 (tracing guide, trap 21): an open area read as field from the clean shot's green, or from `tools/classmap.py`
+without `--open`, may be a large open diffusion. This block's method note said "olive pockets with a thin outline and
+green rim are open field". The rectangle was scanned **with every trace file loaded**, by `r9m` run 2's method.
+
+| | Result |
+|---|---|
+| `tools/r9m_r19.py 8340 2950 10850 5750 --sheets DIR` (`opendiff.py` and `wl_open.py`'s `D-not-drawn`) | 120 groups; 21 of at least 13 px on both sides, in 20 clusters |
+| `tools/opendiff.py 8340 2950 10850 5750` alone | 27 groups of 150 px2 or more; **3 are drawn diffusion** (96-100 %: (9130-9141, 3517-3536), (10106-10128, 3588-3597), (10226-10248, 3876-3894)), so the item's own precaution passes here; 24 at 0 % |
+| `tools/r9m_slivers.py` (under 13 px on one side) | 99: 95 within 15 px of a drawn metal, 4 not (looked at); of the 95, the eight that are 8 px or more wide and lie against a drawn poly or diffusion were looked at as well |
+| `tools/r9m_sens.py` (control: drawn open diffusion classed as diffusion) | 72 % of 117,087 px; of 185 drawn open pieces of 150 px2 or more, 168 would have been listed; the 17 missed are strips 4-14 px wide |
+
+Local control, `tools/tl1_r19.py CLUSTERS.txt` (each group's median colour beside the three nearest drawn open
+diffusions):
+
+| | chip 2's metal shot | chip 2's stripped shot, red minus green | clean shot |
+|---|---|---|---|
+| the nine pockets in the middle of open ground (clusters 4, 5, 7-9, 11-14) | 165-172 / 136-142 / 87-90 | 1 to 6 | khaki, 147-156 / 137-150 / 95-102 |
+| the drawn open diffusions beside them | 165-176 / 128-140 / 82-90 | 13 to 26 | dark red-brown to tan, 82-157 / 55-137 / 53-100 |
+| the three strips beside a metal (clusters 2, 3, 17) | 160-169 / 135-138 / 87-88 | 11 to 15 | 138-150 / 128-132 / 76-83 |
+| `opendiff.py`'s groups (clusters 1, 6, 10, 18-20) | metal, or an outline | 15 to 44 | green, 117-151 / 158-175 |
+
+**What every cluster is** (numbers are `r9m_r19.py`'s; sheets `cache/scratch/cdp1/r19/sheet01`-`07.png`, 2x, chip 2's
+metal shot, chip 2's stripped shot, the clean shot, every trace outlined):
+
+| Kind | Clusters | What the photos show |
+|---|---|---|
+| Plain pocket of field between metals and poly rows | 4 (10436-10459, 3917-4031), 5 (9825-9874, 3921-4074), 7 (10045-10090, 4012-4074), 8 (10215-10264, 4018-4031), 9 (9435-9484, 4047-4075), 11 (10215-10246, 4200-4282), 12 (10435-10459, 4200-4252), 13 (10047-10091, 4201-4252), 14 (8877-8909, 4227-4252) | plain in both chip-2 shots with no outline of its own: bounded by the edge lines of the metals and rows round it. In the clean shot khaki inside a dark line 10 px outside each metal's edge (the edge of the protected margin, trap 2) with a green rim: the note's "olive pockets" |
+| The first 10-15 px of open ground beside a metal | 2 (10212-10228, 3051-3089), 3 (10776-10791, 3181-3289), 17 (10045-10060, 4741-4788) | chip 2's stripped shot is red over green there (the metal's ghost, trap 40) and red equal to green from 8 px further on, with no line between: `tools/px.py row 3070 10150 10300 8`, `row 3235 10740 10850 8`, `row 4764 10010 10110 6` (metal,acid,acid1b) |
+| Field under the middle of a wide metal | 1 (9944-9960, 2950-2976), 18 and 19 (8600-8623, 5406-5621, under the slice-0 rail) | green-grey in the clean shot between the two pink margins, plain grainy metal in chip 2, no outline: trap 1 |
+| Rim of a pad, or the gap between two metals | 6 (10651-10695, 3981-3996), 10 (9307-9352, 4144-4168), 20 (9697-9710, 5587-5605) | green in the clean shot between a pad's ring and the next poly row, 12-15 px, a dark band in both chip-2 shots; cluster 20 is 12 x 10 px in the 25 px gap between the metals x 9670-9688 and x 9713-9733, between a pad and a poly row (trap 3; `tools/px.py row 5596 9676 9736 3`, `col 9703 5572 5620 3`) |
+| **Diffusion, not drawn** | 15 (10047-10085, 4418-4437), 16 (9657-9694, 4419-4437) | the tab of `cdp1_reg`'s pass transistor land in two of row C's copies: piece `pass` below |
+
+The four narrow groups away from a metal ((10239-10245, 3787-3819), (10460-10528, 4115-4117), (8348-8377, 5006-5014),
+(10781-10783, 5625-5696); `cache/scratch/cdp1/r19/sl/gsheet01.png`) and the eight beside one
+(`cache/scratch/cdp1/r19/sl8/gsheet01`-`02.png`) are each an edge line's shoulder or the strip 9-13 px from a metal
+inside a plain pocket: the five from `wl_open.py` read red over green by 4-11 in chip 2's stripped shot but for one in a
+pocket's corner ((10480-10503, 5132-5143): 29, plain khaki in the clean shot, no outline), and the three from
+`opendiff.py` are rims.
+
+**The limit.** What the scan covers is undrawn open diffusion of 13 px or more on both sides and 9 px or more from a
+drawn metal. The one real hit, 34 x 15 px, was listed at two of its eleven copies.
+
+### Piece `pass`: the write pass transistor of `cdp1_reg` is 61 wide (R22; a size, no connection)
+
+The cell drew the pass transistor from the part of its land under the bit line metal: `D 8840,3206:8868,3282`, 28 wide
+(master coordinates, row A slice 1; row C's copy of slice 4 is +1170,+1194). The land runs on east of the metal in the
+open, on both sides of the write line, to x 8904:
+
+- **North of the gate, a tab x 8870-8904, y 3232-3248** (clusters 15 and 16 are this tab at +780 and +1170,+1194). Not
+  poly: chip 2's metal shot 172 / 140 / 92 against 173 / 129 / 59 on the write line below it and 170 / 141 / 86 on field
+  above; chip 1's metal shot green 119-128 (poly 63-86). Diffusion and not field: chip 2's stripped shot red over green by
+  12-18 (field 1-3), the clean shot dark red-brown 118-128 / 97-116 / 70-82 (field 152-158 / 143-160 / 87-96)
+  (`tools/px.py row 4434|4412|4456 10046 10074 4 metal,metal1,acid,acid1b`).
+- **It is one diffusion with the island under the metal.** The clean shot along the tab's row is protected tan
+  (179-195 / 163-166 / 126-130) from x 10014 to x 10041 without a line, where on a row 24 px north, with field east of
+  the island, the island's own outline stands at x 10032-10038 (`tools/px.py row 4434|4410 10002 10092 3`). The line at
+  x 8868 in the metal shots is the bit line metal's edge.
+- **South of the gate the bit line's side is as wide**: x 8872-8904, y 3278-3300 (`D 8838,3276:8882,3327` drew it to
+  x 8882): chip 2's stripped shot red over green by 19, the clean shot 143 / 116 / 88, and tan without a line from under
+  the contact's pad to x 8876.
+- **The land's east edge crosses the gate**: `tools/t.sh cdp1 wl_edges.py row 3264 8826 8936` has a line at x 8905-8907
+  in all four shots, in the write line's poly, in line with the tab's east edge (`row 3241`: 8906) and the south part's
+  (`row 3289`: 8906); the control row 3215, above the tab, has field from x 8867 to x 8920.
+- Every copy: `cache/scratch/cdp1/r19/mosB.png` (the eleven copies in chip 2's two shots and the clean shot);
+  sub-pixel medians of rows A and C, `tools/cdp1_sr.py 8825 3195 110 140 --up 4` (`srA.png`, `srC.png`).
+
+Drawn: `D 8866,3233:8900,3299` in the cell (5 px clear of the leg `P 8905,3250:8930,3322`, whose west edge line is at
+x 8913 and the land's at x 8906, one band of 13 px; no box there). The extraction now gives the eleven pass
+transistors W/L 61/28 (36/23 before). `tools/cdp1_r19at.py X0 Y0 X1 Y1` (new) lists the drawn items at a place.
+
+**The cell's other transistors, by their edge lines** (`tools/t.sh cdp1 wl_edges.py`, master and the copies at
+-391,0 and +1170,+1194; all three agree within 1 px):
+
+| Transistor | Lines | Drawn | |
+|---|---|---|---|
+| pull-down 1 (under the bit line metal) | `col 8853`: 3134, 3190, channel-bright between (238 / 175 / 125 in the clean shot) | y 3133-3188 | fits |
+| pull-down 2 | `col 9145`: 3182, 3236 (the gate poly's end at 3248) | y 3183-3242 (and 3180-3240) | 5 px long at the south end; not changed |
+| feedback | `col 8985`: 3094-3098, 3117-3118 | y 3099-3124 | 6 px over the south line; not changed |
+| load 2's strip | `col 9060`: 3237-3238, 3266-3268 | y 3234-3264 | fits within 4 px |
+| load 1's strip | `row 3205`: under the VCC rail's west edge; not read | x 8958-8985 | - |
 
 ## Review
 
