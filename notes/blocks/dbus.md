@@ -1168,6 +1168,46 @@ cells, anything south of y 17000.
 
 Round 1: no findings.
 
+### Run 8 (2026-12-28): the re-read for R20, R28 and R34
+
+**Round 12, full review of run 8's six pieces as one batch** (2026-12-28, a fresh Fable 5.2
+agent; the coordinating session started it from the tracer's brief, unchanged, because an
+agent started for one run has no Agent tool in this environment, and passed its report back
+unedited; images in `cache/scratch/dbus/review-12/`). Pieces: A (the two free ends), B (the
+72 contacts on thin metals), C (the places along the thin metals where no contact is drawn),
+D (the shapes moved), E (the six wires at x 16950), F (the three upside-down `dbus_lat`
+copies). Told to suspect: a free end that is a corner, a T or a strap; the palest holes
+(the latch copies' pads) and the contacts with a bright centre in one chip only; a pad that
+is a box with the metal passing over; a contact missed where `d0_out_n`'s thin metal is dark
+over its 32 boxes, on the 135 px stretches along the rectangles' edges, and at the clean
+shot's green at (17252,11227) and (17122,11011); whether each moved contact is still on its
+pad and under its metal, and whether chain 5's widened pad touches the metal x 17243-17262;
+a row ending on a pad just short of x 16950 (`d7_d`, `d4_d`); a copy's contact on the next
+track or a copy's pad with a poly the master lacks.
+
+What it checked: both free ends in all four shots at 3x (no pad, no arm, nothing on south);
+`tools/padring_hole.py` on all 72 contacts (61 with a centre in both metal shots and a hole
+at the point), and tiles of the 11 exceptions and nine more, the three pale latch pads and
+(17160,13612) among them; views of the places of C1-C5, and mosaics of the whole of
+`d0_out_n` at 1.5x in chip 2's metal shot and the clean shot (no other widened pad; the blobs
+at (17448, 9479 / 10842 / 12212 / 13575) are the metal at its 16 px over a small tan box
+without pits); the moved contacts on their holes and the straps on their bodies by row
+profiles, chain 5's pad clear of the metal x 17245-17263; both `sameconn.py` runs; the six
+crossings of x 16950 (the four poly rows poly in three shots from x 16880 to 17020,
+`tools/ports.py` pairing each with `dlat`, or `bd2` for `d7_c`, within 10 px);
+`tools/rdp1_rings.py` and overlays of the three copies at 2.6x, with the flipped master
+beside them. At (17298,16494) it saw no pad and no hole; Ambiguity 9 is not decided by it.
+
+Findings: none (no connection, and no geometry correction).
+
+Not checked by it: 52 of the 72 contacts rest on the numbers, not on a 4x view; most places
+of piece C were not read in chip 1's fringed stripped shot, and (17080,12391) and five of
+C1's places (y 10368, 11993, 12943, 13101, 15690) rest on the numbers and the 1.5x mosaics,
+the rest of `d0_out_n` on the mosaics alone; the master-against-copy comparison of piece F
+was at 1.7x; no free ends were looked for in the photos beyond the two the drawing has.
+
+Round 12 (at 057b7f2a): no findings.
+
 ## A look along `d_hiz` (run 7, 2026-11-17 16:40 -0600)
 
 The line is `dpad`'s (metal x 17631-17651, `M 17641,7374 y18155`). Looked at here because
