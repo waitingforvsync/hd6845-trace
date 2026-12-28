@@ -22,12 +22,13 @@ N M 7600,2028 vcc
 # -- first stage: small inverter, input from the pad side through the contact at 7381,1684
 C 7381,1684 s=26x26
 M 7381,1640 y1697 w=20             # from the pad side
-P 7385.5,1672 y1901.5 x7426 y1974 w=24   # input gate: down across the rail, then an L round a pocket
+P 7385.5,1672 y1898 x7426 y1974 w=24   # input gate: down across the rail, then an L round a pocket (the L's horizontal part lies y 1886-1910 between its edge lines' centres; drawn 3.5 px south of that until 2026-12-28)
 D 7326,1781:7422,1830              # above the rail: output | gate | ground
 D 7346,1828:7455,1890              # under the rail: output | gate | ground
 D 7398,1888:7458,1962              # pocket below the rail, cut by the L
 C 7413,1860 s=28x30                # ground
 D 7322,1880:7372,1905              # output on down to the load
+D 7346,1903:7400,1937              # ... and east to the L's arm: the output's diffusion fills the corner west of the arm and south of the L (pads run 4, R25; left as field until 2026-12-28)
 D 7325,1900:7348,2046
 P 7301,1938:7374,1996              # load gate
 P 7370,1936:7398,1962              # ... tab to its buried contact

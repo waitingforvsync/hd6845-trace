@@ -401,35 +401,104 @@ reading is chip 2's two shots' and the clean shot's on either side (review round
 6 px beneath a metal's edge line at x 803-808 or 826-832 is not excluded). A field gap there would leave R3 and R5 as drawn before for the nets (the pieces under the bus
 would be loose islands between two gates); it would not change a connection either way.
 
+## Run 4 (2026-12-28): re-read item R25, the rest (RES/LPSTB, CLK and E buffers)
+
+R25 asks, for the first gate of each input buffer, whether a part of its gate poly that runs on past the drawn transistor lies on
+a diffusion (trap 23). Run 2 did the R/W, RS and CS inverters. This run reads the other four buffers, each at its own place:
+four pieces, two builds. **No connection changes; one outline and one poly corner are corrected in the cell `topin`.**
+The measuring tool is `tools/pads_r25.py XC Y0 Y1` (a finger's centre line down a column: red of both metal shots, and chip 2's
+stripped shot's red minus green on the centre line and on both flanks); the rest is `tools/px.py`.
+
+### Pieces 1 and 2. The first stage of LPSTB's and RES's buffer (`topin`, both copies): the L is a gate, as drawn
+
+The gate comes down x 7373-7397 across the ground rail, turns east along y 1886-1910 and south along x 7412-7438 to y 1974
+(RES: 498 px east). The trace already had the L "round a pocket", cutting the pocket's diffusion; it is so in the photos:
+
+- **No line crosses the arm between its corner and the pocket's south edge.** `px.py col 7424 1884 1984 3 metal,metal1,acid`:
+  orange without a break from y 1893 to y 1953 (red 153-184 in chip 2, 131-169 in chip 1), one dark line y 1956-1962 (red 54-59;
+  the active area's south edge), poly again to its end at y 1974. RES (`col 7922`): the same, line at y 1956-1962.
+- **Diffusion lies against both edges of the arm.** `px.py row 1925 7310 7480 3 metal,metal1,acid,acid1b`: west of the arm plain
+  ground from x 7328 to x 7403 with no line in it, the arm's edge line x 7406-7412, poly x 7415-7433, its edge line x 7436-7439,
+  plain x 7442-7448, the pocket's east edge x 7454-7457, field beyond. Chip 2's stripped shot, red minus green (`px.py pt`): west
+  of the arm +10, +15, +20 at (7380,1920), (7395,1925), (7360,1925); east +19, +21 at (7445,1925), (7445,1945); field -14, 0, 0 at
+  (7475,1925), (7300,1905), (7480,1800). The clean shot has the west side bright green (open diffusion) and field khaki
+  (156/143/97). RES: west +12, +10, +21, east +27, +31, field -19 and -3.
+- **The east side is the ground diffusion under the rail, run on south.** In the clean shot the rail's protected south margin
+  (y 1876-1890) is tan down to its end at x 7446 (192/170-176/130) exactly as at x 7358, where the output certainly crosses the
+  rail's edge (188/171-177/128), and pink at x 7470 and x 7300, which are field (179/120/120, 185/111/118)
+  (`px.py col X 1876 1900 1 metal,metal1,acid1b,acid`). RES: tan at x 7944 as at x 7856, not at x 7968. The metal shots have
+  the rail's own edge line there in all four columns alike and decide nothing.
+- **The west side is the output, and wider than drawn.** The trace had field between the load's strip (x 7325-7348) and the
+  pocket (from x 7398) at y 1905-1936. It is one plain area from the outline at x 7319-7322 to the arm (the row above), diffusion
+  by chip 2's red minus green. Drawn: `D 7346,1903:7400,1937`.
+- The L's horizontal part: edge lines y 1884-1888 and y 1908-1912 (`px.py col 7402|7384 1884 1916 2`), poly between. It was
+  drawn y 1889.5-1913.5; the path's corner is moved from y 1901.5 to y 1898. Ground (under the rail) lies north of it east of
+  the column and the output south of it: a channel like the arm.
+
+So the pull-down of each first stage runs round the L: `lpstb_n` = NOT `lpstb`, `res_n` = NOT `res`, as before; W/L in the
+extraction 215/23 (197/24 before the two corrections). `tools/sameconn.py fab9e955`: connections identical, with the package's
+files and with every file.
+
+### Pieces 3 and 4. CLK's and E's buffers (`buf3f`, then `buf2f`): every finger ends free on field at both ends
+
+There is no L in these cells: the gates are straight or hourglass fingers that leave the active area north (free ends) and
+south (the bar that joins them). What R25 asks is whether either end lies on a diffusion the trace does not have.
+
+- **North ends.** Down each finger's centre line (`tools/pads_r25.py X 18246 18300` for x 14438, 14484, 14580 at CLK and
+  17236, 17282, 17378 at E): the supply band's edge line y 18260-18262, the finger's tip y 18264-18272 (orange, red 158-184 in
+  chip 2), one dark line y 18274-18280 (the active area's north edge; it runs the length of the cell), and the finger over the
+  active area from y 18282. On both flanks at y 18263-18268 chip 2's red minus green is -4 to -26 (field), and positive (10-24)
+  from y 18282. Under the band's south margin the clean shot is pink from x 14370 to x 14630 at y 18252
+  (173-198/117-134/120-128), on the fingers' lines and between them, against tan on the load's supply diffusion
+  (190-195/165-178/123-133 at x 14310-14320) (`px.py row 18252 14300 14630 10 acid1b`; E: `row 18252 17170 17430 10`, pink
+  from x 17200 to x 17410). No diffusion under the band there: the tips lie on field.
+- **South ends.** `tools/pads_r25.py X 18452 18512` for x 14438, 14486, 14534, 14581 (E: 17236, 17284, 17332, 17379): one dark
+  line y 18470-18476 across each finger (the active area's south edge), poly on to the bar's south edge y 18502-18508, field
+  beyond. Between the fingers (x 14534) the active area's edge line and the bar's north edge line are one dark band y 18470-18480
+  with no ground seen between them; the bar's south side is field at every x, so the bar gates nothing whichever way that band is
+  read.
+- **`buf2f`** (the second stage, same build with two fingers): the same at CLK (x 14113, 14160 north; 14113, 14186 south), at E
+  (+2798) and at the two flipped copies by the top pads (free ends y 1990-1996 under the supply rail's edge, x 7126, 7173 and
+  +498; bar y 1762-1786, x 7126, 7199 and +498): tip, one line, finger; field on both flanks of each tip; the clean shot pink
+  under the band's or rail's margin beside every tip (`px.py row 18252 14060 14230 10 acid1b`, `row 18252 16860 17030 10`,
+  `row 2012 7070 7240 10`, `row 2012 7568 7738 10`: 168-190/108-132/118-128; RES's row has a dark blot at x 7598-7608, clear of
+  the fingers).
+
+The active area's north edge line lies at y 18274-18280 where the cells' diffusions are drawn from y 18283: within the edge
+line's width, not changed. Equations as before: `clk_n` = NOT `clk`, `clk_b` = NOT `clk_n`, `e_n` = NOT `e`, `e_b` = NOT `e_n`.
+
+### Ambiguities (run 4)
+
+None new. Not read: what lies under the poly of the column's foot at (7373-7397, 1890-1910) (the output is on its west and south
+sides, so nothing depends on it).
+
 ## Status
 
-Current to run 3 (2026-12-27). One Status and one Not done: each run rewrites them.
+Current to run 4 (2026-12-28). One Status and one Not done: each run rewrites them.
 
 - **Output driver** (`outdrv`, 23 copies, `trace/pads_out.txt`) and the **RES and LPSTB buffers** (`trace/pads_in_top.txt`): done.
-  R11 done (run 2). **R21 done (run 3)**: the output pair is six straight gates across seven full-length rows; the two poly
-  "turn-rounds" at the west ends of R3 and R5 were bare diffusion in a gap between two metals and are gone (no net changes);
-  RES's link poly and the second stages' input stubs are on their bodies.
+  R11 done (run 2). R21 done (run 3). **R25 done (run 4)**: the first stage's L is a gate along its whole length at both
+  copies (ground east, the output west), as drawn; the output's diffusion west of the arm was drawn too narrow (width only).
 - **Bottom-right input pads** (`trace/inprot.txt`, `trace/inrow.txt`): the strips, protection cells, node wires and all 40 bond
   pads are `padring`'s. Every buffer equation is firm (`clk_n`, `clk_b`, `e_n`, `e_b`, `rw_a`..`rw_d`, `rs_a`..`rs_d`,
-  `cs_a`..`cs_d`, `res_b`, `lpstb_b`) but gate 0's. R11 and R25 (R/W, RS, CS: the L arm is a second pull-down) done in run 2;
-  **R21 done (run 3)**: all fifteen buried-contact boxes of the four files are boxes at a poly's end in the chip-2 shots at
-  every copy (81 places), as drawn.
+  `cs_a`..`cs_d`, `res_b`, `lpstb_b`) but gate 0's. R11, R21 done. **R25 done**: in the R/W, RS and CS inverters the L arm is a
+  second pull-down (run 2); the CLK and E buffers (`buf3f`, `buf2f`) have no arm, and every finger ends free on field at both
+  ends, at all copies (run 4).
 - **Gate 0** (`rst_ck` = NOT `rst_a_n`): pull-down firm (R92); the equation is marked by one item, the 10 px band where the
   drain meets the load's tie box (`?D 13831,18356:13848,18400`; AMB-081; run 2, piece 4).
 - **Data pads**: `notes/blocks/dpad.md` (done); the data pad section above is the first reading, kept as the record.
+
 
 ## Not done
 
 1. **Gate 0's tie** (13836-13846 x 18352-18396): the one `?` item of `trace/inrow.txt`; not decidable from the views of run 2
    (piece 4). Next: look for a copy of the build (`tools/findcell.py 13722 18262 13890 18508`), or leave it for a sharper shot.
-2. **R25, the rest**: the L arms or free ends of the first gates of the RES/LPSTB buffers (`trace/pads_in_top.txt`: the L round
-   the pocket at (7398-7458, 1888-1962)) and of the CLK and E buffers (`buf3f`, `buf2f` in `trace/inrow.txt`): what lies either
-   side of each, by run 2's piece 5 method (an edge line crossing the poly, and one edge line on each flank with diffusion beyond).
-3. **The horizontal part of the L in `ingrp`** is drawn as channel from x 14626 to 14662; whether the active area runs on under
+2. **The horizontal part of the L in `ingrp`** is drawn as channel from x 14626 to 14662; whether the active area runs on under
    it to x 14689 is not read (width only, same transistor).
-4. Geometry, not changed: the output rows' east ends under the band (x 1872 and 1885; R2's tan runs to the gap's bar at
+3. Geometry, not changed: the output rows' east ends under the band (x 1872 and 1885; R2's tan runs to the gap's bar at
    x 1905) are read on the master and four copies. `inrow`'s VCC band is drawn to y 18258 where its metal reaches y about 18275
-   at the CS group. The driver's gates are drawn to x 745 from the master and one copy.
+   at the CS group. The driver's gates are drawn to x 745 from the master and one copy. The active area of `buf3f` and `buf2f`
+   is drawn from y 18283 where its north edge line lies at y 18274-18280 (run 4).
 
 ## Review
 
