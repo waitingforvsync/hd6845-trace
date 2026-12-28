@@ -74,8 +74,20 @@ Traced, extracting (127 transistors, 85 nets, 0 errors, 0 warnings), overlay-che
     on the same metal: it compares as a buried-contact box. Still assumed "no contact",
     still not provable from these photos. See Ambiguity 9.
 
-Not traced: the latches of bits 4-7 (west of this region, see "Where bits 4-7 go"),
-D7's input line south of y 17000, `d6_out_n` and `d7_out_n`. See "Not done".
+- **run 8 (2026-12-28 17:30 +0000; re-read, no connection changed):** Re-read items R20, R28
+  and R34 for this file, at their own places ("Run 8" below). **R20**: the two thin metals
+  drawn as ending on nothing (chain 6's and chain 7's b taps, (17168,16742) and (17124,16806))
+  are rounded ends over field; all 72 contacts on thin metal are contacts (pad, ring and
+  bright centre in both metal shots, hole or pits in the stripped shots); no contact is
+  drawn, and none is seen, at any of the 79 dark stretches along the thin metals that are
+  not a pad's ring. **R28**: the six lines drawn to the west edge (x 16950) cross it and are
+  carried on by `dlat` and `bd2`. **R34**: the contacts of the three upside-down `dbus_lat`
+  copies lie on their rings. Geometry only: four contacts, one pad and four straps moved
+  3-10 px onto their bodies (chains 1, 2, 4, 5 and 6; `dbus_drv`'s VSS contact).
+
+Not in this region (drawn by other packages since: see the Corrections sections at the end):
+the latches of bits 4-7 (`dlat`), D7's input line south of y 17000 (`busc`), `d6_out_n` and
+`d7_out_n` (`busc`). See "Not done".
 
 ## Inventory
 
@@ -500,11 +512,11 @@ inverted) each leave the chain west in poly and end on a pad in the wiring field
 
 | Chain | `d#_b`: route from the cell (x 17257) | b pad (dot only) | b rectangle, its dot contact | `d#_c`: route | c pad | strap | c rectangle, contact |
 |---|---|---|---|---|---|---|---|
-| 1 | G2's output y 9885-9910 west to x 17220, north x 17220-17240 (in the gap between the metals x 17197-17217 and `dbus_le`'s x 17243-17262) to y 9750, west y 9740-9760 under four field metals (x 17068-17085, 17112-17130, 17155-17172, 17198-17215) | (17030,9751) | 16990-17058 x 10030-10250, (17014,10138) | G4's gate band (y 10156-10171 here) west to x 17190, south x 17180-17200 to y 10335, west y 10325-10345 | (17031,10336) | metal x 17022-17040 south to y 10596, west | 16968-17045 x 10400-10615, (17008,10595) |
-| 2 | G2's output y 11252-11277 west to x 17140, north x 17130-17150 to y 10965, west y 10955-10975 | pad B (17030,10965) | 16980-17090 x 11135-11270, (17010,11205) | leaves at **G3's output** (y 11404-11429): a step (the west run y 11388-11408 ends at x about 17250; only its lower part, y 11410-11429, runs on east into the output band) | (17025,11395) | metal x 17026-17044 south to y 11643, west | 16975-17090 x 11575-11705, (17008,11640) |
+| 1 | G2's output y 9885-9910 west to x 17220, north x 17220-17240 (in the gap between the metals x 17197-17217 and `dbus_le`'s x 17243-17262) to y 9750, west y 9740-9760 under four field metals (x 17068-17085, 17112-17130, 17155-17172, 17198-17215) | (17030,9751) | 16990-17058 x 10030-10250, (17014,10138) | G4's gate band (y 10156-10171 here) west to x 17190, south x 17180-17200 to y 10335, west y 10325-10345 | (17031,10336) | metal x 17025-17043 south to y 10596, west | 16968-17045 x 10400-10615, (17015,10594) |
+| 2 | G2's output y 11252-11277 west to x 17140, north x 17130-17150 to y 10965, west y 10955-10975 | pad B (17030,10965) | 16980-17090 x 11135-11270, (17010,11205) | leaves at **G3's output** (y 11404-11429): a step (the west run y 11388-11408 ends at x about 17250; only its lower part, y 11410-11429, runs on east into the output band) | (17034,11400) | metal x 17026-17044 south to y 11643, west | 16975-17090 x 11575-11705, (17008,11640) |
 | 3 | G2's output y 12620-12640 west under all the field metals to x 16992, north in the open x 16983-17002 | (16992,12331) | 16953-17060 x 12066-12198, (16990,12092) | leaves at **G3's output** (y 12772-12795): north x 17224-17247 to y 12743, west y 12733-12754 | (16992,12741) | metal x 16983-17001 south to y 12893, west | 16950-17060 x 12825-12965, (16972,12893) |
-| 4 | leaves the **vertical poly between G2's output and G3's gate** (x 17264-17290) at y 14034-14053, west under `d4_d`'s metal | (17161,14043) | 17097-17212 x 14090-14215, (17180,14150) | G4's gate band y 14248-14269 west to x 17195, diagonally down-left (centre (17178,14275), (17157,14295), (17143,14315)) to y 14345, west y 14335-14355 | (16946,14345), on the region's edge | metal x 16938-16954 **north** 455 px to y 13890, west | 16885-16995 x 13825-13955, (16922,13890) |
-| 5 | G2's output y 14748-14768 straight west under everything | (16898,14757), 50 px west of the region's edge | 16846-16950 x 15215-15345, (16881,15301) | G4's gate band y 15006-15027 west 60 px | (17201,15018) | metal x 17192-17210 **north** to y 14886, west | 17125-17235 x 14820-14950, (17178,14885) |
+| 4 | leaves the **vertical poly between G2's output and G3's gate** (x 17264-17290) at y 14034-14053, west under `d4_d`'s metal | (17161,14043) | 17097-17212 x 14090-14215, (17180,14150) | G4's gate band y 14248-14269 west to x 17195, diagonally down-left (centre (17178,14275), (17157,14295), (17143,14315)) to y 14345, west y 14335-14355 | (16946,14345), on the region's edge | metal x 16941-16957 **north** 455 px to y 13890, west | 16885-16995 x 13825-13955, (16922,13890) |
+| 5 | G2's output y 14748-14768 straight west under everything | (16898,14757), 50 px west of the region's edge | 16846-16950 x 15215-15345, (16881,15301) | G4's gate band y 15006-15027 west 60 px | (17209,15020) | metal x 17202-17220 **north** to y 14888, west | 17125-17235 x 14820-14950, (17186,14890) |
 
 What was measured, and how (scratch: `cache/scratch/dbus/survey.md`, "run 6"; views
 `s6_*.png`):
@@ -1179,41 +1191,150 @@ D7's are south of the region). What this does not cover: a tap in poly or diffus
 leaves one of the cell contacts' pads inside a pad cell (that is `dpad`'s cell, reviewed
 there).
 
+## Run 8 (2026-12-28 17:30 +0000): Re-read items R20, R28 and R34 for this file
+
+A re-read at the places themselves; **no connection changed** (`tools/t.sh dbus sameconn.py
+65c5a52b` and `.venv/bin/python tools/sameconn.py 65c5a52b`: connections identical).
+New tool: `tools/dbus_r20.py` (`contacts`, `ends`, `under`; it reads the trace, no photo).
+Views in `cache/scratch/dbus/`, named below.
+
+**Piece A, the thin metals drawn as ending on nothing (R20, kind 1).**
+`.venv/bin/python tools/dbus_r20.py ends dbus` lists the two end caps of each of the 44 metal
+items of the file not wider than 22 px and at least 40 px long: 86 caps lie on a drawn
+contact or on another drawn metal, and two are free ends, the two the Re-read item names:
+
+| End | In the photos |
+|---|---|
+| chain 6's b tap, (17168,16742) | a rounded end over field. `tools/t.sh dbus px.py col 17165 16700 16920 6 metal,metal1,acid1b`: metal in both chips to y 16742 (chip 2 207/170/92 there, chip 1 to 16736), the end's outline at y 16748 (57/62/24 and 72/43/38), bare ground from y 16754 (154-161/126-137/80-88 in chip 2, 129-145/108-127 in chip 1) down to the top edge of chain 6's c rectangle at y 16778; the clean shot's protected pink (182-195/115-118/125-130) stops at y 16742 and open ground follows. No pad, no ring, nothing beyond in line. View `r20_b6.png` (3.2x, chip 2's metal shot and the clean shot) |
+| chain 7's b tap, (17124,16806) | the same picture on `r20_b6.png`: a rounded end at y 16805 in the metal shot, the clean shot's pink strip ending there, khaki field round it on three sides; the nearest feature is the c rectangle of chain 6, 30 px east, with field between |
+
+Both stand as drawn ("ends on nothing": the strap to the rectangle that `bd2` draws is the
+metal option not taken, as at chains 0-5). The follower's stops are not what they rest on.
+
+**Piece B, every contact of a thin metal (R20).** `tools/dbus_r20.py contacts dbus`: 196
+contacts in the file, the cells' copies counted; 124 lie under metal wider than 22 px (rails,
+lands, pads' own squares), 72 under a thin metal or at its very end (the tool calls one
+`none`: (17160,13612), whose metal ends 1 px short of the contact's centre). All 72:
+
+- numbers: `tools/padring_hole.py` (a bright centre enclosed by dark in each metal shot, a
+  green patch in the clean shot) and `tools/trunks_holes.py` (the lowest red minus green in
+  the three stripped shots against the pad's median). Every one has a bright centre in at
+  least one metal shot (65 in both) and a hole: red minus green at least 20 below the pad's
+  median in at least one stripped shot at each of the 64 on poly, and pits on the eight on
+  diffusion;
+- views: all 72 as tiles in four shots, 2.1x (`r20_c1.png`, `r20_c2.png`, `r20_c3.png`;
+  `tools/r9c_r20.py POINTS --half 26 --scale 2.1`). Each is a widened pad: a square ring
+  round one bright centre in both metal shots, a cream box with a green hole in the clean
+  shot (flat cream with dark pits for the eight on the capacitor rectangles and the foot
+  inverter's output), a pitted box in chip 2's stripped shot. The palest holes are those of
+  the latch copies' pads (17492,10443), (17492,11808), (17493,13175) (clean shot -12, -5, -4
+  against medians of 31, 36, 28; pale green on the tile; ring and centre plain in both metal
+  shots).
+
+None is a pass-over; none was drawn from a dark stretch.
+
+**Piece C, the other way round: the dark stretches along the thin metals (R20, kinds 2
+and 3).** `.venv/bin/python tools/r9c_body.py --file dbus --tracks` runs the two-chip metal
+test along every straight piece of the top-level thin metals (50 pieces; the pieces inside
+the cells `dbus_lat` are short and end pad to pad), and `... | .venv/bin/python
+tools/dbus_r20.py under dbus` says what is drawn beneath each stretch of 14 px or more
+without metal in both chips: 143 stretches, 64 at a drawn contact (a pad's ring), 79 not.
+
+- Of the 79, 56 are on `d0_out_n`'s thin metal (x 17448, 8,469 px down the cell column): 32
+  over a drawn buried-contact box, 20 over a drawn diffusion or its edge, 3 over a poly row,
+  and one (y 16424-16475) over the west edge of the metal's own strip and the corner of the
+  foot inverter's tie box (`r20_16450.png`, 4.2x, four shots: the strip is drawn from
+  x 17450, 2 px east of the centre line, which is why the tool finds nothing; chip 1 shows
+  the metal's body through the stretch). The other 23: `d6_in`'s three (below); M_c over
+  the latch's two boxes; the rows the long metals cross (`rd_b0`'s gate band, chain 7's b
+  tap, chain 3's and chain 5's b taps, chain 4's c tap and diagonal, `d3_in` and `d5_in`);
+  and the stretches of 135-137 px where `d2_out_n`, `d4_out_n` and `d5_out_n` lie on the
+  east edge of a capacitor rectangle (run 5's review and run 6's round 1 read those).
+- The hole test along the same pieces (the tool's `clean:` column: red under 24 over green
+  on the centre line in the clean shot): every hit of 14 px or more with a minimum of 1 or
+  less that is not at a drawn contact was looked at on tiles (2x, four shots; `r20_p1.png`,
+  `r20_p2.png`), 29 places. (17252,9135), (17252,9182), (17252,11227), (17252,11285) on
+  `dbus_le` and (17122,11011) on `d1_out_n`: the clean shot's interference green over
+  field, wider than the metal, nothing in the other three shots, the metal at its own width
+  (trap 26, last case). (17122,12306), (17080,12391), (17080,12340): a residue blot on chip
+  1. (17037,12923): flat cream of chain 3's c rectangle under the metal. Thirteen on
+  `d0_out_n` (y 9079, 9196, 9479, 10368, 10483, 11849, 11993, 12212, 12943, 13040, 13101,
+  13215, 16319): tan diffusion or a drawn buried-contact box under a metal that keeps its
+  16 px ((17448,9479): the box `B` 17436-17458 x 9460-9488 is drawn, `r20_9479.png`, 2.6x,
+  four shots), no hole in a box's middle, no pad. (17448,15757), (17448,15690),
+  (17165,16442), (17210,16136), (17318,9042), (17318,9169), (17318,9016): rows and boxes
+  crossed, no pad.
+- `d6_in`'s metal x 17298: the stretches y 15957-15993 and 16109-16145 are the pass-overs of
+  chain 7's two boxes that run 3 and run 7 describe, and y 16476-16516 is Ambiguity 9
+  (AMB-021). `tools/trunks_holes.py 17298,15975 17298,16127 17298,16494 17297,16662 --r 12`:
+  the clean shot's lowest red minus green within 12 px is -10, -11 and -19, each 5-12 px off
+  the metal's centre line (a box's rim), against -23 on the centre of the real pad
+  (17297,16662); `tools/padring_hole.py` finds the green patch 17, 16 and 17 px from the
+  three points and 9 px (area 169) at the pad. Nothing new for AMB-021: it stays open.
+
+No contact is drawn at any of these places, and none is seen.
+
+**Piece D, what was moved (geometry only).** `tools/r9c_body.py --file dbus --all` and the
+contact numbers showed five straps and five contacts drawn 3-10 px off; moved onto the
+metal's body and the holes, and the overlay fits (`r20_c5.png`, 3.2x, both metal shots and
+the clean shot, before the move; `r20_fix12.png`, 2.2x, after):
+
+| Item | Was | Is |
+|---|---|---|
+| chain 5's c pad, contact and strap | pad 17183-17220, C (17201,15018), strap x 17201 to y 14886, C (17178,14885) | pad 17190-17228, C (17209,15020), strap x 17211 to y 14888, C (17186,14890) |
+| chain 2's c pad contact | C (17025,11395) | C (17034,11400) |
+| chain 1's c strap and rectangle contact | strap x 17031, C (17008,10595) | strap x 17034, C (17015,10594) |
+| chain 4's c strap | x 16946 | x 16949 |
+| chain 6's b tap | x 17165 | x 17168 |
+| `dbus_drv`'s VSS contact (the cell, so all four) | C (17362,9382) | C (17370,9388) |
+
+**Piece E, the six lines drawn to the west edge (R28).** `dbus_le` (16950,13614), `d4_d`
+(y 14000), `d5_d` (14696), `d6_d` (15173), `d7_d` (15650), `d7_c` (16758). One view of the
+six crossings with every file's trace outlined, 3.3x, chip 2's metal shot and the clean shot
+(`r20_ports.png`: `TRACE= .venv/bin/python tools/quad.py 16870 Y-32 180 64 --scale 3.3
+--layers metal,acid1b --traceall`), and `tools/t.sh dbus px.py row Y 16890 17010 8
+metal,acid,acid1b` for the four poly rows: each row is poly without a break from x 17010 to
+16890 (open: clean shot 103-143/36-98/31-72 red-brown, chip 2 orange with blue 42-68; salmon
+213-222/156-169/104-114 under the two metals x 16938-16962 and 16986-17002), with no pad at
+the boundary; `dbus_le`'s metal leaves its pad (16990,13612) west and `d7_c`'s metal runs
+through x 16950 at full width. `dlat` and `bd2` draw each on from there
+(`tools/openports.py --prefix dbus`: 35 joined, no open end). R28's case in this file,
+`rd_b0`, was corrected in run 4.
+
+**Piece F, the upside-down `dbus_lat` copies 1-3 (R34).** `.venv/bin/python
+tools/rdp1_rings.py dbus_lat dbus`: of the eleven contacts of the cell, nine lie within 6 px
+of their ring at all three copies in at least one chip's metal shot (median shifts 0-6 px,
+spread under 3). The other two: line 182, the VSS land's contact, 5,9 px off at all three
+copies (under the rail, where the copy's land runs into `dbus_drv`'s: one long ring, x
+17363-17381, y 10731-10765 at copy 1); line 204, the 24 x 83 px VCC contact, whose shift
+along its long side means nothing. The copies' eighteen pads of thin metals are among piece
+B's tiles (`r20_c2.png`, `r20_c3.png`): each on its ring. So the placement
+(`mx=17440 rot=180`) puts contacts and metal where the photos have them, and the per-copy
+wiring is as "Units 1-3, and what differs from copy to copy" says. The same tool on the
+other cells: `dbus_drv`'s VSS contact was 9,6 px off at every copy (moved, piece D);
+`dbus_in`, `dbus_in2` and `dbus_r9l` within 8 px, but for the long rail contacts.
+
 ## Not done
 
-- **The latches and bus inverters of bits 4-7**: not in this region. `d4_d`..`d7_d` leave
-  west at x 16950 (y 14000, 14696, 15173, 15650) towards the gate column x 16480-16800,
-  y 13950-15700, where `dbus_le` has its eight taps (see "Where bits 4-7 go"). That column
-  is `areg`'s right-hand column down to y 14700 and `bd2`'s below; `db_b4`..`db_b7` are
-  expected to be driven there. First thing to try: `findcell` with `dbus_lat`
-  (17230 8885 17590 9370) and `dbus_drv` restricted to 16450,13900:16850,15750.
-- `rd_b0` west of (16950,16712) (metal; see its section) and `d1_out_n` west of
-  (16950,16344) (poly): both drivers are outside the region.
-- `d6_out_n`, `d7_out_n`: not drawn, and not in this region: both leave their pad cells
-  south of y 17000 (`busc`'s area). Seen in run 5 (`s5_d67cell.png`, 2.6x, both stripped
-  shots): D6's poly comes west out of its cell along y 17331-17353 to a pad (17600,17340)
-  with a contact, and a metal runs SOUTH from the pad to (17600,18084)
-  (`tools/follow.py 17601 17370 S`; nothing goes north); D7's comes west along
-  y 18936-18958 and turns north up the channel at x 17592-17612 (edges at y 18400-18900).
-  So these two are driven from below the column, not from the staircase.
-  `d2_out_n`..`d5_out_n` are drawn to their end pads (run 5); the poly
-  that leaves each end pad west (y 16214, 16085, 15954, 15826) goes into the column west
-  of x 16950 (`bd2`'s right-hand column), where their drivers must be, with D1's
-  (16950,16344) and `rd_b0`'s metal.
-- `d7_in` south of y 17000 to D7's protection; `d7_c`'s metal west of x 16950.
-- Seen in run 5 and not looked at: a second staircase of pads with polys west lies
-  between the end pads of `d2_out_n`..`d5_out_n` (about (16862,15990), (16905,16125),
-  (16950,16255)), on or west of the region's edge.
-- `d_hiz`'s driver: not in this region (run 7: no tap between y 7374 and 17000). The lead
-  is the metal that leaves it west at (17630,17085), in `busc`'s area.
-- `dbus_le` west of x 16950: drawn to the region's edge only; its eight taps and its
-  south-west end (16772,15800).
-- Ambiguity 9 (the box beside `d6_in`'s metal; AMB-021): read twice now (runs 3 and 7),
-  assumed no contact. Nothing more can be had from these photos; it is settled by a better
-  photo or by behaviour, not by another look.
+Nothing in the region (16950-17700 x 5300-17000) is undrawn (run 7; no change in run 8).
+What earlier runs listed here as leaving the region has since been drawn by the packages it
+leads into; the Corrections sections at the end of this file say where each went (`dlat`:
+the latches and bus inverters of bits 4-7 and `dbus_le`'s taps; `bd2`: the `d#_out_n`
+drivers, `d7_c`'s capacitor, the two unstrapped rectangles of chains 6 and 7; `busc`:
+`d6_out_n`, `d7_out_n`, `d7_in`, `d_hiz`'s driver; `cdp4`: `rd_b0`).
+`tools/openports.py --prefix dbus`: 35 joined, no open end.
 
-**Inside the region nothing else is left** (run 7): every other item above leaves it, to
-`dlat`, `busc` or `bd2` (rest).
+Left open, and not to be had from another look at these photos:
+
+- **Ambiguity 9 (AMB-021)**: the box under `d6_in`'s metal at (17310,16488), a `?D`: read by
+  three readers (runs 3 and 7, and run 7's review), assumed no contact. Run 8 adds only that
+  no pad and no hole are there by the same tests that pass at all 72 contacts of thin
+  metals. Settled by a better photo or by behaviour.
+- The other `?` items of the file (Re-read item R12) and the lines that pass a pad (R11)
+  were not part of run 8.
+
+Re-read items for this file: **R20, R28 (its six ports) and R34 (the `dbus_lat` copies):
+done, run 8.** R11 and R12: open.
 
 ## Note (coordinator, from the handoffs of 2026-11-17/18)
 
