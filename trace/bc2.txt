@@ -681,9 +681,9 @@ M 9600,15995 y16060 w=12               # output metal south (port: it runs on to
 # the tie (review round 10: not at x 9566-9578, where the pocket is field; it is the framed box (9538-9564,
 # 15992-16020) under the thin metal x 9552, which passes over it without contact: the unit's tie mirrored). The
 # overlap of poly and diffusion inside the box is not resolved: ?
-?D 9541,15996:9561,16024               # finger: from the strip north into the box
-?P 9541,15990:9561,16014               # the top band's tab south over it
-?B 9538,15992:9564,16020               # tie (buried contact)
+D 9541,15996:9561,16024                # finger: from the strip north into the box (firm since run 18, 2026-12-28: read at its own place, as tl1's and bc4's copies)
+P 9541,15990:9561,16014                # the top band's tab south over it
+B 9538,15992:9564,16020                # tie (buried contact)
 # X2's exit west (review round 10: the arm and the buried contact confirmed; the thin metal x 9415-9430 passes
 # over the box WITHOUT contact: no hole, no pad, 10 px wide there). In the gap west of the rail a diffusion arm
 # x 9441-9457, y 16016-16047 (no edge line inside; stripped red - green 16-37, as the strip east) runs up to the
@@ -716,10 +716,10 @@ N D 9556,15915 bc2_w15915
 D 9570,15907:9645,15934                # band east under the load onto the VCC land
 P 9579,15890:9628,15956                # load gate (review round 13: the poly runs to y 15956; the line y 15934-15938 is the band's south edge)
 P 9579,15850:9600,15892                # its stem north
-?D 9553,15862:9567,15900               # finger north into the box
-?P 9562,15850:9582,15866               # the stem's tab west into the box
-?P 9538,15850:9556,15866               # the row's end in the box
-?B 9548,15848:9568,15868               # tie and exit (buried contact)
+D 9553,15862:9567,15900                # finger north into the box (firm since run 18, 2026-12-28)
+P 9562,15850:9582,15866                # the stem's tab west into the box
+P 9538,15850:9556,15866                # the row's end in the box
+B 9548,15848:9568,15868                # tie and exit (buried contact)
 P 9420,15849:9540,15865                # the row from the west: under the rail (over field: no gate) and the gap
 P 9403,15845:9437,15879                # pad
 C 9420,15862 s=20x20
@@ -785,8 +785,9 @@ D 9564,16116:9640,16142                # the strip under the plate, onto the VCC
 P 9578,16088:9631,16158                # the plate (gate C's poly)
 D 9635,16068:9691,16150                # VCC land, on south under the M rail's slot contact
 M 9636,16080:9690,16160                # M rail, on south
-?P 9534,16100:9560,16136               # tab of the row south
-?B 9532,16114:9562,16141               # tie (buried contact) on the block's tip (review round 15: the frame is x 9532-9562, y 16116-16140)
+P 9532,16100:9544,16133                # tab of the row south, on the box's west part (run 18, 2026-12-28: was ?P 9534,16100:9560,16136; bc4's T4 geometry, tl1_ub's)
+B 9530,16115:9562,16135                # tie (buried contact) on the block's tip, to its ring (run 18: was ?B 9532,16114:9562,16141)
+D 9536,16119:9557,16132                # the block's tip widened west into the box (run 18)
 D 9552,16118:9566,16142                # the block's tip under the box
 D 9413,16096:9443,16156                # the west strip under the thin metal x 9420
 D 9428,16150:9438,16190                # its foot
@@ -817,15 +818,16 @@ M 10050,15830 y16130 x10138 y16300 w=13
 # west and about 8 px wide, over field beside the block. Drawn to y 16370, the claim's south edge (port):
 # bc4 draws it on to its end pad (9554,17518) (trace/bc4.txt, run 2); tools/follow.py's route beyond that pad
 # ("to y 17568, west to x 9358, north to y 17428") is another wire's.
-?M 9555,15840 y15886 w=13              # over the box (9548-9568, 15848-15868)
+M 9555,15840 y15886 w=13               # over the box (9548-9568, 15848-15868); firm since run 18 (2026-12-28), as the three below
 M 9552,15884 y15996 w=13               # over the node of bc2_w15915 (tan, no hole) and gate rows' edges
-?M 9552,15994 y16031 w=13              # over the box (9538-9564, 15992-16020)
+M 9552,15994 y16031 w=13               # over the box (9538-9564, 15992-16020)
 M 9552,16029 y16106 w=13               # over bc2_w16035's strip (tan, no hole) and the row y 16088-16106
-?M 9552,16104 y16141 w=13              # over the box (9532-9562, 16116-16140)
+M 9552,16104 y16141 w=13               # over the box (9530-9562, 16115-16135)
 M 9553,16139 y16190 w=12               # over bc2_p16067's block (tan, no hole)
-M 9549,16186 y16230 w=8                # the narrow stretch, 5 px west, over field (review round 17: probably full width, x 9546-9559,
+M 9553,16186 y16230 w=12               # run 18: full width here too (both edge lines at x 9542 and x 9564 on every row in both metal shots; was x 9549, w=8:
+                                       # the west half alone is bright, a lengthwise line at x 9552-9554 is the block's west edge under it)   (review round 17: probably full width, x 9546-9559,
                                        # its east part dark over the block's west edge; left as it shows)
-?M 9549,16228 y16246 w=8
+M 9553,16228 y16246 w=12               # over the block's south edge and the row's north edge (run 18: firm, full width)
 M 9551,16244 y16370 w=12               # over the row y 16243-16262, land 7's arm and on south (port)
 
 # ================================================================ run 12 (2026-11-27), piece dec2: bc2_e15517 on from its pad, out of the package
@@ -981,4 +983,4 @@ C 10463,18753 s=28x28
 # eof_w16674: on the box's rows one edge line of 7 px lies between the two, no field; above and below 14 px and more of
 # dark field gap. Joined, uncertain.
 D 9036,16781:9250,16996
-?D 9245,16922:9262,16942
+D 9245,16922:9262,16942                # the join, firm since run 18 (2026-12-28): one gap bar of 7 px on the tab's rows, as over the capacitor's own body between its other metals

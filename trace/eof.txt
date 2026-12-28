@@ -7590,9 +7590,10 @@ D 9684,16152:9790,16178                # load strip under the plate to the VCC l
 D 9636,16150:9696,16195
 P 9702,16112:9752,16193                # load plate, with the pad of the thin metal x 9720 on its top bar
 P 9750,16111:9791,16124
-?P 9769,16120:9789,16141               # the tie, uncertain as in the cell
-?D 9767,16129:9789,16155
-?B 9765,16124:9793,16145
+P 9774,16119:9790,16147                # the tie: the top bar's tab into the box (bc2 run 18, 2026-12-28: read at its own place and firm, as bc4's T8;
+                                       # was ?P 9769,16120:9789,16141, ?D 9767,16129:9789,16155, ?B 9765,16124:9793,16145)
+D 9774,16135:9790,16156                # the box's ground, one with the strip
+B 9768,16125:9794,16160                # the box to its ring (its U lies inside the strip)
 #    third pull-down: gate y 16190-16210 between the node and the VSS box of the unit below; its poly turns
 #    south west of the rail into the top bar of the lower unit's plate
 D 9822,16172:9864,16220                # (top was y 16180: drawn up into the node, whose south edge is y 16179 since review round 21)
@@ -7633,9 +7634,11 @@ D 9636,16190:9696,16273                # VCC land
 C 9664,16212 s=22x80                   # second slot contact (ring ends y 16166 and y 16256)
 P 9702,16212:9752,16291                # load plate
 P 9750,16212:9796,16237
-?P 9780,16233:9798,16273               # the tie, uncertain as in the cell
-?D 9769,16249:9798,16273
-?B 9778,16245:9802,16275
+P 9780,16231:9796,16263                # the tie: the top bar's tab into the box (bc2 run 18, 2026-12-28: read at its own place and firm, as bc4's T10;
+                                       # was ?P 9780,16233:9798,16273, ?D 9769,16249:9798,16273, ?B 9778,16245:9802,16275)
+P 9791,16259:9803,16272                # the tab's corner at the box's south-east
+D 9770,16251:9795,16263                # the box's ground, one with the block west of it
+B 9772,16241:9802,16273                # the box to its ring
 # the copy's own VSS box at the foot of the lower stack (contact: elongated ring y 16412-16448)
 D 9826,16400:9866,16460
 C 9841,16430 s=24x34
