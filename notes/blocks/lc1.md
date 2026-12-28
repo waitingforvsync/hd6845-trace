@@ -8,14 +8,20 @@ as a pull request).
 
 ## Status
 
-2026-12-23 08:46 +0000 (run 5). **The strip and the band above it (x 4400-6450, y 6350-8067) are drawn, by this
+2026-12-28 15:53 +0000 (run 6). **The strip and the band above it (x 4400-6450, y 6350-8067) are drawn, by this
 package and by `eof`, `busl`, `urch`, `tla`, `lc2`'s cell copy; nothing is known to be undrawn, and no `?` item
 is in the file.** This package's own: gate column W (x 4750-5100, y 6940-8067: eight gates, 17 transistors) and
 where its wires go, gate E1 of cluster E (2 transistors), latch D's upper unit (5 transistors, a copy of
 `tl1_ub`; the lower unit is `lc2`'s), the supply metals of run 3 and `r10_b5_q`'s source side. 24 transistors in
-the file; full extraction with every trace file: 2,564 nets, 5,418 transistors, 0 errors, 0 warnings.
+the file; full extraction with every trace file: 2,580 nets, 5,421 transistors, 0 errors, 0 warnings.
 `tools/openports.py --prefix lc1`: no open end but the port `lc1_w7862` (6103,8067), which is joined in the
 extraction (`lc2`'s cell copy carries the thin metal on).
+
+**Run 6 (re-reads, nothing redrawn; "Run 6")**: R11 at the two contacts `tools/padjoin.py` lists in the strip,
+`rst_c`'s pad (5583,7519) (the metal from the west and the branch north are both on it) and `eof`'s pad
+(5537,7561) (its metal leaves west; `ral_stb`'s arm east of it is a separate metal, 10 px of open poly between):
+both as drawn. R94: no drawn poly of the strip ends over field without a pad, a tie or a gate at its end
+(`tools/lc1_r94.py`), and the three gate ends beside thin metals are overhangs of drawn gates.
 
 **Run 5 re-read every gate and diffusion of the file that lies in the open (no metal above) in the two chip-2
 shots (R16; "Run 5")**: the column had been calibrated "in the open" with `tools/classmap.py --open` in 2026-11.
@@ -495,6 +501,87 @@ and R43 read them in the chip-2 shots).
    gate at that height, and gates 4, 5, 7 have the same strip joined in the open. The nets are the same either
    way.
 
+## Run 6 (2026-12-28): R11 at the strip's two listed contacts, R94 for the strip
+
+Tom Seddon's checkout, an agent on Claude Fable 5.2, 2026-12-28 15:53 +0000. One batch of re-reads, nothing redrawn:
+`trace/lc1.txt` and `trace/eof.txt` are as they were. Views `r11_a.png` (both metal shots, 4x) and `r11_b.png`
+(the overlay) in `cache/scratch/lc1/`; every number below is from the command named with it.
+
+### R11: `rst_c`'s pad (5583,7519), `trace/lc1.txt`
+
+`tools/padjoin.py --file lc1` lists one contact: two metals are drawn onto this pad, the metal from the west
+(`M 5416,7520 x5596 w=16`, from the pad (5429,7520)) and the branch north (`M 5584,7524 y7346 ...`, to the port
+(5713,6900)); the poly row y 7518 leaves it east, and nothing is drawn south. **Both metals are on the pad, as
+drawn.**
+
+| Side | What the shots show | Command |
+|---|---|---|
+| west | the metal is bright (chip 2 red 186-224, chip 1 198-238) to x 5560; one dark run x 5564-5574 (red 49-90 / 56-129: the ring); the centre x 5578-5586 (150-172 / 144-198). No ground and no open poly between body and ring. The clean shot is protected pink (181-197/115-129/116-124) to x 5564 and has the green hole from x 5574 (131-153/146-168) | `tools/px.py row 7520 5540 5590 2 metal,metal1,acid1b`; `tools/bc2_r11.py 5583,7519 --clean`: W 25 px (its count takes the dim centre in; ring 14) and 16 px, clean shot P to the ring; `tools/follow.py 5480 7520 E --gap 16` ends on the pad (5584,7518) |
+| north | the metal is bright to y 7496 (chip 2 161-204; chip 1 to y 7494, 194-228); dark y 7498-7512 (two lines of the ring, y 7500-7502 and 7508-7510, with a half-bright sliver of 4 px between, red 100-123, in both chips); the centre y 7514-7522 (152-184 / 136-185). Nothing but the ring between body and centre. The clean shot is pink (184-187/115-120/124-126) down to y 7496, green over red from y 7516 (the hole) | `tools/px.py col 5584 7476 7526 2 metal,metal1,acid1b`; `tools/bc2_r11.py`: N 19 and 21 px; `tools/follow.py 5584 7484 S --gap 16` ends on the pad (5581,7522); `tools/tl5_tracks.py v 5584 7440 7530`: no metal in both only at 7496-7515 (the ring) |
+| south (control: no metal arrives) | ring y 7526-7538, then 8 px half-bright (chip 2 119-140/106-133/66-79, bare ground) at y 7542-7546, then the north edge line of `ral_stb`'s arm y 7548-7556 and its body from y 7558: 41 and 39 px in the tool's count; the clean shot leaves the protected colour for green (114-121/143-153) at y 7544-7550 | `tools/px.py col 5584 7524 7566 2 metal,metal1,acid1b`; `tools/bc2_r11.py`: S 41 / 39 px, clean `G10 k3 P9 k1 G11` |
+| east | open poly (the row y 7518): orange 141/103/55 and 145/82/39, no metal for 34 and 40 px, then the thin metal x 5631 crossing | `tools/bc2_r11.py`: E |
+
+Trap 16's three tests: (a) the follower started on each metal stops on the pad; (b) each arriving metal shows the
+ring only (14-16 px of dark, against 30 px and more with bare ground on the south side, where the arm passes);
+(c) neither is a stub flush with the other's edge: the west metal arrives head-on at the ring's west side, the
+north one at its north side, each as wide as the ring's opening (`r11_a.png`).
+
+### R11: the west pad of `lc1_w7733`'s row (5537,7561), `trace/eof.txt` (`eof` run 78's piece)
+
+`tools/padjoin.py --file eof` lists one contact of that file inside the strip: the pad's metal box and the thin
+metal that leaves it west and turns south at x 5473 (`M 5535,7565 x5473 y7954 x5516 y8072 w=13`). East of the pad
+`ral_stb`'s arm lies on the same row from x 5577; it is drawn as a separate metal. **As drawn: the pad's own metal
+leaves west, and the arm east of it is not on the pad.**
+
+| Side | What the shots show | Command |
+|---|---|---|
+| west | the metal is bright to x 5516-5518 (chip 2 184-208, chip 1 198-217); one dark run x 5522-5530 (78-133 / 49-93); the centre x 5532-5542 (156-200 / 146-214). The clean shot is protected (177-192/94-127) to x 5522 and has the hole x 5532-5544 (165-180/162-172) | `tools/px.py row 7562 5500 5592 2 metal,metal1,acid1b,acid`; `tools/bc2_r11.py 5537,7561 --clean`: W 15 px in both chips; `tools/follow.py 5474 7650 N --gap 16`: corner (5479,7564) east, end (5541,7562) |
+| east | ring x 5546-5556, then **open poly** for 10 px, x 5560-5566 (chip 2 138-153/101-124/52-63, chip 1 143-157/72-93/38-47: orange), a dark line x 5568-5572 (the arm's own end), and the arm's body from x 5576 (chip 2 169-212). The clean shot is salmon (206-219/151-171/105-117, poly under a margin) right across, as it must be either way | the same row; `tools/bc2_r11.py`: E 38 and 44 px with `o5(145/100/54)` and `o11(143/78/41)`; `tools/follow.py 5600 7562 W --gap 16` does not reach the pad: it turns south at x 5573 (the arm's own corner) |
+| north, south | no metal: ring, 5-7 px of bare ground (135/129/79; 141/128/78), then the edge lines of the metals that pass 31-36 px away | `tools/bc2_r11.py`: N 31 / 33, S 36 / 36 px |
+
+The thin metal's body is 14-15 px between edge lines at y 7553 and 7575 (west arm) and at x 5462 and 5484 (the leg
+south: `tools/px.py col 5510 7546 7580 2`, `row 7700 5456 5490 2`), so the drawn 13 px line lies on the bright body.
+
+Two things on that arm that are not contacts (the follower lists a "contact candidate" at (5501,7565)):
+
+- **(5492-5506, 7552-7568)**: chip 2's metal has a notch in its north edge there (on y 7557-7560 red is about
+  64-110 at x 5492-5503 and 144-190 on both sides) and the clean shot a wedge of unprotected colour that narrows
+  from the metal's north edge to a point at y 7568 (`tools/textmap.py 5486 7552 5516 7574 1`); chip 1's metal shot
+  is whole. No ring in either metal shot and no closed hole: the wedge is open to the ground north of the metal
+  (red minus green 0-15 at its mouth, y 7556-7560, and 16-40 toward its tip), and nothing is drawn or seen under
+  the metal there (field). A blemish, or a nick in the metal's edge; not a connection.
+- **the corner (5476-5488, 7562-7568)**: chip 2's stripped shot is green over red there (137-140/147-153/83) in
+  the metal's ghost; both metal shots are full-bright with no ring (197-226) and the clean shot flat protected
+  pink (180/114/121): a fringe colour of the ghost over field (`tools/px.py row 7565 5462 5500 2 all`).
+
+### R94: poly ends that gate nothing, under or beside a thin metal
+
+New tool `tools/lc1_r94.py` (its docstring gives the classes and the limits). `ends X0 Y0 X1 Y1` thins the drawn
+poly of every file to its centre lines and classes each end of a line at most 30 px wide by what is drawn
+within 14 px of it: a metal contact (pad), a buried contact (tie), a diffusion (gate: the overhang of a drawn
+gate), or nothing (free), and lists each free end with the thin metals (mean width 30 px or less) within 20 px.
+A free end beside a thin metal is trap 47's suspect.
+
+`.venv/bin/python tools/lc1_r94.py ends 4400 6350 6450 8067 --all` (the whole strip and the band above it, every
+file): **pad 22, tie 18, gate 13, free 0.** No drawn poly of the strip ends over field without a contact, a tie or
+a gate at its end. (The tool does find free ends where there are some: `ends 6250 2500 7100 4450` lists
+(7020,3987), a poly of `trace/tc1.txt` line 377 that ends under the thin metal of line 811: not this package's;
+in the handoff as a lead for R94 at `tc1`.)
+
+Each of the 13 gate ends is the overhang of a gate its own poly makes on a drawn diffusion 2-14 px from the end
+(the tool prints the diffusion and "crossed by this poly" for all 13). Three have a thin metal within 30 px, all in
+latch D's upper unit (the copy of `tl1_ub`), and were read with `tools/lc1_r94.py cut` down the metal:
+
+| End | Thin metal | Reading |
+|---|---|---|
+| (6087,7999): west end of `rcs_x1`'s row (the copy's row y 7990-8008) | `lc1`'s x 6103 (line 327), which lies over the unit's column | the row is channel-bright under the metal (236-248/165-179/122-127 at y 7992-8000) with tan diffusion on both sides (y 7964-7980, 8012-8032): the drawn transistor on the column x 6089-6124. The end is 10 px west of the column's edge; no room and no metal beyond it for another strip. `cut v 6103 7872 8064 --at 7999 --step 4` |
+| (5985,7877): east end of the third pull-down's band (y 7867-7889) | `eof`'s x 5974 (line 5844; thin metal W of the master) | salmon on the row's rows (192-210/136-161/106-125 at y 7868-7880) between tan above (y 7844-7860) and below (y 7888 on): the drawn channel on the diffusion x 5934-5977, whose east edge the metal covers. The end lies 18 px beyond that edge and 10 px short of the next row's end (6005), as the master's comment says ("the band under thin W ... is another poly"). `cut v 5974 7760 7980 --at 7877,7921 --step 4` |
+| (6006,7921): west end of the stack's upper gate row (y 7911-7931) | the same, 25 px away | not under the metal; the metal's column is tan (the node's strip) on these rows with no bright band: no second gate there |
+
+So R94 finds nothing in this strip: there is no row end "with nothing on it", and the three gate ends near thin
+metals are overhangs of drawn gates. What the list cannot see: a poly end that nobody drew (the strip's audit for
+undrawn poly is run 3's, `tools/bd1_audit.py`, and run 5's `tools/wl_open.py`).
+
 ## Ports
 
 Also in `ports.d/lc1.txt`. The strip's edges are y 6900 (north; y 6350 for the supply legs, which run 3 drew
@@ -864,9 +951,10 @@ Round 7 (at 0195a6e2): no findings.
 
 ## Not done
 
-True after run 5 (2026-12-23). Nothing in the strip is known to be undrawn (`tools/undrawn.py 4400 6350 6450
+True after run 6 (2026-12-28). Nothing in the strip is known to be undrawn (`tools/undrawn.py 4400 6350 6450
 8067 --layers DPM`; `tools/bd1_audit.py 4400 6350 6450 8067`, run 3), and the re-reads this package's rows name
-(R16, R41, R43, R65, R35, R46) are done for `trace/lc1.txt`. Left:
+(R11, R16, R41, R43, R65, R35, R46, R94) are done for `trace/lc1.txt` and, for R11 and R94, for what the other
+files draw in the strip. Left:
 
 1. **Ambiguity 9**: the open side of the load tie of latch D's upper unit is read in chip 1's clean shot only;
    chip 2's stripped shot has a line there that is deeper than its controls. Nothing to do in these photos.
