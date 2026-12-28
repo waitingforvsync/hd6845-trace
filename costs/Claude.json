@@ -1,40 +1,40 @@
 {
  "who": "Claude",
- "generated": "2026-12-28T18:27:37+00:00",
+ "generated": "2026-12-28T18:55:35+00:00",
  "price_source": "Claude API list prices per million tokens, as of 2026-11-03",
  "unpriced_models": [
   "claude-opus-5-6"
  ],
- "responses": 778,
+ "responses": 898,
  "first": "2026-12-28T15:08:40.801000+00:00",
- "last": "2026-12-28T18:27:34.039000+00:00",
- "total_cost": 100.32,
- "review_cost": 32.95,
+ "last": "2026-12-28T18:55:35.292000+00:00",
+ "total_cost": 118.65,
+ "review_cost": 37.32,
  "tokens": {
-  "input": 1567,
-  "output": 635229,
-  "cache_write_5m": 4286728,
-  "cache_write_1h": 171138,
-  "cache_read": 156989087
+  "input": 1808,
+  "output": 752972,
+  "cache_write_5m": 5114368,
+  "cache_write_1h": 188474,
+  "cache_read": 183543437
  },
  "by_model": {
   "claude-opus-5-6": {
-   "cost": 3.95,
-   "responses": 57
+   "cost": 4.53,
+   "responses": 64
   },
   "claude-fable-5-2": {
-   "cost": 96.38,
-   "responses": 721
+   "cost": 114.12,
+   "responses": 834
   }
  },
  "by_package": {
   "(coordination)": {
-   "cost": 25.17,
+   "cost": 27.99,
    "review_cost": 0.0,
-   "responses": 240,
+   "responses": 265,
    "models": {
-    "claude-opus-5-6": 57,
-    "claude-fable-5-2": 183
+    "claude-opus-5-6": 64,
+    "claude-fable-5-2": 201
    }
   },
   "clock": {
@@ -43,6 +43,14 @@
    "responses": 128,
    "models": {
     "claude-fable-5-2": 128
+   }
+  },
+  "tc1": {
+   "cost": 15.51,
+   "review_cost": 4.37,
+   "responses": 95,
+   "models": {
+    "claude-fable-5-2": 95
    }
   },
   "dbus": {
@@ -95,6 +103,6 @@
   }
  },
  "by_day": {
-  "2026-12-28": 100.32
+  "2026-12-28": 118.65
  }
 }
