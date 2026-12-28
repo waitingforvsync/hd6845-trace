@@ -59,7 +59,9 @@ D 7724,3344:7750,3398              # bump down to the gate tie
 P 7713,3354:7748,3378              # load gate stem
 P 7727,3370:7748,3396
 B 7722,3350:7752,3399
-D 7826,3256:7881,3410              # column right of the rail: VSS / gate / out / gate / VSS
+D 7841,3256:7881,3410              # column right of the rail: VSS / gate / out / gate / VSS. Its west edge is the line x 7840-7841 across both gate rows in both chip-2 shots (run 13, R23: was drawn from x 7826, the rail's edge; field in the gap x 7824-7838 at y 3304-3322 and y 3345-3361)
+D 7826,3256:7845,3276              # its top finger west to R1's source pad (no line at x 7840 on y 3262, 3270)
+D 7826,3391:7845,3410              # its bottom finger west to the VSS pad under the rail (no line at x 7840 on y 3396, 3404)
 P 7818,3281:8025,3298              # input band a, to contact (8009,3286) on metal V3
 P 7818,3364:7984,3384              # input band b, to contact (7968,3375) on metal V2
 D 7783,3390:7832,3445              # VSS pad under the rail, below
@@ -522,7 +524,7 @@ N M 6719,4000 vcc
 D 6858,3925:6936,4222              # under the rail: A / g / out / U bar / island / U bar / out
 D 6800,3961:6836,4076              # west column under the thin metal x 6817, below g's west arm
 D 6800,3931:6836,3961              # ... and above it (10 px of diffusion above the arm: A's side)
-?D 6830,3931:6862,3943             # that strip to region A across the gap between the two metals (not seen: trap 2)
+D 6830,3931:6862,3943              # that strip to region A across the gap between the two metals (run 13: redder than field at every x of the gap in both chip-2 shots, row y 3932 against the field row y 4245 and the diffusion row y 4050; no edge line across it)
 D 6800,4076:6816,4166              # west column narrowed beside the poly strip
 ?D 6812,4108:6862,4130             # the island's neck on west across the gap and under the strip to the column (review round 1: diffusion colour in the gap at (6844,4122), the strip paler at y 4112-4130): the strip is then one more gate of tc1_x1 between island and output. Same nets either way
 D 6800,4166:6836,4222              # ... and its foot
@@ -533,10 +535,11 @@ D 6830,4014:6862,4083              # out to the west column across the gap, y 40
 ?D 6830,3961:6862,3992             # the same under tc1_g's north arm (not seen: the arm covers it), which makes the arm a gate between region A and the column
 D 6848,4014:6864,4083              # out's strip down the west side of the upper U's left leg
 D 6948,3925:6988,3992              # east column, top (A's side)
-?D 6930,3931:6952,3985             # ... to region A across the gap (one outline in the metal shot; the gap itself is a dark bar)
+D 6930,3931:6952,3985              # ... to region A across the gap (run 13: diffusion's colour in both chip-2 shots down the gap, x 6941, y 3930-3981, and no edge line across the rows y 3940, 3950, 3975)
 D 6948,3992:6988,4123              # east column: g / out / tc1_x1's foot / island side
-?D 6930,4014:6952,4032             # out to the east column across the gap at y 4014-4032 (a dark bar in the clean shot; in the metal shot the gap is plain there and an edge curves round below it, y 4032-4075)
-?D 6930,4104:6952,4120             # island to the east column across the gap (a dark bar in the clean shot; in the metal shot an edge crosses the gap at y 4120, none above it; the east column's part at y 4100-4123 has no other neighbour)
+D 6930,4014:6952,4032              # out to the east column across the gap at y 4014-4032: one diffusion (run 13, R98: in both chip-2 shots the gap has diffusion's colour on y 4023 and 4025, like the band y 4203-4222 in the same gap and unlike field at y 3912 and 4234, and no edge line crosses the row between the rail's edge and the thin metal's in either metal shot; the clean shot has only its dark bar there, trap 2)
+D 6930,4104:6952,4123              # island to the east column across the gap (run 13: diffusion's colour down the gap from y 4110, no edge at y 4120 in either metal shot on x 6941)
+D 6930,4120:6950,4176              # ... and the gap is diffusion on south to the lower U's bar, up to the east leg's west edge (x 6947-6950 on the rows y 4135, 4160): the island's side of the east leg (run 13)
 D 6948,4123:6990,4222              # under the lower U's east leg, and east and south of it (out)
 D 6930,4203:6952,4222              # the band y 4203-4222 across the east gap
 C 6897,3958 s=38x34                # rail contact of region A
@@ -589,7 +592,7 @@ N D 6890,4282 tc1_o4280
 D 6877,4290:6914,4368              # ... gate / source: narrower than the strip (edge at x 6874, field at x 6858-6866 at y 4345: review round 3)
 C 6888,4338 s=28x28                # rail contact: ring 6870-6915 x 4320-4365 in both metal shots, pit in the clean shot
 D 6803,4270:6835,4293              # the strip's west end under the thin metal x 6817
-?D 6830,4270:6866,4293             # ... across the west gap
+D 6830,4270:6866,4293              # ... across the west gap (run 13: row y 4281, redder than the diffusion control y 4050 in both chip-2 shots, no edge line across)
 ?D 6914,4270:6934,4293             # ... east of the rail, in the open, towards the pad (plain tan in both chip-2 shots, red-tan in the clean shot)
 # THE STRIP'S JOIN TO THE PAD (6962,4268) IS NOT DRAWN (x 6934-6957, y 4266-4290): a dark line
 # at x 6940-6957 hides it. Review of run 4: the pad's contact ring (6957-6976, 4258-4290) holds

@@ -4,79 +4,22 @@ Trace: `trace/tc1.txt`. Coordinates are metal-shot pixels. Local names start `tc
 
 ## Status
 
-Runs 1 and 2 (2026-11-15). Traced, overlay-checked and extracting (26 transistors, no
-errors, no open nets): the **island** (x 7330-7900, y 3050-4050: nine static gates), all
-of its wiring, the **bus field below it** (y 4130-4450), the **six north-south metals**
-east of it (x 8089-8321, each end to end) and the two top bus lines that feed them from
-the west. **Every input of the island is now followed to the edge of the region; none is
-driven inside this block**: `a` and `w1` come from the east (datapath side), `b`, `g`
-and `i` from the south (tc2). See "Where the island's inputs come from".
-Not traced: the gate columns at x 6400-7000 (about 40 loads) except the driver below, the
-channel x 7000-7170 except the lines that concern the island and the driver, and most of
-the top bus field.
+As of run 13 (2026-12-28). `trace/tc1.txt` holds the **island** (x 7330-7900, y 3050-4050: nine static gates on three
+rails), the bus field below it and the six north-south metals east of it, the **gate column on the rail x 6858-6906**
+(from the north: cell D, cell C, cell A, cell B, the second driver, the first driver, the inverter of `r7_b0_q`), the
+bus fan and the ten tracks of the top bus field, and the links of R8's four high bits: 54 transistors, 41 nets,
+extracted with no error and no warning. Every wire end lies outside the block (`ports.d/tc1.txt`). Nothing of the
+file's own is undrawn; the columns west of x 6750 are `tcw`'s and `fld`'s.
 
-Run 3 (2026-11-17, a collaborator's session; claim `tc1`, region x 6750-8250). Traced,
-overlay-checked and extracting (36 transistors in all, no errors, no warnings): **the
-driver gated by `tc1_g`** at x 6700-7160, y 3920-4225, with its load, its supply contacts
-and its wiring into the channel: `tc1_o4020` = NOR(`tc1_g`, `tc1_x1`), and **the output's
-route** up the channel and into the top bus field, where it becomes the bus line y 2641
-and leaves east over the datapath. See "The driver gated by `tc1_g`".
+Uncertain: 14 `?` items (`tools/t.sh tc1 unsure.py`), which join three nets only through themselves: `tc1_x1` to the
+thin metal x 6968 (`tc1_x1_u`; the `?P` of AMB-020, join J2), `tc1_o2950` to cell C's gate row 1 and `tc1_o3740` to
+the bus line y 2598 (Ambiguity 20, joins J4 and J6). `tc1_o4020` is one piece without any uncertain item since run 13.
 
-Run 4 (same day, same claim). Traced and extracting (37 transistors in all): **the inverter
-whose output is the strip on `tc1_x1`'s pad**: its load, supply contact and gate tie, added
-to the pull-down that run 3's review found: the strip's node = NOT `ck_a`. See "The
-inverter of `ck_a`". Run 3's work was not merged (its third review round had findings);
-it goes in with this run's review. Runs 3 and 4 were merged at `3c0efe1`.
-
-Run 6 (same day, same claim). **The second driver**, north of the first: `tc1_o3740` =
-NOR(`r8_b0_q_n`, `tc1_x1_u`), five transistors. See "The second driver". Also a correction
-of method: bright green in the open is diffusion here (top of these notes).
-
-Run 7 (same day, same claim). **Cell B, the NOR north of the second driver**: `tc1_o3527` =
-NOR(`tc1_o3353`, `tc1_o3095`), three transistors, with its output's route to the channel
-metal x 7003-7023 that leaves south at y 4450, and **the source of `r8_b0_q_n`** (the thin
-metal x 6765-6785 from the north). See "Cell B". 45 transistors in all, no errors, no
-warnings.
-
-Run 8 (same day, same claim). **Cell A, the NOR north of cell B**: `tc1_o3353` =
-NOR(`tcw_o3240`, `tc1_l4_out`), three transistors, and **its upper input's route** from the
-contact (7100,3180) on the upper piece of the channel metal x 7091-7110. See "Cell A". So
-the island's `tc1_l4_out` goes through two NORs in a row: `tc1_o3527` =
-NOR(NOR(`tcw_o3240`, `tc1_l4_out`), `tc1_o3095`). 48 transistors in all, no errors, no
-warnings.
-
-Run 9 (same day, same claim). **Cell C, the three-input NOR north of cell A**:
-`tc1_o3095` = NOR(`tc1_p3051`, `tc1_x1`, `tcw_o3240`), four transistors. Its output is the
-channel metal x 7003-7023 that ends on cell B's gate (until now named as that metal, renamed
-`tc1_o3095`). `tc1_x1`'s channel metal and `tc1_o3740`'s thin metal are followed to their
-north ends as far as they can be read. **Gate row 1's source is open** (`tc1_p3051`): its
-poly ends in a box 10 px from a contact of `tc1_o3740`'s metal, and what is joined there is
-not readable (Ambiguity 20). See "Cell C".
-52 transistors in all, no errors, no warnings.
-
-Run 10 (same day, same claim). **Cell D, the pull-down north of cell C**, with its load:
-`tc1_o2950` = NOT `r4_b0_q`, two transistors; its gate comes from **the north end of
-`r4_b0_q`** (a contact at (6815,2833)). Its output band ends in the box of Ambiguity 20. Of
-the three joins there, two are drawn as `?` items with aliases and one is left out: the box
-joins the band to cell C's gate row 1 (J4, assumed), so `tc1_o3095` = NOR(`tc1_o2950`,
-`tc1_x1`, `tcw_o3240`); the thin metal of `tc1_o3740` goes on into an L-shaped metal (J6,
-assumed) and so **leaves east on the bus line y 2598** (traced, firm from the L-shaped metal
-on); that the thin metal's contact is on cell D's band (J5) is **not drawn**, so `tc1_o3740`'s
-equation is as merged. See "Cell D". 54 transistors in all, no errors, no warnings.
-
-Run 11 (same day, same claim; wiring only, no new transistor). **The bus fan north of cell D and
-the rest of the top bus field**: there is no gate on the rail x 6858-6906 north of cell D. Four
-lines come from the west (`tcw`'s side), cross under the rail in poly and rise to metal; three
-polys come from the north. **`tcw_o3240`'s source is one of the four** (it comes from the west);
-**`r8_b0_q_n` is the west end of `r8_b0_q_n`** (`@alias`), so the second driver is
-`tc1_o3740` = NOR(`r8_b0_q_n`, `tc1_x1`); two of the four are the datapath's `r8_b5_q` and
-`r8_b4_q` on their way west; all ten bus tracks (y 2554 to y 2943) are now drawn to x 8350.
-See "The bus fan and the top bus field". 54 transistors, 41 nets, no errors, no warnings.
-
-Run 5 (same day, same claim; wiring only, no new transistor). **Where the inverter's input
-comes from and where the thin metal x 6968 goes in the south**: two poly rows running west
-below the inverter, drawn to this package's west edge. See "The two rows below the
-inverter".
+Re-read items for this file: **R23 done** (run 13: no pull-down has a second part beyond its rail; the column of
+`tc1_r2_out`'s two pull-downs was 15 px too wide), **R33 done** (run 13), **R98 done** (run 13: the diffusion is
+through). Open: R86 (AMB-020: J1, J2 here), R12 (the 14 items), R20, R32, R79, R94, as the master list has them.
+The paragraphs that stood here, one for each of runs 1 to 12, are at the end of this file ("Runs 1 to 12, as the Status section
+had them").
 
 ## How this area reads in the photos (cost me a third of the run; read this first)
 
@@ -952,6 +895,110 @@ under R8's name. **Merged equations whose text changes** (the nets are the same;
 `r8_b5_q_n`, `r8_b4_q_n`, `bc1_dec10_n`, `bc1_dec01_n` now read `r8_b5_q` / `r8_b4_q` where they read
 `r8_b5_q` / `r8_b4_q`. `tc1_o3095` and `tc1_o3353` keep `tcw_o3240`.
 
+## Run 13: re-read items R23, R33 and R98, and five diffusions across the gaps (2026-12-28; no new transistor)
+
+Claim `tc1`, region x 6700-7950, y 2800-4300. Four pieces, all re-reads; the connections are those of the commit
+before the run (`tools/sameconn.py`, both forms: identical). The channel boxes are listed by `tools/tc1_r23.py`
+(new); rows and columns were read with `tools/wl_edges.py` and `tools/px.py`.
+
+### Piece A. R23: no pull-down has a second part beyond its rail; R33: the readings taken from `tools/railprof.py`
+
+R23 asks, for every pull-down drawn under or beside a rail, whether the same gate row has a second closed patch of
+diffusion on the rail's other side. Read on every gate row with `tools/t.sh tc1 wl_edges.py row Y X0 X1 --layers
+acid1b,metal,acid` (the dark lines along the row and the colour between them):
+
+| Device | Row y | What the row shows | Result |
+|---|---|---|---|
+| cells C, A, B: `t5`, `t4`, `t3`, `t15`, `t6`, `t7`, `t9` (channel x 6928-6968, east of the rail x 6858-6906) | 3051, 3136, 3180, 3310, 3396, 3482, 3568 | each row ends at x 6909-6915, the rail's east edge; under the rail the clean shot is pink on the row (185/130/118, 166/114/98, 185/130/118, 159/116/100, 166/114/102, 179/129/118; at y 3136 tan, rail-contact region 2); the column's edge lines cross the poly at x 6931 and x 6968 in the chip-2 metal shot | as drawn, W 40 |
+| cell D: `t1` (x 6873-6918, under the rail) | 2921 | lines at x 6872 and x 6922; west of the box poly over field (186/133/94) to x 6850 and open field beyond; east of it open poly with field north of it (`px.py col 6945 2846 2950`: chip-2 stripped shot 154/153/90) | one patch |
+| the inverter of `r7_b0_q`: `t26` (x 6877-6914) | 4309 | lines at x 6873 and x 6922; the row goes on east under the thin metal x 6968, salmon there (207/162/113), but directly south of the row the clean shot is pink under that metal (`px.py col 6968 4196 4400`: 190/119/127 from y 4324 to y 4372): field, so no channel (trap 47's test) | one patch |
+| island, left rail: `t32`, `t33` (x 7368-7410) | 3854, 3939 | lines at x 7368 and x 7406; pink under the rail (168/125/116) | as drawn |
+| island, left rail: `t44` (L1) | 3225, 3243 | the box's edge lines at x 7403 and x 7472-7473 in all four shots | W right (69-70); the box is drawn 7-8 px east (not changed) |
+| island, left rail: bands a to d (`t28`-`t31`) | 3398, 3482, 3652, 3740 | lines at x 7365, 7516, 7550 | as drawn (they wrap both sides of the rail) |
+| island, right rail: `t47`, `t37` | 3203, 3678 | channel-bright x 7788-7827; poly over field west of x 7784, open poly east | one patch |
+| island, right rail: `t51`, `t53` | 3462, 3548 | lines at x 7784 and x 7853 | as drawn, W 67-69 |
+| island, right rail: `t38`, `t39`, `t41`, `t42` | 3763, 3808, 3893, 3936 | lines at x 7738 and x 7871 | as drawn, W 133 |
+| island, east of the right rail: **`t48`, `t50`** (the NOR `tc1_r2_out`) | 3290, 3374 | pink under the rail (176/117/107): nothing there. **The column's west edge is the line x 7840-7841**, not the rail's edge: both chip-2 shots have it across both rows (metal 7841 and 7879; stripped 7841 and 7879), and a 4.7x view shows the outline (`cache/scratch/tc1/r23_t48.png`) | **redrawn: W 55 -> 40** |
+
+The two drivers' devices (`t10`, `t12`-`t14`, `t18`-`t25`) were drawn on both sides of the rail by runs 3 and 6 and
+their reviews; their rows were read again and nothing was added.
+
+The column of `t48`/`t50` in the gap x 7824-7838 between the rail and the column (`wl_edges.py col 7833 3236 3425`,
+chip-2 metal shot): diffusion y 3257-3271 (147/122/79: the top finger, to R1's source pad), the row, **field y
+3306-3319** (139/145/84), diffusion y 3328-3338 (the output's band), **field y 3347-3358** (140/144/79), the row,
+diffusion y 3393-3406 (the bottom finger, to the VSS pad). On the fingers' rows (y 3262, 3270, 3396, 3404) no line
+stands at x 7840. Drawn so: `D 7841,3256:7881,3410` with `D 7826,3256:7845,3276` and `D 7826,3391:7845,3410`.
+
+`tools/railprof.py` lists no gate under the three rails that is not drawn (`6858 6906 2800 4400`, `7420 7470 2975
+4335`, `7771 7819 2990 4010`). **R33**, the four readings this file took from that tool, each read by a column
+profile of the clean shot: column A begins at y 3285 with field north of it (`px.py col 6948 3190 3300`: pink
+183/127/126 from y 3235 to y 3270); cell D's top arm crosses the rail over field (`px.py col 6882 2806 2872`: salmon
+216-220/160-169/112-119 on y 2830-2838, field both sides); `r7_b0_q`'s row y 4428-4448 crosses both rails over field
+(`px.py col 6882 4412 4462`, `col 6712 4412 4462`: grey-khaki 162-167/137-141/117-121 both sides of the row); the tool's
+"poly over field" at y 3242-3262 under the rail is field (`px.py col 6882 3226 3268`: 204/128/116). The fourth, the
+`?D` under the contact (6948,2977), is Ambiguity 20's and stays `?`.
+
+### Piece B. R98: the output node of NOR(`tc1_g`, `tc1_x1`) is one diffusion with the east column
+
+`D 6930,4014:6952,4032` (was `?D`). The gap is the 30 px between the rail's east edge (line x 6930-6932) and the thin
+metal x 6968 (line x 6958). The clean shot shows only its dark bar there (trap 2) and decides nothing. In the two
+chip-2 shots the gap was read against controls **in the same gap**: field north and south of the driver (rows y 3912,
+y 4234) and the band y 4203-4222, a firm diffusion through it (row y 4212); `tools/t.sh tc1 px.py row Y 6922 6974 2
+metal,metal1,acid,acid1b`. Red minus green at x 6940, 6942, 6944, 6946, 6948, 6950:
+
+| Row | chip-2 metal shot | chip-2 stripped shot (x 6942-6950) |
+|---|---|---|
+| field, y 3912 | 20, 13, 16, 14, 7, 2 | 9, -1, -8, -10, -13 |
+| field, y 4234 | 23, 22, 21, 19, 16, 13 | 5, 0, -5, -7, -9 |
+| the band, y 4212 | 34, 31, 32, 30, 28, 27 | 36, 29, 23, 20, 19 |
+| region A's link, y 3950 | 43, 37, 36, 35, 33, 29 | 39, 25, 13, 9, 8 |
+| **y 4023** | 34, 36, 30, 25, 21, 17 | 36, 25, 14, 8, 3 |
+| **y 4025** | 44, 45, 40, 36, 32, 29 | 56, 49, 38, 29, 20 |
+
+Both rows are redder than field at every x, as the band is, and neither metal shot has a dip between the two metals'
+own edge lines (chip 2: 147-180 in red from x 6936 to x 6954; chip 1: 145-164), where two diffusions' edges meeting in
+the gap would put an edge line (trap 38). The plain stretch is only y 4020-4027 between the south edge of `tc1_g`'s
+band and the strip's own south edge (y 4029-4032). So `tc1_o4020`'s wire is this NOR's output without any uncertain
+item (`tools/t.sh tc1 unsure.py`: the net is no longer listed).
+
+### Piece C. The east gap's two other links: region A and the island
+
+`D 6930,3931:6952,3985` (was `?D`): down the gap (`px.py col 6941 3900 4236 3`) the chip-2 metal shot is 172/134/87
+from y 3930 to y 3981 (red minus green 38) and the stripped shot 150/108/80 (42), against 167/147/78 and 155/140/86 on
+the field north of it; rows y 3940, 3950, 3975: no edge line across.
+`D 6930,4104:6952,4123` (was `?D` to y 4120) and, new, `D 6930,4120:6950,4176`: the same column is diffusion from
+y 4110 to y 4170 without a break (175/142/85; no edge at y 4120 in either metal shot), and on the rows y 4135 and
+y 4160 it ends at the east leg's own west edge (dark from x 6947). So the island reaches the east leg's west side
+along the whole leg; the nets are as before, and `t18`'s size does not change.
+
+### Piece D. The west gap: two links
+
+The gap x 6823-6861 between the thin metal x 6817 and the rail (`px.py col 6845 3906 4300 3`; rows with `px.py row Y
+6818 6868 2 metal,metal1,acid`). Controls: field (row y 4245) and the firm link `D 6830,4014:6862,4083` (row y 4050).
+Red minus green at x 6836 to x 6848:
+
+| Row | chip-2 metal shot | chip-2 stripped shot |
+|---|---|---|
+| field, y 4245 | 32, 32, 31, 28, 21, 15, 11 | 24, 19, 9, 0, -6, -10, -14 |
+| firm link, y 4050 | 42, 40, 37, 35, 32, 30, 27 | 34, 36, 27, 23, 21, 18, 14 |
+| **y 3932** (`D 6830,3931:6862,3943`, was `?D`) | 33, 33, 31, 29, 27, 26, 18 | 36, 37, 25, 18, 18, 19, 14 |
+| **y 4281** (`D 6830,4270:6866,4293`, was `?D`) | 48, 49, 48, 44, 40, 38, 34 | 56, 54, 37, 32, 24, 12, 5 |
+
+No edge line crosses either row. y 3932 is the weaker one: in the metal shot it separates from field only east of
+x 6842, in the stripped shot at every x. The island's neck (`?D 6812,4108:6862,4130`) reads the same way in its open
+part (row y 4122, x 6842-6850: 36, 36, 32, 27 and 40, 39, 36, 22) but its west part lies under the poly strip: it
+stays `?`.
+
+### Measured and not changed: J2 of AMB-020
+
+`tools/t.sh tc1 px.py row 4263 6956 7036 2 all`. The branch's poly is in the gap between the metals x 6968 and
+x 7011 (x 6984-6996: chip 2 149/117/50, chip 1 147/90/43: orange, blue under 60). Between it and the pad the metal
+shots have one dark line (x 6980-6982, which a view shows running on north and south of the row: the thin metal's
+edge) and the clean shot one at another place (x 6972-6978), with salmon poly at x 6982 where the metal shots have
+theirs. By trap 32 that is one poly; but with the join `tc1_x1` has two drivers (R86), so it was left `?P` for a run
+that reads J1, J2 and `shm`'s end together.
+
+
 ## Ports
 
 Region edges: x 8250 on the east (drawn to x 8350, where the datapath's first slice
@@ -1683,33 +1730,25 @@ Round 1: no findings that change a connection.
 
 ## Not done
 
-- **Gate columns x 6400-7000, y 2650-4450**: nothing drawn. Dense random logic with large
-  devices under wide rails (x 6510-6560, 6682-6757, 6857-6932 near y 4000) and thin
-  verticals between (x 6745-6762, 6766-6785, 6808-6828, 6913-6932, 6938-6955, 6959-6977).
-  It is not built like the island: budget for 3x views and profiles, not 2x.
-- The second driver is traced (run 6). The "structure" at (6745-6800, 3810-3900) is open field (run 11: clean shot 161/145/104, chip-2 stripped shot red = green, `tools/opendiff.py 6730 3790 6820 3915` none): nothing to draw.
-- Cells B, A, C and D are traced (runs 7-10), and the column north of cell D (run 11: wiring
-  only). Left there: Ambiguities 18 and 19; of Ambiguity 20's three joins two are assumed (`?`)
-  and J5 is not drawn; `r4_b0_q`'s south end (its source). The far ends of the lines of run 11
-  are all outside this package: west of x 6750 (`tcw`), north of y 2500, east of x 8350.
-- The driver gated by `tc1_g` is traced (run 3). Left there: Ambiguities 12 and 13 (the
-  two thin metals over it), and the far ends of its ports: `tc1_o4020` east of x 8350 on
-  the bus line y 2641 (follower: ends at (9098,2639)), `tc1_x1`'s metal north of y 4060
-  (its top end at (7054,3134); the "ring" at about (7055,3730) is not a contact: see the
-  section "The second driver"), `r4_b0_q`, the thin metal x 6968
-  (`tc1_x1_u`: its ends at y 3806 and y 4402 and any other contact; the pad (6962,4268)'s
-  west side, now drawn as the strip), both rails. **First for the next run**: the strip's
-  node is done (run 4: an inverter); its input and the thin metal x 6968's south end are
-  followed to this package's west edge (run 5). Left (the thin metal x 6968's north end was settled in run 6: the contact (7009,3789)): the pad at
-  about (6972,4482); Ambiguity 17 from `shm`'s side (its `?B` at about (8370-8410,
-  4240-4270)). West of x 6750 both rows belong to `tcw`'s region. Run 2's observation that `sel_tracks.py` reports false breaks
-  on ns3 and ns5 (chip 2 has blemishes, chip 1 does not) still stands.
-- **Channel x 7000-7170**: all four verticals are drawn to their ends south of y 3085
-  (run 9: x 7003-7023 = `tc1_o3095` from the contact (7010,3093); x 7048-7068 = `tc1_x1`
-  from the contact (7056,3138)), and `tcw_o3240` (x 7091-7110) is drawn to its source in the top bus field (run 11); `tc1_o4020` (drawn). North of y 3085 the channel is
-  bare field up to the top bus field, with only `tcw_o3240`'s and `tc1_o4020`'s metals passing (run 11, one 3.3x view).
-- Top bus field y 2500-2975: all ten tracks drawn (run 11).
-- Far ends of ns3..ns6; `tc1_x1`, `db_b6` (all in the Ports table).
+- **R86 / AMB-020** (x 6900-7050, y 4240-4300, and `shm`'s `?B` at about (8370-8410, 4240-4270)): J1, the join of
+  `tc1_o4280`'s strip to the pad (6962,4268), is not drawn (x 6934-6957, y 4266-4290; with `?D 6914,4270:6934,4293`
+  before it); J2 is the `?P 6972,4254:7000,4272` between that pad and the branch of `tc1_x1`'s ring. Run 13 measured
+  J2 and did not change it ("Run 13", last paragraph): start there. With J2, `tc1_x1` has two drivers (`shm`'s
+  inverter and `tcw`'s NOT `tcw_o3820`), so one of J2, `shm`'s `?B` and the two far ends is misread or the two drive
+  the same value.
+- **Ambiguity 20** at the box (6936-6978, 2944-2972): J4 (`?B`) and J6 (two `?M`) assumed, J5 not drawn, the `?D`
+  (6936-6966, 2975-2986) under the contact (6948,2977); cell D's gate tie (`?P`, `?B` at (6778-6806, 2893-2926)): R79.
+- **The first driver's other `?D` items**: under `tc1_g`'s north arm (6830-6862, 3961-3992) and the column's widening
+  (6786-6804, 3931-3992); the island's neck (6812-6862, 4108-4130), whose open part x 6842-6850 reads diffusion (run
+  13) and whose west part lies under the poly strip. The second driver's three (under gate 1's arm and leg, under gate
+  2's leg): width only, under poly, not visible.
+- Ambiguities 12, 13 (the two thin metals over the first driver), 17-19: as written under Ambiguities.
+- Seen by run 13, not changed: L1's box under the left rail (`D 7410,3188:7482,3295`) lies 7-8 px east of its edge
+  lines (x 7403 and x 7472-7473 on the rows y 3225 and 3243 in all four shots); its width is right (69-70 against 72).
+- Outside this package: the far ends of ns3..ns6, `tc1_x1`, `db_b6`, `tc1_o4020` east of x 8350 (all in the Ports
+  table); the rest of R23 (the left column beside the left array's upper rows, x 2600-2652, y 7800-8000 and on).
+- Run 2's observation that `sel_tracks.py` reports false breaks on ns3 and ns5 (chip 2 has blemishes, chip 1 does not)
+  still stands.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-19, fourth batch)
 
@@ -1767,3 +1806,83 @@ Round 1: no findings that change a connection.
 
 - Geometry, not changed (`r9m` run 2): the VCC rail is drawn x 6680-6732 at y 3900-3990, where the metal is x 6678-6752 in both metal shots; the east edge of
   the driver drains (x 7529-7545, y 3339-3508 and y 3597-3768) may be drawn about 10 px too wide.
+
+
+## Runs 1 to 12, as the Status section had them
+
+Moved here by run 13 (2026-12-28) from the Status section, as written.
+
+
+Runs 1 and 2 (2026-11-15). Traced, overlay-checked and extracting (26 transistors, no
+errors, no open nets): the **island** (x 7330-7900, y 3050-4050: nine static gates), all
+of its wiring, the **bus field below it** (y 4130-4450), the **six north-south metals**
+east of it (x 8089-8321, each end to end) and the two top bus lines that feed them from
+the west. **Every input of the island is now followed to the edge of the region; none is
+driven inside this block**: `a` and `w1` come from the east (datapath side), `b`, `g`
+and `i` from the south (tc2). See "Where the island's inputs come from".
+Not traced: the gate columns at x 6400-7000 (about 40 loads) except the driver below, the
+channel x 7000-7170 except the lines that concern the island and the driver, and most of
+the top bus field.
+
+Run 3 (2026-11-17, a collaborator's session; claim `tc1`, region x 6750-8250). Traced,
+overlay-checked and extracting (36 transistors in all, no errors, no warnings): **the
+driver gated by `tc1_g`** at x 6700-7160, y 3920-4225, with its load, its supply contacts
+and its wiring into the channel: `tc1_o4020` = NOR(`tc1_g`, `tc1_x1`), and **the output's
+route** up the channel and into the top bus field, where it becomes the bus line y 2641
+and leaves east over the datapath. See "The driver gated by `tc1_g`".
+
+Run 4 (same day, same claim). Traced and extracting (37 transistors in all): **the inverter
+whose output is the strip on `tc1_x1`'s pad**: its load, supply contact and gate tie, added
+to the pull-down that run 3's review found: the strip's node = NOT `ck_a`. See "The
+inverter of `ck_a`". Run 3's work was not merged (its third review round had findings);
+it goes in with this run's review. Runs 3 and 4 were merged at `3c0efe1`.
+
+Run 6 (same day, same claim). **The second driver**, north of the first: `tc1_o3740` =
+NOR(`r8_b0_q_n`, `tc1_x1_u`), five transistors. See "The second driver". Also a correction
+of method: bright green in the open is diffusion here (top of these notes).
+
+Run 7 (same day, same claim). **Cell B, the NOR north of the second driver**: `tc1_o3527` =
+NOR(`tc1_o3353`, `tc1_o3095`), three transistors, with its output's route to the channel
+metal x 7003-7023 that leaves south at y 4450, and **the source of `r8_b0_q_n`** (the thin
+metal x 6765-6785 from the north). See "Cell B". 45 transistors in all, no errors, no
+warnings.
+
+Run 8 (same day, same claim). **Cell A, the NOR north of cell B**: `tc1_o3353` =
+NOR(`tcw_o3240`, `tc1_l4_out`), three transistors, and **its upper input's route** from the
+contact (7100,3180) on the upper piece of the channel metal x 7091-7110. See "Cell A". So
+the island's `tc1_l4_out` goes through two NORs in a row: `tc1_o3527` =
+NOR(NOR(`tcw_o3240`, `tc1_l4_out`), `tc1_o3095`). 48 transistors in all, no errors, no
+warnings.
+
+Run 9 (same day, same claim). **Cell C, the three-input NOR north of cell A**:
+`tc1_o3095` = NOR(`tc1_p3051`, `tc1_x1`, `tcw_o3240`), four transistors. Its output is the
+channel metal x 7003-7023 that ends on cell B's gate (until now named as that metal, renamed
+`tc1_o3095`). `tc1_x1`'s channel metal and `tc1_o3740`'s thin metal are followed to their
+north ends as far as they can be read. **Gate row 1's source is open** (`tc1_p3051`): its
+poly ends in a box 10 px from a contact of `tc1_o3740`'s metal, and what is joined there is
+not readable (Ambiguity 20). See "Cell C".
+52 transistors in all, no errors, no warnings.
+
+Run 10 (same day, same claim). **Cell D, the pull-down north of cell C**, with its load:
+`tc1_o2950` = NOT `r4_b0_q`, two transistors; its gate comes from **the north end of
+`r4_b0_q`** (a contact at (6815,2833)). Its output band ends in the box of Ambiguity 20. Of
+the three joins there, two are drawn as `?` items with aliases and one is left out: the box
+joins the band to cell C's gate row 1 (J4, assumed), so `tc1_o3095` = NOR(`tc1_o2950`,
+`tc1_x1`, `tcw_o3240`); the thin metal of `tc1_o3740` goes on into an L-shaped metal (J6,
+assumed) and so **leaves east on the bus line y 2598** (traced, firm from the L-shaped metal
+on); that the thin metal's contact is on cell D's band (J5) is **not drawn**, so `tc1_o3740`'s
+equation is as merged. See "Cell D". 54 transistors in all, no errors, no warnings.
+
+Run 11 (same day, same claim; wiring only, no new transistor). **The bus fan north of cell D and
+the rest of the top bus field**: there is no gate on the rail x 6858-6906 north of cell D. Four
+lines come from the west (`tcw`'s side), cross under the rail in poly and rise to metal; three
+polys come from the north. **`tcw_o3240`'s source is one of the four** (it comes from the west);
+**`r8_b0_q_n` is the west end of `r8_b0_q_n`** (`@alias`), so the second driver is
+`tc1_o3740` = NOR(`r8_b0_q_n`, `tc1_x1`); two of the four are the datapath's `r8_b5_q` and
+`r8_b4_q` on their way west; all ten bus tracks (y 2554 to y 2943) are now drawn to x 8350.
+See "The bus fan and the top bus field". 54 transistors, 41 nets, no errors, no warnings.
+
+Run 5 (same day, same claim; wiring only, no new transistor). **Where the inverter's input
+comes from and where the thin metal x 6968 goes in the south**: two poly rows running west
+below the inverter, drawn to this package's west edge. See "The two rows below the
+inverter".
