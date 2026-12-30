@@ -37,6 +37,12 @@ y 11130-18050; `eof` is a closed prefix, so the region's claim did it): its 140 
 all fourteen rows; two diffusion outlines of `eof_ol` corrected by 6 and 5 px in `trace/eof.txt`, no connection
 changed ("R16: the channels `trace/eof.txt` draws in the east column"; `tools/larr_r16.py`).
 
+Thirteenth run (2026-12-30): **re-read item R23 for the left column** (the VSS rail x 2606-2659, y 6700-18830):
+no pull-down at the rail has a second patch beyond it. Read at every copy: `larr_mainv`'s pull-down (fourteen,
+one patch 47 wide under the rail), `ral_cell`'s two pull-downs at the rail in `mal`'s fourteen copies, `bl0`'s four
+gates in the first gap, and the rail gates of `ur`'s copy of `wl_ckgen`. Nothing redrawn ("R23: the rail pull-downs
+of the left column"; `tools/larr_r23.py`).
+
 ## Inventory
 
 | Piece | x | y | Rows | Notes |
@@ -1264,6 +1270,105 @@ Not checked: the contacts, ties and metals of the six cells (not R16's question;
 them); the diffusions and polys of the cells that make no channel (`eof_hj`, Y's diffusion and its U box, the
 pads) beyond what the cuts above cross.
 
+### R23: the rail pull-downs of the left column (thirteenth run, 2026-12-30 21:33 +0000)
+
+Claim `larr`, region x 2540-2860, y 6700-18830; Matt Godbolt's session, on Claude Fable 5.2. Re-read item R23 asks,
+for every pull-down drawn only under its rail, whether the same gate has a second closed patch of diffusion on the
+rail's other side. The rail is the left column's VSS rail (x 2606-2659, `mal`'s metal). Every transistor whose
+channel box lies in x 2540-2700, y 6700-18830 was listed from the full extraction (`tools/tc1_r23.py`, no `TRACE`)
+and each gate that crosses the rail was read beyond both ends of its drawn channel with `tools/larr_r23.py` (new:
+`tools/wl_edges.py`'s cuts along the gate and along both its flanks, copy by copy). **No device has a second
+patch, at any copy; nothing is redrawn**, in this file or in another. `clk_tl`'s driver (2615,7908) was read by
+`tla` run 4 and is not read again. Views: `cache/scratch/larr/r13_v1.png` (2x, row m0 with every trace),
+`r13_mainv_m5.png` and `r13_t162.png` (3.4-3.6x, three shots).
+
+What a second patch would need: the gate's poly beyond the rail, diffusion on **both** flanks of it there, and edge
+lines closing the patch. So one flank that is plain ground with no line across it, or no poly, excludes it.
+
+**Piece A: `larr_mainv`'s pull-down (gate `mac0`-`mac13`, channel x 2604-2651 in m0-m10 and x 2606-2653 in
+m11-m13, W 47), all fourteen copies.** `.venv/bin/python tools/larr_r23.py 'mac\d+' --ybox 8000 18830 --xbox 2540
+2700 --off 14 --pad 50 --layers metal,acid`. The VSS box lies south of the gate row in m0-m10 and north of it in
+m11-m13 (the copies turned by 180 degrees); the other flank is `mdat`'s band, which crosses the rail.
+- On the gate row both chip-2 shots have the box's lines at x 2602-2607 and x 2648-2651 in every copy, and the
+  row's east end at x 2671-2674 (17-20 px of poly beyond the box, and 10 px short of thin metal W's west edge, x
+  2686).
+- **West of the rail, on the box's flank**: plain ground from x 2554 to the line at x 2603-2605, in the chip-2 metal
+  shot 155-163/136-145/82-85 in m0-m10 (140-156/129-131/74-77 in m11-m13) and in the chip-2 stripped shot red minus
+  green -9 to +3 in thirteen copies (m5: +11, where the same value runs on west and south over certain field:
+  `tools/t.sh larr px.py row 11640 2560 2616 4 metal,acid,acid1b`). The line at the rail's west edge is an outline,
+  10 px under red 96 in chip 2's metal shot (`px.py row 11619 2576 2616 2`: x 2600-2610; trap 2's test: a crossing
+  has 1-3 px), with field beyond.
+- **East of the rail, on the box's flank**: plain ground between the rail's own edge line (x 2659-2662) and W's
+  (x 2686-2689): chip-2 metal shot 146-161/122-138/77-86 in every copy. The chip-2 stripped shot's red minus green
+  there is -3 to +9 in twelve copies and +13, +14 in m12 and m9; `mdat`'s band, a certain diffusion in the same
+  gap, has 18-42 in m0-m9 but only 1-15 in m10-m13, so that shot does not decide in the last four rows (trap 21,
+  the bottom of the die). What decides in all fourteen is the column down each gap (`tools/wl_edges.py col 2590`
+  and `col 2679`, from 40 px beyond the gate on the band's side to 110 px beyond it on the box's side, `--layers
+  metal`): in the chip-2 metal shot the only lines are the band's two, the gate's (west of the rail; x 2679 lies
+  beyond the row's end and has none, but for a shallow one over the end cap's tip in m11) and those of the next
+  row; between them one plain stretch of 54-77 px or more west (152-161/135-144/77-82) and 70-134 px east
+  (143-155/130-144/76-86), past the box's far end, with no line across it. A patch would be closed by one.
+- So the pull-down is one patch under the rail, 47 wide as drawn, in every copy. The tenth run had read the east
+  side at m5 and m6 (piece `r22`); this adds the west side and the other twelve copies.
+
+**Piece B: `ral_cell`'s two pull-downs at the rail in the fourteen MA copies (`trace/ral.txt`'s cell, placed by
+`trace/mal.txt`).** Both begin at the rail's west edge and run on east of it as drawn, so the question is the west.
+- NOR pull-down gated by `rst_ma` (channel x 2608-2702 in m0, y 8220-8240; W 94): `larr_r23.py 'rst_ma' --ybox
+  8000 18830 --xbox 2540 2700 --off 12 --pad 50`. The row's poly ends at x 2581-2584 (line x 2580-2583 in both
+  shots, 20 px of end cap beyond the box's line at x 2601-2606). On the flank away from the pass transistor
+  (south in m0-m10, north in m11-m13) the 12-16 px between that line and the box's are plain ground: chip-2 metal
+  shot 116-146/107-134/61-79, chip-2 stripped shot red minus green -9 to +5 in thirteen copies (m9: +16). Field on
+  one flank: no patch.
+- Inverter 2's pull-down (gate `ral_n1_m#`, the U round the VSS contact, channel x 2607-2732, W 199): the U's bar
+  (y 8046-8068 in m0; the far row in m11-m13) has its poly end at x 2596 (lines x 2595-2597 and x 2604-2609, the
+  3-5 px between them orange, 104-131/81-100/44-62 in the chip-2 metal shot), and west of it plain ground to the
+  line of the hold strip's tie box at x 2579-2582: chip-2 stripped shot 110-126/97-128/50-82, red minus green -6
+  to +13 (`tools/wl_edges.py row Y 2567 2623 --layers metal,acid` at 11 px inside each end of the channel box).
+  No poly west of x 2596, so no gate there. (The orange stretch x 2583-2600 on the box's other rows is the hold
+  device's plate, gate on `vss`.)
+
+**Piece C: `bl0`'s four gates in the gap between the carry groups** (`larr_r23.py
+'larr_l0_g0|lpstb_nres|bl0_w14308' --ybox 14100 14800 --xbox 2540 2700 --off 13 --pad 60 --layers
+metal,acid,acid1b`; view `r13_t262.png`, 3.6x, three shots). The three rail gates `t261`, `t259`, `t262` (x
+2580/2582-2651, y 14253, 14339, 14687; W 69-71) are already drawn out to 26 px west of the rail: the box's west line
+is at x 2578-2580 in all three shots on the row and on its flanks, with the box between it and the rail (chip-2
+metal shot 159-164/117-129/78-84, plain). West of that line the south flank is open field: chip-2 metal shot
+160-165/141-143/80-86, clean shot khaki-brown (99-148/90-130/60-92, against the green of open diffusion 150 px
+east, at `t258`: 115-116/145-150/75-84); the chip-2 stripped shot's red minus green there is 3-7 at `t261` and
+`t259` and 20 at `t262` (145/125/67), where the clean shot is khaki-brown all the same (144/122/87) and the view
+shows one plain area with no outline but the row's. East, the box's line is at x 2649-2655, and beyond it the clean
+shot has the row's end cap (214-219/164-169/100-111, to the line at x 2664-2673) and no diffusion on the south
+flank (82/80/68, 125/136/92, 172/125/105); north of `t259` and `t262` the node above the gate is wider than the
+channel (tan to x 2665, line x 2670), which does not make a channel. `t258` (x 2689-2760, y 14467-14494, in the
+open between the rails): lines at x 2684-2687 and x 2760-2765 in all three shots, open diffusion on both flanks
+between them (clean shot 115-116/145-150/75-84), field outside (chip-2 stripped shot 117-140/115-143/61-75 west,
+116-130/118-133/72-74 east). All four as drawn.
+
+**Piece D: the copy of `wl_ckgen` beside rows u0-u2 (`trace/ur.txt`'s `@inst` of `trace/wl.txt`'s cell)**: the
+five gates under the rail and the four wide ones that end at it (`larr_r23.py
+'lc_ck_s_n|lc_ck_s|lc_step|lc_ck_m|lc_ck_m_n' --ybox 6700 7700 --xbox 2540 2700 --off 13 --pad 60 --layers
+metal,acid,acid1b`; `tools/wl_edges.py row Y 2596 2720 --layers metal,acid1b` for Y = 7030 ... 7432).
+- `t134`, `t148` (x 2586-2664): west of the box's line (x 2584-2585) the outer flank is field (chip-2 stripped shot
+  142-144/147-155/85-89); east, the row runs on over the gap and under the slave clock's thin metal (x 2686-2706),
+  and the clean shot under that metal is pink on the row and on the flank next to the box (184/120/112; 164-176/119-126/91-103; khaki on `t134`'s outer
+  flank, 152/151/100): field,
+  no strip hidden under the metal (trap 47's test).
+- `t137`, `t145` (x 2604/2602-2664): the row's west end is a 15-20 px end cap (orange x 2581-2596, line x 2577-2583)
+  with field on its outer flank (stripped shot 124-128/125-130/79-84); east, the outer flank in the gap is khaki-green
+  in the clean shot (114/137/80; 124/134/87).
+- `t140` (x 2564-2634): its east end is the line at x 2633-2635 under the rail in the clean shot on the row and on
+  both flanks (tan west of it, pink or grey east: 189/140/106, 125/111/98); west, the box's line is at x 2560-2562
+  and the row goes on under the thin metal x 2545-2557 over field (pink on both flanks: 179/131/119, 182/122/117).
+- The wide gates `t138`, `t144` (the two U gates) are channel-bright to the line at x 2669-2670 in the clean shot
+  (231-232/173/119-120); beyond it the poly runs under the slave clock's metal at 199-202/147-157/94-101, not
+  channel-bright, with pink beside it (185/124/113; 171/108/100). `t139` ends at the line x 2633.
+- **Seen, not this file's and not redrawn**: `t143` (the copy's band Gq, gate `lc_step_n`) is listed as x 2312-2665,
+  W 340, but its channel ends at the line x 2634 as `t139`'s does (clean shot row 7318: 226/164/114 to x 2629,
+  168/142/94 beyond). At the master the same: `wl_edges.py row 8489 11424 11548`: channel-bright to x 11457, line x
+  11462. The extra is a sliver: `trace/wl.txt`'s `D 11140,8496:11497,8605` overlaps Gq's south 3 px (y 8496-8499)
+  east of x 11462, where `D 11140,8428:11462,8502` ends. The nets are the same (both sides of the sliver are the
+  band's own two nodes); W 340 should be about 322. Proposed to `wl` in the handoff.
+
 ### Bit numbering (two driver inputs followed to the left column; order still open)
 
 Carry direction makes s0 the least significant bit of group 0 and puts group 2 above
@@ -2054,8 +2159,9 @@ Round 16 (at dc61d439): no findings that change a connection.
 Nothing with a transistor is known to be left in the region (2400-4780 x 6450-18550), and no Re-read item
 that names `larr` is open here: R6, R22, R50, R73, R74 and R75 are done for the lower rows, the gaps and the
 rails (ninth and tenth runs), R66 and R71 for `larr_bit` and `larr_lat` (ninth run), R11 for this file (eleventh run, 2026-12-24),
-and R16 for `eof`'s 140 channels in the east column (twelfth run, 2026-12-26; R16's other regions are other
-prefixes': `tools/bc2_r16eof.py` lists them, next `tr1` 56, `bc1` 41, `bc3` 29). What is left is small:
+R16 for `eof`'s 140 channels in the east column (twelfth run, 2026-12-26; R16's other regions are other
+prefixes': `tools/bc2_r16eof.py` lists them, next `tr1` 56, `bc1` 41, `bc3` 29), and R23 for the left column's
+rail x 2606-2659 from y 6700 to its foot (thirteenth run, 2026-12-30). What is left is small:
 
 - Leads from `tools/rdp3_r11.py --file larr --on` in the master row, not in `tools/padjoin.py`'s list and not
   read in the eleventh run (each a drawn metal with 25 px or more without bright metal before its pad in both
