@@ -67,7 +67,8 @@ P 14381,18500:14406,18550
 C 14391,18533 s=24x24              # output
 B 14352,18392:14395,18427
 D 14356,18396:14385,18424          # output under the buried contact
-D 14383,18283:14616,18475          # three-finger pull-down
+D 14383,18283:14616,18432          # three-finger pull-down
+D 14397,18430:14616,18475          # ... its south part: below the rail the west outline lies at x 14392-14398, with field (x 14383-14390) between it and the load's poly column (drawn from x 14383 until 2026-12-30; pads run 5, review round 4)
 P 14438.5,18262 y18490 w=23        # finger 1
 P 14484.5,18262 y18332 14512,18368 y18438 14486,18460 y18490 w=24   # finger 2 (hourglass)
 P 14580,18262 y18332 14553,18368 y18438 14581,18460 y18490 w=24     # finger 3

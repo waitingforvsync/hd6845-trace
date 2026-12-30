@@ -722,3 +722,47 @@ Proof that no connection changed, against the reviewed commit:
 `.venv/bin/python tools/sameconn.py d5ebc802` (every trace file): connections identical.
 
 Round 3 (at d5ebc802): no findings that change a connection.
+
+### Round 4: full review of run 5's batch (2026-12-30)
+
+One fresh reviewer (Claude Fable 5.2), at commit `987a960a`, one full review of the two re-reads of run 5 (R19 over the input
+row, R22 for the cell `ingrp`). **The coordinating session started the reviewer from the tracer's brief, unchanged, and passed
+its report back unedited** (the tracing agent had no Agent tool in this environment; the user had agreed to this arrangement
+before the run). Told to suspect: that a south part is cut off from its box by an outline hidden under the rail's or the tab's
+edge line; a second poly, a contact or another box on the new diffusion; a's box touching `buf3f`'s below the rail; the strip
+between gate and box being field or the poly's flank; the boxes' bottom edges and the width of b's and c's foot; that "nothing
+else undrawn" rests on text tools and four views (the other pull-downs of the row, the north edge of a's and d's boxes); the
+two lines at d's gate; the copies, read by the tracer on mosaics and 1 px cuts only. 17 images in
+`cache/scratch/pads/review-4/` (5x and 6x in `metal`, `acid`, `acid1b`; six `acid` tiles at 2x with every trace outlined),
+1 px row and column cuts.
+
+Checked and found as drawn: a's and d's boxes south of the rail at 5x in three shots, and the RS and CS copies at 5x in both
+chip-2 shots (outline, gate crossing, strip between gate and box, bottom line y 18478-18482, the same at all six; no second
+poly, no contact, no other box); field between a's box and `buf3f`'s (two outlines, x 14616 and x 14641, chip 2's stripped
+shot 0 between); the join under the rail (chip 2's metal shot dark for 5 px at all six against 10 px at x 14630; the clean
+shot with no outline before its margin bar at any of the six, where x 14630 has a separate line at y 18428-18432); b's foot
+x 14797-14810 and strip x 14845-14851 in both chip-2 shots, the bottom line y 18486-18490 crossing the gate, the join under
+the tab's edge from the clean shot (a shallow 3 px bar at x 14804 against a deep 8 px one at x 14780); d's two minima at
+y 18368 (x 15143 and x 15151-15153, a lighter sliver between, in three shots) and field west of its gate north of the rail;
+both `sameconn.py` runs; the row at 2x for an undrawn outlined area (none; the slivers at x 16450-16714 are shoulders of drawn
+poly columns; the RS pocket reads field in both metal shots; the strips east of RS's and CS's polys have no second line).
+
+One finding, geometry only, outside the lines run 5 changed; confirmed and fixed:
+
+1. `buf3f`, `D 14383,18283:14616,18475`: south of the rail the pull-down's west outline is at x 14393-14396 (E's copy
+   x 17191-17194), with about 10 px of field between it and the load's poly column; the D was drawn over that strip. The same
+   error as `buf2f`'s of round 3. Confirmed (`tools/pads_r19.py --cut h 18455 14372 14402`: edge to x 14382, field x 14384-14390
+   with chip 2's stripped shot at 0 to +7, edge x 14392-14400, diffusion from x 14402; the same at y 18445 and 18468 and at
+   +2798; `--cut v 14386 18425 18485`: field from the rail's edge line to the bar). Now `D 14383,18283:14616,18432` and
+   `D 14397,18430:14616,18475`. No gate there; W/L of the three fingers as before (192/23, 213/24, 215/24).
+
+Not checked by the reviewer: whether an outline hides exactly under the rail's own edge line in chip 2 (the join of a's and
+d's south parts rests on the clean shot and on the bars' widths); the sweep for undrawn areas was at 2x in chip 2's stripped
+shot only; under the band y 18130-18258; b's foot under the tab itself; c and the copies of b by view only; the older
+geometry of gate 0 and the L gates at 2x only.
+
+Proof that no connection changed, against the reviewed commit:
+`TRACE=pads_out,pads_in_top,inrow,inprot tools/t.sh pads sameconn.py 987a960a`: connections identical;
+`.venv/bin/python tools/sameconn.py 987a960a` (every trace file): connections identical.
+
+Round 4 (at 987a960a): no findings that change a connection.
