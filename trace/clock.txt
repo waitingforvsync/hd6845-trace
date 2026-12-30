@@ -196,6 +196,7 @@ C 12402,19167 s=26x30              # the pad's one contact, on the stub
 M 12380,19132:12456,19202          # pad over stub and gate; no contact on the gate (run 2)
 N D 12400,19150 ck_isl_t1
 C 12690,19183 s=24x24              # ring centre x 12690 in both metal shots (drawn at 12700 until run 2)
+D 12681,19165:12726,19210          # the land round that contact (run 7): the strip widens east and south under padring's VCC leg; edge lines x 12726-12730 (y 19185, 19204), y 19162-19166 (x 12720), y 19210-19214 (x 12705, 12720), x 12678-12680 (y 19205)
 # island T2 (gate: line A, by the column in the gap between V3 and V4: under "line A" below)
 D 12382,19310:12712,19365
 P 12425,19304:12452,19371
@@ -203,6 +204,7 @@ C 12402,19337 s=26x30
 M 12380,19302:12456,19372
 N D 12400,19320 ck_isl_t2
 C 12690,19337 s=24x24
+D 12708,19318:12726,19362          # the strip's east end (run 7): it runs on to the edge line x 12726-12730 (y 19340), between edge lines y 19314-19316 and y 19362-19366 (x 12722)
 # The two strips' contacts (12700,19185), (12700,19337) lie under the leg x 12656-12937 of the VCC metal east of the VCC pad,
 # drawn in trace/padring.txt (piece vcce, padring run 4), which replaced a ?M here.
 N D 12600,19167 vcc

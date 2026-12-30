@@ -2,7 +2,7 @@
 
 ## Status
 
-(Rewritten at every run; run 6, 2026-12-28 18:05 +0000.) `trace/clock.txt`: 48 transistors in four groups (gate row, wiring region,
+(Rewritten at every run; run 7, 2026-12-30 19:55 +0000.) `trace/clock.txt`: 48 transistors in four groups (gate row, wiring region,
 driver logic, output stage), first read on 2026-11-14/15 mostly from the metal shot. **All four groups are re-read from the
 stripped shots and reviewed** (R62: runs 1-4). Every contact has its hole and no crossing has one; no `?` item is left in the file.
 The two-phase generator: `ck_a_pu` = NOR(`ck_g2`, `clk_b`), `ck_clkn` = NOT `clk_b`, `ck_b_pu` = NOR(`ck_clkn`, `ck_g4`), each
@@ -17,11 +17,17 @@ metals is poly in both metal shots (406 pieces read, `tools/clock_r21.py gaps`; 
 in the clean shot), and each of the eighteen buried-contact boxes (twelve drawn, six cell copies) is a framed box at a poly's end
 in the chip-2 shots, none of them bare diffusion. No connection changed; review round 8 moved three things, geometry only: g5's
 copy 4 px east, the lower edge of the pad joining s1 and s2, and the feet of s1 and s2.
+**Run 7 (2026-12-30): re-read item R19** ("Run 7" below): every open area of the block scanned with every file loaded for
+diffusion that no file draws, by the votes of four shots (`tools/clock_r19.py`; chip 2's stripped shot alone is no test in this
+band). **Nothing is undrawn**: no group at three votes holds more than a residue patch on plain ground, and the sixty groups at
+two votes are plain khaki ground in every shot, each beside a drawn diffusion that is green in the clean shot. No drawn open
+diffusion reads as ground either. Two shapes added, geometry only: the lands round the VCC contacts of islands T1 and T2. The two
+long metals east of x 12900 (`clk_b`, `clk`) are re-read: no contact, pad, arm or break on either.
 
 
 ## Not done
 
-Nothing undrawn and no `?` item; nothing of re-read items R11 (run 5), R21 (run 6) or R62 (runs 1-4) is left in this file. What
+Nothing undrawn and no `?` item; nothing of re-read items R11 (run 5), R19 (run 7), R21 (run 6) or R62 (runs 1-4) is left in this file. What
 is left is not decidable from these photos, or geometry only:
 
 1. Not decidable: whether the phase pull-ups' second channels (89/40) are depletion devices (AMB-007), and the implant of any
@@ -42,11 +48,12 @@ is left is not decidable from these photos, or geometry only:
    seen directly by anyone: the plate's poly entering each tie box of g1-g4 (under and between lines A and B; the reviewer
    found no field colour between g1's plate and its box at 1 px in the clean shot; run 6: in the gap between lines A and B both
    chip-2 shots have one heavy line and no ground between each plate and its box).
-5. Wiring region, geometry only: T1's strip has a bulge south at its east end (about x 12655-12712 to y 19208, `v56_quad.png`),
-   not drawn; the two long metals east of x 12900 (`clk_b` to `inrow`'s pad, the CLK node to x 13880) were followed
-   (`tools/follow.py`) and seen at 1x, not re-read at 4x: they run over field and over another package's diffusion at x
-   13570-13700 with no ring on either.
-
+5. Wiring region, geometry only: T2's strip's south edge line is y 19370-19372 at x 12700 (drawn 19365), a few px. (Run 7 drew
+   the lands of T1's and T2's contacts and re-read the two long metals east of x 12900: nothing of either is left.)
+6. Driver logic, geometry only, measured in run 7 and not redrawn (no net differs): the right half's gate-node column at y 19535
+   is bright on x 11580-11586 between dark bands x 11564-11578 and 11588-11590 (drawn x 11571-11590), with 9 px of ground
+   (x 11554-11562) between it and strip S's edge line; the bar joining a and c2 has its north edge line at y 19872-19880
+   (drawn from y 19888).
 
 ## Summary
 
@@ -1057,6 +1064,102 @@ Colour in the two metal shots for the strips, against controls of this block; th
 for the boxes in the open; the frame alone for the boxes under lines A and B and under the driver logic's line A, where chip 2's
 stripped shot has the metal's ghost. It does not show a poly entering a box under a metal (Not done 4), and it does not decide
 Ambiguity 233. The poly's extent under metal is the clean shot's, by colour.
+
+## Run 7 (2026-12-30): re-read item R19 (open areas read as field), two contact lands, the two long metals
+
+Three pieces, one review (round 9). No connection changed (`tools/sameconn.py f9f86585`, the package alone and every file:
+connections identical); 48 transistors as before.
+
+### Piece 1: R19 over the whole block (x 9450-13100, y 18550-19950), every file loaded
+
+**The item's tools are not a test here.** `tools/pads_r19.py --sweep 9450 18550 13100 19950` prints its own control: chip 2's
+stripped shot is red over green by 8 or more on 93.2 % of the drawn open diffusion and on 27.1 % of the bare ground (tracing
+guide, trap 21, last paragraph: the bottom band); `tools/opendiff.py` asks for the same. `tools/wl_open.py 9450 18550 13100
+19950 --cal` lists 108 `D-not-drawn` groups, slivers 2-15 px wide along drawn shapes and plain ground (drawn open diffusion
+`s` median 49, undrawn ground 27, 90 % point 41).
+
+**What separates them: four shots together** (`tools/clock_r19.py X0 Y0 X1 Y1 --cal`, medians over the block; red minus green):
+
+| | chip 2 metal | chip 2 stripped | chip 1 clean | chip 1 metal |
+|---|---|---|---|---|
+| drawn open diffusion (151,346 px) | +31 (5-95 %: 19 to 48) | +18 (7 to 42) | -16 (-48 to 34) | +19 (7 to 32) |
+| undrawn ground 8 px from any D or P (1,361,824 px) | +23 (20 to 30) | +3 (-3 to 21) | +17 (-5 to 30) | +28 (20 to 33) |
+
+One vote each for metal >= 27, stripped >= 10, clean <= 4, chip-1 metal <= 23. **Control**: of the drawn open diffusion 79.9 %
+has three votes or four and 97.9 % two or more; of the undrawn ground 2.3 % and 13.9 %. `--reverse` (drawn open diffusion with
+one vote or none, holding a 9 x 9 or a 6 x 6 square): no group.
+
+**At three votes** (`tools/clock_r19.py 9450 18550 13100 19950`): one group holding a 9 x 9 square, x 10887-10914, y 19864-19882
+(253 px2), 109 px from any drawn diffusion. Plain ground with no outline in either chip-2 shot; chip 1's clean shot has a mottled
+residue there, north of the CLK line's metal (view `r19_a1.png`, 2.6x, three shots). Field.
+
+**At two votes** (`--votes 2`): 60 groups. Each was looked at in chip 2's two shots and the clean shot with every trace outlined
+(fourteen sheets, 0.4-3x, `cache/scratch/clock/sh/`). All are plain khaki ground bounded by drawn metal or poly edges, without an
+outline of their own; the clean shot is khaki with residue rings there and vivid green on the drawn diffusions beside them (the
+pull-up and pull-down diffusions of the driver logic, on the same sheets). They fall in four kinds: (a) the large field pockets
+of the wiring region and the driver logic (x 11950-12450, y 19320-19890; x 11420-11520 and 11554-11734, y 19512-19880), where
+chip 2's two shots drift toward red (two votes, both chip 2's; chip 1's two shots read field: clean +17 to +23, metal +25 to
++29); (b) ground along a metal's or a poly's edge (the output stage, x 9487-10519, y 18815-19571); (c) the 25 px gap between the
+CLK line's metal and the band along the bottom (y 19920-19944, x 9450-12640: narrow strips with dark outlines in the clean shot,
+plain in chip 2's shots: the two metals' margins, trap 2); (d) pockets inside a ring of poly (x 11571-11610, y 18891-18952;
+x 12252-12283, y 18860-18955).
+
+**Three places measured** (`tools/clock_r19.py --cut`):
+- The band y 19852-19878 south of the left pull-down diffusion (x 11139-11382), which the clean shot shows yellow-green at
+  x 11140-11250: `--cut v 11200 19800 19890 4` has three votes on the diffusion (y 19800-19844), its edge line y 19848-19852,
+  then 0-1 votes to y 19872 (chip 2 stripped +7 to +11, chip 1 metal +20 to +29) and the bar's edge line at y 19880;
+  `--cut h 19862 11140 11380 12` has 0-2 votes all along with no edge line at x 11250. Field; the line round it (y 19872-19880,
+  turning north at x 11135 and 11385) is the north edge of the poly bar joining a and c2 and of the two columns (4x, three shots,
+  `r19_outer2.png`), drawn from y 19888.
+- The strip x 11829-11838, y 19598-19764 (3 votes, 9 px wide) between the right half's lower diffusion and the pull-up's:
+  `--cut h 19680 11796 11856 2`: diffusion to x 11818, an edge line x 11820-11828, 9 px of lighter ground, a second edge line
+  x 11840-11848, diffusion from x 11850. Two outlines with ground between: the two diffusions are apart, as drawn (11821, 11841).
+- The strip x 11554-11562, y 19512-19562 (9 px): `--cut h 19535 11544 11596 2`: strip S's edge line x 11546-11552, 9 px of
+  ground, a dark band x 11564-11578, the gate node's column x 11580-11586. Too narrow for a feature and between two edge lines;
+  the column is drawn x 11571-11590 (Not done, 6).
+
+**Limits.** Nothing under metal or within 9 px of it; a strip under 9 px wide beside a drawn shape is seen only as a sliver
+(the three above are those of 9 px); chip 1's shots are registered to about 1 px. The scan says nothing of poly.
+
+### Piece 2: the lands of T1's and T2's VCC contacts (x 12680-12730, y 19160-19215 and y 19315-19365)
+
+Both lie under `padring`'s VCC leg, the supply ends of the two island strips. Drawn until now as the plain strips' ends at
+x 12712. Read in chip 1's metal shot and the clean shot at 3x (`r19_t12.png`, `ov_t12.png`) and by profiles
+(`tools/t.sh clock px.py`, clean shot / chip 1 metal):
+- **T1**: the strip widens east and south round the contact. East edge line x 12726-12730 (`row 19185 12704 12748 2`: tan to
+  x 12722, dark 12726-12730, green beyond; the same at `row 19204`); north edge of the east part y 19162-19166
+  (`col 12720 19146 19220 2`: pink field above, tan from y 19168), south edge y 19210-19214 (`col 12705` and `col 12720`), west
+  edge of the south part x 12678-12680 (`row 19205 12664 12700 2`). At y 19150 the strip still ends at x 12712
+  (`row 19150 12696 12740 2`). The line at y 19194-19198 on x 12705 is the contact's ring, not an edge (tan on both sides of it,
+  and no line at y 19205 between x 12684 and 12700 in the clean shot). Drawn: `D 12681,19165:12726,19210`.
+- **T2**: the strip runs on east to the edge line x 12726-12730 (`row 19340 12704 12748 2`), between edge lines y 19314-19316
+  and y 19362-19366 at x 12722 (`col 12722 19300 19380 2`); no part south of the strip. Drawn: `D 12708,19318:12726,19362`.
+Both are VCC diffusion on VCC diffusion: no net, transistor or port changes.
+
+### Piece 3: the two long metals east of x 12900, re-read (Not done, 5, since run 2)
+
+`clk_b`: from `inrow`'s end contact (14063,18535) south on x 14052-14075 to y 18875, west on y 18852-18875 to x 13663, south
+on x 13663-13688 to y 19071, west on y 19047-19071 to V5's pad (12569,19057). `clk`: y 19093-19115 from x 13880 to V6.
+- Two-chip metal test along every segment (`tools/tl5_tracks.py h 19059 12560 13690`, `v 13675 18850 19072`, `h 18863 13660
+  14076`, `v 14063 18520 18876`, `h 19104 12600 13882`): no stretch of 25 px without metal in both; what it lists is the two end
+  contacts, the poly column of island B3 under both lines (x 12836-12868), the corners, and edges beneath (8-10 px).
+- Flanks (`tools/eof_marm.py h 19059 12600 13660 --w 23`, `h 19104 12880 13870 --w 22`, `v 13675 18880 19040 --w 25`,
+  `h 18863 13700 14040 --w 23`, `v 14063 18560 18840 --w 23`): no flank without its edge line; no arm.
+- Views in both metal shots and the clean shot: x 12800-13220 at 3x (`lm_a.png`), x 13200-13830 at 2x (`lm_c.png`), the two
+  northern legs at 1.35x (`lm_d.png`). Both metals keep their width, with no pad and no ring. They lie over field (pink in the
+  clean shot) to x 13570 and over `padring`'s diffusion from x 13572 (and `clk_b`'s legs over the same diffusion, y 18617-18819
+  and x 13663-13700), where the clean shot is one flat tan under them (`px.py row 19059 13560 13700 10`, `row 19104 13560 13780
+  10`: 191-199 / 173-178 / 124-133, no speck and no hole).
+- The dark notch on `clk_b` at (13055-13060, 19042-19050) is a blemish of chip 2 alone (chip 1's metal shot is whole there;
+  4x, four shots, `lm_b.png`). Chip 1 has one of its own at (13645,19065).
+- `clk` crosses `padring`'s poly column x 13733-13750 without a contact: all three stripped shots are solid poly through the
+  centre (`px.py row 19104 13722 13762 3` and `col 13744 19086 19122 3`: clean 222/169/114, chip 1 fringed 213/150/108, chip 2
+  171/128/88; no hole), and the metal keeps its width.
+Nothing changed.
+
+### Ambiguities of run 7
+
+None new. The scan's limits are under Piece 1.
 
 ## Ports
 
