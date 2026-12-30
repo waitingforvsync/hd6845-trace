@@ -10,7 +10,7 @@ step signal is `rc_stepreq_n`. Bus line letters (A-G) and unit names are places,
 
 ## Status
 
-As of run 16 (2026-12-23). `trace/tla.txt` holds the row counter step logic's first cluster (x 2440-3130, y 2940-5640:
+As of run 17 (2026-12-30). `trace/tla.txt` holds the row counter step logic's first cluster (x 2440-3130, y 2940-5640:
 the rail gates and loads on R1, R2 and R3, the pull-down column east of R3, the selector on `r3_hi_zero`), three units
 in the middle cluster's east column (x 3815-4125, y 3300-4170), `clk_tl`'s driver at (2530-2845, 7840-8000), the bus
 pieces and thin metals W and E, and the wires that leave them: 56 transistors on its own diffusion, extracted with no error. Nothing of the
@@ -22,6 +22,14 @@ column between R2 and R3 and east of R3 (34 transistors; sixteen outlines correc
 R1, the middle cluster's units and `clk_tl`'s driver (22 transistors; two loads wider than drawn, `sl_l3`'s 64/33 and
 the driver's 37/38, and two plates longer; from its review the driver's VSS box, its load's tie box and four gate
 rows' ends). Every connection is as drawn in both ("Run 15", "Run 16"; "Review", rounds 18-21).
+
+**Re-read item R20** (its kind 2: contacts on a metal over or beside a box accepted without the hole) is done for
+this file (run 17): all 121 contacts are contacts (the 85 on poly each a widened pad with a ring, a bright centre
+and a hole or pits, seen on tiles in four shots against the file's ten pass-over boxes); no thin metal ends free;
+`rcs_e4`'s long wire moved 6 px east onto its body (x 6775). **Re-read item R105** is done (run 17): at two of thin
+W's four stretches the east margin line of chip 1's fringed shot is absent on three uncovered copies of the build and
+so is the metal's own; for the other two no uncovered copy exists. No connection changed ("Run 17"; "Review",
+round 22).
 
 ## Earlier runs' status lines (runs 1-14: history, each superseded by its run's section and by Status above)
 
@@ -3808,14 +3816,162 @@ No port changed (`ports.d/tla.txt`). No new ambiguity. The three scratch scripts
 committed as `tools/tla_ld.py`, `tools/tla_mat.py` and `tools/tla_wm.py` (the merge gate's check 5b), and the
 citations changed.
 
+## Run 17 (2026-12-30 20:30 +0000): Re-read items R20 (its kind 2, for this file) and R105
+
+A re-read at the places themselves; **no connection changed** (the two `tools/sameconn.py` lines are in "Review",
+round 22). One wire moved onto its body (geometry only). New tools: `tools/tla_r20.py` (every contact of a file with
+the nearest buried-contact box and the ring and hole measures) and `tools/tla_r105.py` (copies of a small build in
+chip 2's stripped shot, and whether a vertical metal lies over each). Views in `cache/scratch/tla/`, named below.
+
+### Piece A: every contact of the file (R20, kind 2: a contact accepted from a bright centre without the hole)
+
+`.venv/bin/python tools/tla_r20.py tla --all`: 121 contacts; 85 land on poly (74 under a metal of 22 px or less, 10
+under a wider one, one, (4192,3413), whose metal is drawn from 3 px south of the contact's centre) and 36 on
+diffusion under the rails. None lies on a box; twelve of those on poly lie within 30 px of one (a pad beside a tie or
+node box: the case the item names), and so do two on diffusion.
+
+- **The numbers do not decide here.** The ring measure and the lowest red minus green within 10 px give a ring and a
+  green minimum at pass-overs too: at the ten boxes of this file that a metal crosses with no contact
+  (`tools/tla_r20.py --pt 2920,5250 2920,4817 2696,5251 2920,3168 2920,3542 2916,3489 2920,3341 3057,4202 2920,4182
+  2920,4642`) the clean shot's minimum is -12 to -37, as at the contacts (-11 to -52 at 82 of the 85; the three
+  others below). So every contact was looked at.
+- **Views: all 85 on poly as tiles in four shots** (`tools/r9c_r20.py`: both metal shots, the clean shot, chip 2's
+  stripped shot). The twelve beside a box at 4x (`r20_n1.png`, `r20_n2.png`, `r20_n3.png`): (2738,3027) W's own,
+  (2865,3488), (3100,3632), (3108,3113), (2862,4172), (4143,4070), (3105,4590), (3108,4805), (3108,5068), (3108,5197),
+  (2500,7910), (2497,5238). The other 73 at 2.4x (`r20_p1.png` to `r20_p9.png`). **Each is a widened pad**: a square
+  ring round one bright centre in both metal shots, a cream or salmon box with a green hole at its middle in the clean
+  shot, a pitted box in chip 2's stripped shot. The palest holes: (6730,8275) (clean shot +15 against a median of 38:
+  a pale patch with a red rim; chip 1's fringed shot -27), (6730,8580) (-1; fringed shot -47) and (7012,14522) (0;
+  fringed shot -39): ring, centre and pitted box plain at all three (trap 26's converse: the clean shot need not
+  show the hole green).
+- **The control**: the ten pass-over boxes above as tiles (`r20_ctl.png`, 2.4x): a framed cream box with the metal
+  at its own width across it, no square ring, no hole, no pits. None of the 85 looks so.
+- **On diffusion beside a box** (`r20_d1.png`, 2.6x): (2985,4292), (2978,3372), (2990,3500), (2625,7945), (2985,5276)
+  under the rails: a ring in both metal shots, pits on flat tan in the clean shot, a pitted box in the stripped shot.
+  The other 31 on diffusion are the rails' own contacts on their boxes (re-read by R16's runs 15 and 16) and are not
+  what the item is about.
+
+All 121 stand as drawn. None was accepted from a bright centre alone.
+
+### Piece B: the ends and the dark stretches of the file's thin metals (R20, the other way round)
+
+- `.venv/bin/python tools/dbus_r20.py ends tla`: 91 thin metal items, **no free end**: every cap lies on a drawn
+  contact or on another drawn metal (thin W's and E's pieces end on each other).
+- `.venv/bin/python tools/r9c_body.py --file tla --tracks | .venv/bin/python tools/dbus_r20.py under tla`: 143
+  stretches of 14 px or more without metal in both chips on the centre lines; 74 at a drawn contact (a pad's ring),
+  65 over a drawn box, diffusion or poly edge (W's and E's are the stretches R41 read; the others are single poly
+  rows under the bus pieces), and **four with nothing drawn beneath**, each looked at (`r20_und.png`, 3.2x, four
+  shots):
+  - x 6769, y 7734-7749 and y 7847-7861 (`rcs_e4`'s long wire, bus line C's continuation, trace line 202): the wire was
+    **drawn 6 px west of its body**, so the centre line lay on its west edge line. `tools/px.py row 7600|7741|7854
+    6745 6795 3 metal,metal1`: the body is x 6768-6781 in both chips (201-235 in red), plain ground west of x 6763;
+    at y 7741 and y 7854 chip 2 has a speck on it and chip 1 is bright. The clean shot's protected strip is pink
+    (field) under it, with no box, no pad and no hole. **Moved**: `M 6140,7138 y7084 x6775 y8239 x6732 y8290 w=20`
+    (was `x6769 y8228`): the body's bright columns at 23 rows from y 7100 to y 8200 are x 6767-6782, and the jog west
+    at its south end has its body at y 8232-8246 (rows y 8236 and 8242 bright from x 6729 to x 6780 in both chips;
+    drawn 10 px north of it before). Geometry only; nothing else is drawn within 13 px east of it.
+  - thin E, x 2914, y 3856-3881: a lengthwise edge line under E's east half (`tools/px.py row 3868 2896 2932 3
+    metal,metal1,acid1b`: E's body bright at x 2908-2911, dark from x 2914 in both chips, the clean shot cream under
+    the west half), the west edge of `tl2`'s strip `D 2915,3757:2935,3890`; the green of the clean shot there
+    (`tools/eof_greenw.py 2907 2921 3845 3890`: x 2899-2915, y 3848-3861, beyond W's line by 8) is the south edge band
+    of the tongue `D 2874,3842:2920,3854`. No pad, no ring, no hole between the lines.
+  - thin E, x 2914, y 4222-4238: the south edge of the diffusion `D 2836,4203:2912,4228` / `D 2906,4204:2956,4220`
+    crossing under E (a bar across the metal in both chips), with the clean shot green over red on y 4217-4229
+    (`tools/px.py col 2914 4196 4250 3 metal,metal1,acid1b,acid`: 109-167/146-180/97-128). `tools/eof_greenw.py 2907
+    2921 4200 4245`: one patch x 2901-2938, beyond E's west line by 6 px and its east line by 17: the band along the
+    diffusion's south edge, not a hole between the lines (trap 26); E keeps its width, no ring in either metal shot.
+
+### Piece C: Re-read item R105, the margin lines of chip 1's fringed shot at four stretches of thin W
+
+The item: at y 3049-3108, 3669-3714, 4905-4950 and 5231-5276 what lies under W (x 2690-2703) is as wide as W, and
+`eof` run 83 leaned on the east line of W's protected margin in chip 1's fringed stripped shot
+(`tools/eof_edgepair.py 2682 2713 Y0 Y1 --layers acid1`); `bc3` run 5 showed that an uncovered copy of a box can have
+such a line of its own. The control asked for: the same test on copies of each build with no metal over them.
+
+**The copies.** `.venv/bin/python tools/tla_r105.py X0 Y0 X1 Y1 --col 2696` matches a rectangle of chip 2's
+stripped shot over x 2100-6500, y 2500-6500 in four orientations and says for each hit whether a vertical metal lies
+at W's place.
+
+- **y 5231-5276 (`rcs_in2`'s tie box) and y 3669-3714 (the tie box of `tl1`'s NOR)** are one build (tail from the
+  north, box, tab east to the plate; `tla_r105.py 2674 5228 2732 5272`: the second is the hit of 0.91 at offset
+  0,-1561). **Three copies with no metal over them** lie in `tl3`'s column, offsets +1042,-1431, +1042,-477 and
+  +1042,-1257 (0.73, 0.73, 0.70; `open`: metal on 0-13 % of rows in chip 2 and none in chip 1): the boxes x 3728-3750,
+  y 3806-3835, 4760-4789 and 3980-4009. Seen side by side with the two under W in chip 2's two shots
+  (`r105_m_acid.png`, `r105_m_metal.png`, 2.7x): the same tail, box and tab, no metal. Placed by the feature
+  compared: the box's own lines stand at x 2686 and x 2708 in the clean shot under W and at x 3728-3729 and x 3749
+  at the three (`tools/eof_edgepair.py 2686 2708 5237 5266 --layers metal,metal1,acid1b,acid1 --win 4`; `... 3728
+  3750 3806 3835 ... --win 5`, and the other two): +1042 to within 1 px.
+- **y 3049-3108 (`sl_l3`'s own load tie: tail from the south, the band from the east at the top) and y 4905-4950
+  (the wide NOR's node strip's bottom edge and the east end of `tl1`'s gate row)**: **no uncovered copy found**
+  (`tla_r105.py 2672 3036 2734 3100 --min 0.62`: the best hit, 0.68, is `tl5`'s mirrored top inverter at offset
+  +2334,0, itself under `tl5`'s thin W; `tla_r105.py 2666 4896 2734 4956 --min 0.66`: six hits, five under a metal and
+  one of 0.67 that is not a row end). The search covers the top-left logic only and one shot.
+
+**The test** (rows with both lines / west only / east only / neither, of 46 rows; chip 1's fringed shot; the
+margin's places x 2682 and x 2714 under W, +1042 at the copies):
+
+| Place | window 3 px (run 83's; `eof_edgepair.py 2682 2713 ...`) | window 2 px (`eof_edgepair.py 2682 2714 ... --win 2`) |
+|---|---|---|
+| under W, y 5231-5276 | 18 / 9 / 10 / 9: east on 28 | 12 / 3 / 6 / 25: east on 18, x 2712-2716 |
+| under W, y 3669-3714 | 30 / 6 / 5 / 5: east on 35 | 17 / 2 / 16 / 11: east on 33, x 2712-2714 |
+| uncovered, y 3800-3845 | 5 / 18 / 0 / 23: east on 5 (x 3752-3753) | 0 / 4 / 0 / 42: east on none |
+| uncovered, y 4754-4799 | 0 / 23 / 3 / 20: east on 3 (x 3752) | 0 / 5 / 0 / 41: east on none |
+| uncovered, y 3974-4019 | 5 / 21 / 0 / 20: east on 5 (x 3752-3753) | 0 / 4 / 0 / 42: east on none |
+
+(`tools/eof_edgepair.py 3724 3755 3800 3845 --layers acid1`, `... 4754 4799 ...`, `... 3974 4019 ...`; with `3724
+3756` and `--win 2` for the last column.)
+
+**Reading it.** At this build **the east margin line is the metal's own**: the uncovered copies have a line at the
+east place on 3-5 of 46 rows at the 3 px window, all at its inner limit (x 3752-3753: the tail of the box's own east
+line, x 3749), and on none at 2 px, where the two stretches under W have it on 28 and 35 rows (18 and 33). It is the
+other way round from `bc3`'s `nor17`: there the east line was the box's. **The west line does not discriminate at
+3 px** (23-26 rows at the uncovered copies against 27 and 36: the box's west line, x 3728-3729, lies inside the
+window) and does so weakly at 2 px (4-5 against 15 and 19). So at y 3669-3714 and y 5231-5276 run 83's reading
+stands on a controlled line, in chip 1; what it does not exclude is as before: at y 5231-5276 the east line is
+missing on rows y 5253-5265 at 2 px (5 rows running at 3 px), the box's south part, and a break confined to those
+rows is not excluded by this test.
+
+At the other two the control cannot be made, and the line is read against what lies under W at the place itself
+(`.venv/bin/python tools/tla_r105.py --rows 2700 2722 Y ...`: chip 1's fringed shot row by row at 1 px, brightness):
+
+- **y 4905-4950**: the east line is found on 39 of 46 rows at x 2713-2715 and is **a minimum of its own**, 9 px east
+  of the row end's line: on rows y 4920 and y 4930 the brightness runs 30-31 at x 2705 (the gate row's end), 60-69
+  at x 2710, 33-38 at x 2714, 90-115 from x 2718. Two lines with a hump between; the east one is not the row end's.
+  It is missing on y 4935-4941, where the ground east of W is dark to x 2721.
+- **y 3049-3108**: the east line is found on 37 of 60 rows at x 2712-2714 (50 at the 3 px window), a minimum of
+  its own on the rows north and south of the box's centre (y 3055: 24 at x 2712 with 80-87 at x 2702-2706; y 3082:
+  35 at x 2713; y 3090: 46 at x 2712). **On the box's centre rows, y 3060-3072, it is not separate**: the minimum
+  is the box's own east line at x 2707-2708 (36-38) with a plateau of 41-50 out to x 2715. The three uncovered
+  boxes of the standard build are the nearest control for the box alone (upside down, which does not move a
+  vertical line; east on none of 46 rows at 2 px), not for the build. On those 13 rows W's metal rests on what
+  run 83 and round 20 gave beside the line: the clean shot's cream centre under W, the metal's lines up to the box
+  at both ends, no pad and no hole.
+
+**So**: R105's control is made for two of the four stretches and upholds the east line there; for the other two no
+uncovered copy exists in the top-left logic, the east line is shown to be a line of its own outside the box's
+centre rows, and 13 rows over the centre of `sl_l3`'s tie box (y 3060-3072) stay without a line that is certainly
+the metal's (as trap 27 (b) says of such boxes). All four stay `M`, as `eof` run 83 drew them; no connection is in
+question beyond the limit already recorded (a break inside a box's own outline rows).
+
+### Ports and ambiguities of run 17
+
+No port added or moved (`ports.d/tla.txt` unchanged). No new ambiguity. Recorded, not decidable: the 13 rows of
+piece C's last item.
+
 ### Not done
 
-- R16 is done for this file (runs 15 and 16); nothing of the item is left here. The row's next block is `ur`.
+- Nothing of the file's own is undrawn. R16 (runs 15, 16), R20 (run 17: all 121 contacts are contacts, no thin metal
+  ends free) and R105 (run 17) are done for this file. Open re-read items that still name it: R24 (run 11's
+  Ambiguities 1 and 3), R30, R39, R40, R42, R61 (the load ties of runs 6-10).
+- Not decidable from these photos: thin E's ten `?M` stretches (AMB-032); the two edges of run 14's Ambiguity 1; W's
+  metal on the 13 centre rows of `sl_l3`'s tie box, y 3060-3072 (run 17, piece C: no line there is certainly the
+  metal's; drawn `M` on the clean shot's protected centre and the lines at both ends).
+- Geometry, seen in run 17 and not redrawn: thin E's body lies at x 2906-2912 on y 3800-3870, where its east half is
+  dark over a lengthwise edge (drawn x 2907-2921); the metal of the pad (4192,3413) is drawn from y 3416, 3 px south
+  of the contact's centre (joined all the same).
 - Seen by review round 21, not drawn: `rcs_w2`'s rail-gate row is channel-bright in the clean shot at x 2655-2664,
   east of its channel's edge (the node's diffusion may run about 10 px under the row there; field south of it, so no
-  device). And for R61, which names this file's ties: under W's centre the node strip's top line at `sl_l3`'s tie box
-  is half-weight, not absent (round 20; the comment in the trace is corrected).
-- Not decidable from these photos: thin E's ten `?M` stretches (AMB-032); the two edges of run 14's Ambiguity 1.
+  device).
 - For `ur` (not this package's): `sl_l3`'s metal from its pad through the 4-bit rows (R44); the chain column's
   strips; the slave clock's column 14 px east of its drawing; its rails' x at their top ends (run 14, Ambiguity 2).
 
