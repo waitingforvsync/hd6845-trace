@@ -1158,6 +1158,34 @@ and track c's own routes. No findings; nothing was changed after the round.
 
 Round 12 (at 295a7ccc): no findings.
 
+Round 13 (full review of run 5's batch of three re-read pieces, R22: `cmp`, `left`, `s0l`; one fresh Fable 5.2 reviewer, **started by the
+coordinating session from the tracer's brief** (`cache/scratch/cdp2/brief-13.md`, unchanged; in this environment the tracing agent has no Agent
+tool), its report passed back unedited; 2026-12-30 21:18 +0000; commit 63c42504; 11 images in `cache/scratch/cdp2/review-13/`: `nand_a`, `nand_b`,
+`copies_metal`, `copies_acid1b`, `ga`, `gugl`, `pass`, `inv_a`, `inv_b` among them). Told to suspect: that the widened column's two new edges
+(x 9472, x 9541) are the lines of m4 and of the next VSS rail and not the diffusion's; whether the added strips are diffusion and hold channel
+on both gate rows; the west part's south end against the load's gate block and m4's pad; any other poly over the added strips; the q gate's
+top, read at one column a slice; the land's north edge under the c and q gates of net y; that every "fits" came from one-dimensional cuts and
+one low-zoom view a piece (a land widening beside the cut, an end hidden under a margin); `s0l`'s pass transistor's east end under the rail
+and the output inverter's bent gate, checked at its ends only; the copies s3, s5, s6, s7, read from text cuts. Checked and found as drawn: the
+column (`px.py row` at y 7068, 7091, 7113, 7134 in three shots: one plain surface x 9482-9533 in both chip-2 shots, dark lines only at
+x 9470-9473 and 9539-9542, no line at 9485 or 9533; the clean shot's own outline at x 9470 and tan at 9476-9479; under m4 pink field between the
+gates and poly over field on the gate rows, so no channel under m4; pink field under the rail east of x 9545; no other poly over the added
+strips, 4x views); the four copies (the same two lines on y 7091, 7113, 7155; overlays); the west part's south end (a line at y 7166-7174 at
+x 9480 and 9492 in four shots, the load block's poly from y 7176: not touched; m4's pad unchanged); the q gate's top (band to y 7298, pink
+field y 7306-7314, poly from y 7316-7318, the diffusion edge y 7328, all five slices); the c and q gates of net y (edges y 7328-7330 and
+7367-7368 at three columns: 37-40 against 41 and 43 drawn, geometry only, as the notes say); bars 1 and 2, the inverter, the y gate of ne, the
+series pair c, q; `ga` (lines x 7972 / 8105 on four rows) and the `gu` / `gl` columns (x 8364-8367 / 8444-8448); `s0l`'s pass transistor (west
+line x 8341, channel-bright to x 8406 under the rail, edge x 8410-8412; khaki field north of the gate at x 8418-8426, so the gate is not
+bypassed), its two pull-downs of node n, and the output inverter's bent gate along its whole length at 4x in four shots (edges x 8401 and 8520,
+turning at y 5625); the extraction (64/18 and 64/16 at the ten); both `sameconn.py 3d063eb0` runs `connections identical`. Its two remarks,
+not findings, nothing changed for them: the y gate of ne is drawn 14 long (x 9246-9260) between edge lines at x 9242 and x 9265 (drawn to
+the inside of the lines, tracing guide section 3); `ral_stb`'s row's foot ends at about x 8421 where x 8427 is drawn. **Not checked**: the gap
+between m4's pad and the VSS strip (older geometry); chip 1's fringed stripped shot anywhere; `left` and `s0l` at more than 3-4x in a second
+pair of shots, apart from the inverter and the pass transistor. No findings; nothing was changed after the round
+(`tools/t.sh cdp2 sameconn.py 3d063eb0` and `.venv/bin/python tools/sameconn.py 3d063eb0`: both `connections identical`).
+
+Round 13 (at 63c42504): no findings.
+
 ## Correction from the coordinating session (2026-11-15)
 
 Channel 3 (y 7830-8030) was read in the clean shot from x 7950 to x 11040 while following
