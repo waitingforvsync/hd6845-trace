@@ -8,7 +8,7 @@ protection, which `dpad` left). Trace: `trace/busc.txt`. Most of the region is o
 
 As of 2026-12-30 20:55 +0000 (run 4, an agent of Matt Godbolt's session; Claude Fable 5.2). **The package is finished:
 nothing in its region is undrawn** (the cuts behind that are under "Run 3", "The survey"), and nothing of re-read
-items R11, R21 or R72 is left in this file (run 4: all as drawn; four shapes resized, connections identical).
+items R11, R21 or R72 is left in this file (run 4: all as drawn; six shapes resized, connections identical).
 
 - **The driver of `d_hiz`** (run 1; x 17040-17450, y 17070-17965; 10 transistors, firm): `d_hiz` = NOT
   `rd_data_e`, two inverters and a push-pull stage; its two supply metals (run 2).
@@ -354,7 +354,7 @@ None new. The comb of the protection (AMB-005) is as open in this copy as in the
 ## Run 4 (2026-12-30): re-read items R21, R11 and R72 for this file
 
 Matt Godbolt's checkout (a cloud container), an agent on Claude Fable 5.2, 2026-12-30 20:20-20:55 +0000 (`date`). Three
-re-reads, one review (round 4). **Result: every connection as drawn**; four shapes resized (below, "Geometry"), with the
+re-reads, one review (round 4). **Result: every connection as drawn**; six shapes resized (below, "Geometry"), with the
 connections shown identical. Images: `cache/scratch/busc/r4_*.png`.
 
 ### Piece 1. R21: poly strips in the gaps between two metals, and boxes at a row's end
@@ -468,8 +468,11 @@ shape R72 is about (a contact on a lone box of 35 px or less under which nothing
   x 17396. Added `P 17358,17704:17392,17726` (the same poly, over field).
 - The two links of `d_hiz` redrawn to their bodies: x 17184-17208 (was 17176-17206) and x 17352-17372 (was 17338-17372).
 
+- The east edge of strip B6 and of stage 2's load strip: drawn at x 17362, the edge line is at x 17370-17374 (review round
+  4; the Review section). Now `D 17181,17636:17371,17680` and `D 17305,17676:17371,17778`; the load is 68/38 (was 59/37).
+
 `tools/t.sh busc sameconn.py 1e149580`: connections identical. `.venv/bin/python tools/sameconn.py 1e149580`: connections
-identical. 38 nets, 130 transistors, 0 errors, 0 warnings, and every W/L as before (`tools/t.sh busc netlist.py`).
+identical. 38 nets, 130 transistors, 0 errors, 0 warnings, and every W/L as before but the load's (`tools/t.sh busc netlist.py`).
 
 ### What the re-reads rest on, and what they do not
 
@@ -612,3 +615,61 @@ Connections before and after the fixes (commit 96348478 against the fixed tree):
 Recorded 2026-12-19 06:03 +0000.
 
 Round 3: no findings that change a connection.
+
+### Round 4 (full review), 2026-12-30, run 4's batch: re-read items R21, R11 and R72
+
+One fresh agent on Claude Fable 5.2, on the commit db9981ef. **The coordinating session started the reviewer from this
+run's brief** (`cache/scratch/busc/brief-4.md`, unchanged) and passed its report on unedited: an agent started for a run
+has no Agent tool in this environment. Nine images, `cache/scratch/busc/review-4/`.
+
+Pieces: 1 (R21: the polys in the gaps and under metal, the two tie boxes, the resized G6 and foot), 2 (R11: the four
+contacts two metal items reach, the two links), 3 (R72: the eight contacts of thin metals, the other 46).
+
+Told to suspect: the east ends of G6, G3 and G4 against the east column under the rail's edge; the foot's new piece; the
+two tie boxes (a box, or a bare diffusion end beside a poly); the west column and the copy's polys under wide metal, taken
+from colour; a gate row bare over part of its length; a real break of the 17 px east link at a strap's edge; the west
+link's dark bars; pads P3, P4, P6 as pass-overs; pad C beside its column.
+
+What it checked, and found as drawn (4 px colour profiles in both metal shots, the clean shot and chip 2's stripped shot,
+text maps, `tools/opendiff.py`, `tools/wl_open.py`, `tools/amr_r16.py --gaps`, `tools/busl_cland.py`, `tools/sameconn.py`,
+views at 4x and more):
+
+- Piece 1. G1-G7 and Gs orange in both metal shots along their whole length (chip-2 blue 45-70; bare ground at y 17269
+  blue 89-95), no bare-diffusion stretch; the two lines across G1 (x 17221, 17246) are the islands' edges under one poly.
+  G3, G4 and G6 end at x about 17385 with field at x 17387-17399 (clean shot green 122-135/152-165/76-88, bare in both
+  metal shots); the column under the rail salmon at x 17409-17428 for y 17330-17708, pink at controls y 17305 and 17760;
+  G2, G5 and the foot run into it without a gap. The foot's piece is poly, 35 px tall at x 17378, ending at about x 17388
+  at y 17714 with field beyond. The west column salmon at y 17194-17374 between pink flanks; G7's leg salmon between pink;
+  `d7_in`'s row unbroken x 17566-17824, its column orange; the clamp gate poly along its whole length (blue 53-69); the
+  copy's right arm, U and outer strip match the master profile for profile at +3 px, and the overlay fits. Both tie boxes
+  framed in chip 2's two shots: at stage 2's the tan runs on from B6 into the centre and one 8 px band lies toward the
+  arm with no field colour; at stage 1's chip 2's stripped shot is red over green without a break from Gs into the box.
+  No undrawn poly but the comb.
+- Piece 2. The east link's four bars are 6-7 px each on a 1 px column at x 17361, the same at the straps' edges as at the
+  gates' far edges; it is separate from the VCC strap (bare ground x 17334-17346). The west link's bars are 8 px with
+  metal's yellow between them in both chips. At `C 17158,17726` the bar across the rail is 6 px (minimum 100) against
+  12 px (minimum 32) at the strap's real edge.
+- Piece 3. All eight thin-metal contacts have a ring, a bright centre in both chips and a hole in the clean shot; the
+  other 46 lie on drawn diffusions.
+
+Finding:
+
+1. **The east edge of stage 2's load diffusion is at x about 17372, drawn 17362** (and strip B6's). A single dark line of
+   6-8 px crosses the foot's poly at x 17370-17374 with orange poly on both sides; at y 17750 the strip x 17362-17370 is
+   diffusion (chip 2's stripped shot red over green by 20-25, against 0-2 on field at x 17380-17388); the same line runs up
+   the stack's east edge. **Geometry only** (the load's channel wider; the same transistor on the same nets). **Confirmed**
+   by the tracer: `.venv/bin/python tools/wl_edges.py row Y 17340 17400 --layers metal,acid,metal1,acid1b` at Y = 17694,
+   17714, 17750, 17770 has the line at x 17372-17376 in all four shots on every row, and `tools/t.sh busc px.py row 17750
+   17350 17392 3 acid,metal` red over green by 23-24 at x 17362-17365 (142/118, 136/119 at 17368) against 0-2 at x
+   17380-17389. Fixed: `D 17181,17636:17371,17680` (B6) and `D 17305,17676:17371,17778` (the load, now 68/38, was 59/37).
+   G3 and G4 are drawn 8 px short of their ends (x 17376 for about 17385; noted, not changed: over field).
+
+After the fix: `tools/t.sh busc sameconn.py db9981ef`: connections identical. `.venv/bin/python tools/sameconn.py db9981ef`:
+connections identical.
+
+Could not check: the poly inside either tie box; the entry of D1's tab into stage 1's box (the clean shot is dark over the
+whole group, the tab a dim neck between dark flanks in chip 2 and not resolved in chip 1: as run 1 read it); a break of a
+few pixels in `d7_in`'s metal inside pad C's ring (the dark stretch is 13 px against 10-12 px at pad B); other packages'
+geometry in the west part of the second region.
+
+Round 4 (at db9981ef): no findings that change a connection.

@@ -64,9 +64,10 @@ D 17160,17284:17369,17352              # B1, under G2
 D 17157,17352:17369,17376              # B2, upper part
 D 17119,17376:17369,17598              # B2 lower part, under G3, B3, under G4, B4, under G5, B5 upper part
 D 17181,17598:17369,17640              # B5 lower part, under G6
-D 17181,17636:17362,17680              # B6
+D 17181,17636:17371,17680              # B6 (east edge line x 17370-17374: review round 4)
 D 17256,17676:17274,17722              # tongue of B6 into the tie box
-D 17305,17676:17362,17778              # the load of stage 2: from B6 south under the E block to its VCC box
+D 17305,17676:17371,17778              # the load of stage 2 (east edge x 17370-17374, review round 4; was 17362)
+#: from B6 south under the E block to its VCC box
 # Stage 1.
 D 17119,17706:17196,17802              # Ds1 (VCC), under Gs, into D1
 D 17118,17799:17362,17842              # D1
