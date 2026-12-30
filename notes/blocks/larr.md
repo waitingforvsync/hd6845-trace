@@ -40,7 +40,8 @@ changed ("R16: the channels `trace/eof.txt` draws in the east column"; `tools/la
 Thirteenth run (2026-12-30): **re-read item R23 for the left column** (the VSS rail x 2606-2659, y 6700-18830):
 no pull-down at the rail has a second patch beyond it. Read at every copy: `larr_mainv`'s pull-down (fourteen,
 one patch 47 wide under the rail), `ral_cell`'s two pull-downs at the rail in `mal`'s fourteen copies, `bl0`'s four
-gates in the first gap, and the rail gates of `ur`'s copy of `wl_ckgen`. Nothing redrawn ("R23: the rail pull-downs
+gates in the first gap, and the rail gates of `ur`'s copy of `wl_ckgen` (its two U gates run 14-20 px further east
+than `trace/wl.txt` draws them, as one patch: proposed to `wl`). Nothing redrawn ("R23: the rail pull-downs
 of the left column"; `tools/larr_r23.py`).
 
 ## Inventory
@@ -1359,9 +1360,20 @@ metal,acid,acid1b`; `tools/wl_edges.py row Y 2596 2720 --layers metal,acid1b` fo
 - `t140` (x 2564-2634): its east end is the line at x 2633-2635 under the rail in the clean shot on the row and on
   both flanks (tan west of it, pink or grey east: 189/140/106, 125/111/98); west, the box's line is at x 2560-2562
   and the row goes on under the thin metal x 2545-2557 over field (pink on both flanks: 179/131/119, 182/122/117).
-- The wide gates `t138`, `t144` (the two U gates) are channel-bright to the line at x 2669-2670 in the clean shot
-  (231-232/173/119-120); beyond it the poly runs under the slave clock's metal at 199-202/147-157/94-101, not
-  channel-bright, with pink beside it (185/124/113; 171/108/100). `t139` ends at the line x 2633.
+- The wide gates `t138`, `t144` (the two U gates; rows y 7036-7060 and y 7377-7397): **each runs about 20 px
+  further east than drawn, as one patch** (corrected 2026-12-30 after review round 17; this bullet said the
+  channel ended at "the line at x 2669-2670" of the clean shot, which is the bar at the edge of the rail's
+  protected margin, trap 2). In the gap between the rail and the slave clock's metal the `vss` row on the U's
+  outer side runs on as a closed box, x about 2665-2684, y 7014-7036 at `t138` and y 7402-7437 at `t144`, which
+  no file draws; node D's and node E's strips on the other side of each row are drawn there. `tools/wl_edges.py
+  col 2675 6990 7110` and `col 2675 7340 7460`: plain between closing lines at y 7014 and y 7037 (chip-2 metal
+  shot 140/131/81) and between y 7400 and y 7439 (139/122/74). At the rail's east edge chip 2's metal shot has 4
+  px under red 96 on those rows (`px.py row 7024`, `7030`, `7420 2652 2672 2 metal`), as on the drawn crossing at y
+  7084, and 8 px or more over field (y 7004). The same at the cell's master (`wl_edges.py col 11503 8161 8281`:
+  plain y 8188-8203 between lines at y 8184 and y 8208; `col 11503 8511 8631`: y 8575-8604). So the channels end
+  at x about 2683, not 2664 and 2669 (W about 20 and 14 more); the nets are the same, and it is no second patch.
+  Beyond, under the slave clock's metal, the poly runs over field (clean shot pink beside it: 185/124/113;
+  171/108/100). `trace/wl.txt`'s, proposed to `wl` in the handoff, not redrawn here. `t139` ends at the line x 2633.
 - **Seen, not this file's and not redrawn**: `t143` (the copy's band Gq, gate `lc_step_n`) is listed as x 2312-2665,
   W 340, but its channel ends at the line x 2634 as `t139`'s does (clean shot row 7318: 226/164/114 to x 2629,
   168/142/94 beyond). At the master the same: `wl_edges.py row 8489 11424 11548`: channel-bright to x 11457, line x
@@ -2153,6 +2165,44 @@ question); the plates of `eof_ol` under rail G outside the master row; `eof_yi` 
 row beyond cuts, `cellcheck.py` and low-zoom views; the full `tools/tla_r16.py` run (only `--channels`).
 
 Round 16 (at dc61d439): no findings that change a connection.
+
+### Round 17 (thirteenth run): full review of a batch of four re-read pieces (R23), 2026-12-30
+
+One fresh Fable 5.2 agent, started by the coordinating session from this run's brief
+(`cache/scratch/larr/brief-17.md`, unchanged; an agent of a run cannot start one here), on commit 920913a7; its
+report came back unedited. Pieces: A `larr_mainv`'s pull-down at fourteen copies; B `ral_cell`'s two pull-downs at
+the rail in `mal`'s fourteen copies; C `bl0`'s four gates; D the rail gates of `ur`'s copy of `wl_ckgen`. Told to
+suspect: A, text profiles with one view of the master, the 25 px gap east of the rail (the chip-2 stripped shot
+does not decide in m10-m13), the line at the rail's west edge (trap 2), the turned copies; B, flank strips of
+12-16 px read in chip 2 only, whether `rst_ma`'s row ends at x 2581-2584; C, the field south-west of the row y
+14687 (red over green by 20 in the stripped shot); D, read from text only, the rows under the thin metals (trap 47).
+
+Checked and found correct (images in `cache/scratch/larr/review-17/`): A at all fourteen copies (3x montages in
+three shots, 4x of m0): the west line is an outline at every copy (8-16 px under red 96, more where a dark
+feature lies in the window) with field beyond, the east gap is field (olive strip in the clean shot where
+`mdat`'s band has the dark bar), m5's red over green west of the rail is residue. B at all fourteen (2.9x
+montages in the metal and clean shots, 4x of m0): `rst_ma`'s row ends in a cap at x about 2585, the hold strip
+runs past it uncrossed, plain ground west of the U's bar. C (4-5.5x): the three boxes' west line at x 2579-2580 in
+three shots; the field south of row y 14687 reads +28 in the stripped shot as the neighbouring field pockets do
+(+16 to +24), khaki in the clean shot against green on the box; `t258`'s notches are field. D: `t134`, `t148`,
+`t137`, `t140` have no second patch (`t145` on its south flank only); `t139`, `t140` and `t143` end at the line x
+about 2632, which confirms the note on `t143`.
+
+Could not check: the cell's master in `wl`; A and B at 4x at every copy (montages and numbers instead; B's
+stripped-shot montages not viewed); the north flank of row y 14687 west of x 2578; anything west of x 2540.
+
+Finding, one, **geometry only** (no connection changes), confirmed by the tracer: the two U gates of `wl_ckgen`'s
+copy (`t138`, `t144`) do not cross field in the gap east of the rail: the `vss` row runs on there as a closed box
+(x about 2665-2684, y 7014-7036 and y 7402-7437) that no file draws, so each channel is one patch about 20 and 14
+px wider than drawn; the clean shot's "line at x 2669-2670" was the margin bar. Checked: `wl_edges.py col 2675`
+(closing lines at y 7014 and y 7439), the rail-edge line 4 px wide on those rows against 8 px or more over field,
+view `cache/scratch/larr/r13_t138e.png`, and the same box at the cell's master (`col 11503`). Outcome: piece D's
+bullet corrected where it stands; the geometry is `trace/wl.txt`'s cell, outside this claim, and is proposed to
+`wl` in the handoff with the sliver at band Gq. No trace file changed in this run, before or after the round:
+`tools/t.sh larr sameconn.py 920913a7`: `connections identical`; `.venv/bin/python tools/sameconn.py 920913a7`:
+`connections identical`.
+
+Round 17 (at 920913a7): no findings that change a connection.
 
 ## Not done
 
