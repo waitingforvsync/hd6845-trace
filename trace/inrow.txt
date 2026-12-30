@@ -118,6 +118,10 @@ D 14664,18308:14694,18328
 B 14662,18299:14696,18331
 D 14690,18348:14719,18428          # output strip down to the pull-down
 D 14606,18381:14719,18426          # pull-down: ground | gate | output
+# The pull-down's box runs on south of the rail (pads run 5, 2026-12-30, R19): outline x 14641-14730 below the rail, bottom
+# edge line y 18476-18485, the gate crossing it; open diffusion in both chip-2 shots at all three copies. Same transistor, wider.
+D 14646,18424:14727,18456          # ... ground | gate | output, south of the rail
+D 14646,18454:14707,18476          # ... and on down beside the output's box (the east side is a strip of 8 px between gate and box)
 C 14630,18402 s=30x34              # ground
 D 14717,18424:14735,18456          # output on down to a buried contact
 D 14705,18452:14736,18483
@@ -143,6 +147,9 @@ D 14823,18362:14846,18383
 B 14815,18344:14848,18385
 P 14817,18404:14842,18506          # input gate
 D 14770,18423:14890,18462          # pull-down: ground | gate | output
+# Below the tab the ground side has a foot beside the gate (x 14799-14809, to the bottom edge line y 18486-18492) and the
+# output side a strip of 4-8 px between the gate and the output's box: the channel runs on to y 18484 (pads run 5, R22).
+D 14798,18460:14852,18484          # ... foot | gate | strip
 D 14850,18400:14890,18425
 C 14786,18442 s=30x34              # ground
 M 14762,18425:14812,18466          # tab on the rail
@@ -162,6 +169,7 @@ D 14975,18362:14998,18383
 B 14967,18344:15000,18385
 P 14969,18404:14994,18506          # input gate
 D 14922,18423:15042,18462          # pull-down: ground | gate | output
+D 14950,18460:15004,18484          # ... foot | gate | strip, as in b
 D 15002,18400:15042,18425
 C 14938,18442 s=30x34              # ground
 M 14914,18425:14964,18466          # tab on the rail
@@ -179,8 +187,10 @@ P 15118,18301:15148,18329          # ... tab to its buried contact
 D 15105,18326:15197,18350
 D 15118,18308:15148,18328
 B 15116,18299:15150,18331
-D 15144,18348:15173,18428          # output strip down to the pull-down
+D 15153,18348:15173,18428          # output strip down to the pull-down (its west edge line is x 15151, clear of the gate's at 15144: two lines at y 18368 in all three copies; drawn from 15144 until 2026-12-30, 1 px under the gate, which made the channel 59/20)
 D 15060,18381:15173,18426          # pull-down: ground | gate | output
+D 15100,18424:15181,18456          # ... its box runs on south of the rail as a's does (pads run 5, R19)
+D 15100,18454:15161,18476
 C 15084,18402 s=30x34              # ground
 D 15171,18424:15189,18456          # output on down to a buried contact
 D 15159,18452:15190,18483

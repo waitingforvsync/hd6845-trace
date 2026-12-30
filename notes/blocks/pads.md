@@ -472,33 +472,129 @@ line's width, not changed. Equations as before: `clk_n` = NOT `clk`, `clk_b` = N
 None new. Not read: what lies under the poly of the column's foot at (7373-7397, 1890-1910) (the output is on its west and south
 sides, so nothing depends on it).
 
+## Run 5 (2026-12-30): re-read items R19 and R22 in the input row (`trace/inrow.txt`)
+
+Region x 13690-17500, y 18130-18560, every trace file loaded. Two pieces, one review (round 4). No connection changed; five
+pull-downs of the cell `ingrp` are wider than drawn (fifteen transistors with the copies).
+
+**How open diffusion is told from field in this row** (calibration, `tools/t.sh pads px.py pt ... --r 3 all`):
+
+| | chip 2 metal shot | chip 2 stripped shot (red minus green) | clean shot |
+|---|---|---|---|
+| drawn open diffusion: (14410,18350), (14085,18350), (14135,18450), (14410,18455), (13790,18315), (13755,18480) | 166-170 / 124-139 / 80-88 | 162-168 / 142-152 (+10 to +24) | anything: 132/138/106, 163/108/98, 107/164/88, 120/93/60 |
+| field: (14260,18350), (13950,18330), (14260,18470), (14630,18470), (13950,18470) | 155-167 / 133-144 / 82-89 | 148-160 / 148-159 (-3 to +3) | 152-159 / 137-145 / 97-102 |
+
+So chip 2's stripped shot separates the two here (trap 21's caveat for the bottom band begins south of this row), the metal
+shot agrees (diffusion red 166-178 and red over green by 30-42, field 155-167 and 22-27), and **the clean shot's colour is no
+guide in this row**: open diffusion is green, grey, pink or red-brown in it by the place, and under the VCC band and the rail
+it has interference colours. `tools/opendiff.py 13650 18100 17520 18600` accordingly lists fringes under the band (0 % drawn)
+and, in the open, only pieces of drawn diffusion (100 %): it is no test here in either direction.
+
+### Piece 1. R19: every open area of the row scanned for undrawn diffusion. Six boxes found, all the south parts of drawn pull-downs.
+
+Three scans, all with every file loaded, over x 13650-17520, y 18258-18600 (the band y 18130-18258 is metal throughout):
+
+1. `.venv/bin/python tools/wl_open.py 13650 18258 17520 18600 --cal`: drawn open diffusion has s (its sum of the two shots'
+   red minus green) 52 at the median, 36 at the tenth percentile; undrawn ground 24, 31 at the ninetieth. 29 `D-not-drawn`
+   groups, all 2-15 px wide.
+2. `.venv/bin/python tools/pads_r19.py 13650 18258 17520 18600` cuts each of those groups across at three places, at 1 px:
+   the run of diffusion colour, what bounds it and what is drawn there.
+3. `.venv/bin/python tools/pads_r19.py --sweep 13650 18258 17520 18600 [--core 5]`: a looser rule (chip 2's stripped shot
+   red over green by 8 or more, not dark, not poly, not within 9 px of metal). **Control**: 88 % of the drawn open diffusion
+   passes, 4.9 % of the undrawn ground 8 px or more from any drawn D or P. Before the fixes it listed 16 groups that hold a
+   9 x 9 square; after them, with `--core 5`, 49.
+
+What the groups are:
+
+- **The pull-downs of the inverters a and d of `ingrp` run on south of the rail** (six boxes: R/W, RS and CS). The trace had
+  each as `D 14606,18381:14719,18426`, the rail's width. Below the rail the box goes on: outline x 14637-14646 in the west,
+  the gate x 14664-14689 across it, the output side x 14695-14725 down to the output's box and a strip of 6-8 px between the
+  gate and that box below it, bottom edge line y 18476-18485 (views `g_a5.png`, `o_d5.png` at 5x in `metal`, `acid`,
+  `acid1b`; `px.py row 18445|18465|18485 14600 14760 3 metal,acid`: red over green +8 to +28 at x 14648-14657 and
+  x 14693-14726, field -4 to +4 at x 14621-14636 between this box and `buf3f`'s; `px.py col 14652|14698 18416 18494 2`:
+  diffusion y 18440-18476). All three copies of each read alike (`tools/pads_r19.py` cuts; mosaic `mo_a.png`).
+  **One box with the part under the rail**: down the west strip's centre chip 2's metal shot has the rail's own edge line
+  and no more, 4-5 px under red 100 at x 14652, 15280, 15908 (a) and 15106, 15734, 16362 (d), as at x 14745 where field lies
+  on both sides (4 px) and at x 14410 and x 14085, where `buf3f`'s and `buf2f`'s boxes certainly cross the edge (5 px each); where a diffusion ends at the rail's edge (x 14630: `ingrp`'s
+  ground under the rail, field south of it) the dark is 10 px (`px.py col X 18422 18446 1 metal`). The clean shot agrees:
+  a bar of about 5 px at the edge of the rail's margin at x 14652 (red 84), as at the certain crossings x 14410 and
+  x 14085 (red 94-108), against 16 px at x 14630 (`px.py col X 18424 18450 2 acid1b`; trap 2, last paragraph).
+  Drawn: `D 14646,18424:14727,18456`, `D 14646,18454:14707,18476` (a) and `D 15100,18424:15181,18456`,
+  `D 15100,18454:15161,18476` (d). **W/L of a's and d's pull-down under the rail: 95/25, was 45/25** (a has its L arm besides,
+  83/24, run 2).
+- The other groups are not diffusion. (i) **Shoulders**: 1-9 px of diffusion colour directly east of an edge line (a poly's
+  or a box's east edge), field beyond with no second line, the metal shot's red at field's level (157-165): chip 2's shots
+  have red about 1 px west of green along rows (trap 46), so every east-facing slope reads red. All the tall thin groups
+  (the E line's region x 16450-16720, the loads' east edges, the output polys). (ii) **Tints** in chip 2's stripped shot with
+  no outline: the pockets between the loads of the RS group (x 15366-15452, 15541-15554, 15690-15719, y 18269-18371; view
+  `g_rs_n.png`, 2.7x, three shots: plain ground between the plates, bounded only by the band's and the rail's edge lines)
+  read +6 to +8 there where the same pockets of the R/W and CS groups read +2 to +4, and chip 2's metal shot is the same in
+  all three (160/134/84; drawn open diffusion 167-171/131-135); likewise the ground beside RS's and CS's input polys below
+  the row (x 15192-15337 and 15887-16004, y 18492-18599; views `g_rs_s1.png`, `g_cs_s1.png`).
+
+**R19 for `inrow`: nothing else undrawn.** What the scans cannot see: anything under metal or within 9 px of it, and an
+undrawn strip under about 10 px wide that lies against a drawn shape (piece 2 found two of those by the class map).
+
+### Piece 2. R22: the pull-downs of `ingrp` against their edge lines. b and c have a foot; d's output strip stood under its gate.
+
+- **b and c** (`D 14770,18423:14890,18462`, gate x 14817-14842): below the ground tab the ground side has a foot beside the
+  gate, x 14799-14809 between edge lines at x 14788-14798 and x 14810-14818, down to a bottom edge line y 18486-18492; east of
+  the gate a strip of 4-8 px of diffusion runs on south from the output between the gate and the output's box to the same
+  line (`.venv/bin/python tools/wl_open.py 14752 18428 14902 18500 --map 3`; `tools/pads_r19.py --cut v 14807 18462 18496`:
+  stripped red over green +10 to +15 at y 18470-18482, the metal shot 173-176/133-139; `--cut v 14848 ...`: +19 to +21 from
+  y 18441 to 18482 without a line across; view `g_b5.png` 5x `metal`, `acid1b`; all six copies in `mo_b.png`). That the foot
+  is one with the box under the tab is read in the clean shot, where the tab's margin protects the join: at x 14806 tan to
+  y 18464 and a dip of about 5 px (red 69-84) at the margin's edge, against 9 px (red 46-56) at x 14780, where the box ends
+  and field follows (`px.py col 14806|14780 18454 18494 2 acid1b`); the tab's own edge line hides it in the metal shots.
+  Drawn: `D 14798,18460:14852,18484` and `D 14950,18460:15004,18484`. **W/L 61/25, was 39/25.**
+- **d**: its output strip was drawn from x 15144, 1 px under the gate (x 15120-15145), which made a sliver of channel north of
+  the rail (extracted 59/20). At y 18368 there are two edge lines between gate and strip in all three copies (x 15144 and
+  x 15151; `tools/t.sh pads wl_edges.py row 18368 15095 15185 --layers metal,acid`), and field west of the gate: no channel
+  north of the rail. Now `D 15153,18348:15173,18428`. In a the same cut has one line (x 14690): there the strip lies against
+  the bar of the L, as drawn.
+- **a's L, the horizontal part** (Not done 2 until now): no edge line crosses the bar between x 14627 and x 14685 in either
+  metal shot or chip 2's stripped shot, at any of the three copies (`wl_edges.py row 18363 14610 14705`); the drawn channel
+  ends at x 14662 on no line. Not changed: the bar has the output north and east of it and ground south-west, so the active
+  area most likely runs on under it to x 14689, which would make one channel of the arm's and the rail's (same nets).
+- Not re-read here: gate 0 (run 2, R92), `buf2f` and `buf3f` (run 4: finger ends and outlines); the north edge of a's and d's
+  boxes under the rail's north edge line (drawn y 18381; width only, under 10 px).
+
+**R22 for `inrow`: done** but for the bar of a's L.
+
+### Ambiguities (run 5)
+
+None new. The join of each south part to its box under the rail (a, d) or under the tab (b, c) rests on the width of the
+dark at the metal's edge against a certain end and a certain crossing, not on a view of bare diffusion; if a part were an
+island the transistor would be as drawn before (the nets are the same either way).
+
 ## Status
 
-Current to run 4 (2026-12-28). One Status and one Not done: each run rewrites them.
+Current to run 5 (2026-12-30). One Status and one Not done: each run rewrites them.
 
 - **Output driver** (`outdrv`, 23 copies, `trace/pads_out.txt`) and the **RES and LPSTB buffers** (`trace/pads_in_top.txt`): done.
   R11 done (run 2). R21 done (run 3). **R25 done (run 4)**: the first stage's L is a gate along its whole length at both
   copies (ground east, the output west), as drawn; the output's diffusion west of the arm was drawn too narrow (width only).
 - **Bottom-right input pads** (`trace/inprot.txt`, `trace/inrow.txt`): the strips, protection cells, node wires and all 40 bond
   pads are `padring`'s. Every buffer equation is firm (`clk_n`, `clk_b`, `e_n`, `e_b`, `rw_a`..`rw_d`, `rs_a`..`rs_d`,
-  `cs_a`..`cs_d`, `res_b`, `lpstb_b`) but gate 0's. R11, R21 done. **R25 done**: in the R/W, RS and CS inverters the L arm is a
-  second pull-down (run 2); the CLK and E buffers (`buf3f`, `buf2f`) have no arm, and every finger ends free on field at both
-  ends, at all copies (run 4).
+  `cs_a`..`cs_d`, `res_b`, `lpstb_b`) but gate 0's. R11, R21, R25 done. **R19 done for `inrow` (run 5)**: nothing undrawn in
+  the open but the south parts of the pull-downs of `ingrp`'s inverters a and d, now drawn. **R22 done for `inrow` (run 5)**
+  but for the bar of a's L: a and d 95/25 (were 45/25), b and c 61/25 (were 39/25), in all three groups.
 - **Gate 0** (`rst_ck` = NOT `rst_a_n`): pull-down firm (R92); the equation is marked by one item, the 10 px band where the
   drain meets the load's tie box (`?D 13831,18356:13848,18400`; AMB-081; run 2, piece 4).
 - **Data pads**: `notes/blocks/dpad.md` (done); the data pad section above is the first reading, kept as the record.
-
 
 ## Not done
 
 1. **Gate 0's tie** (13836-13846 x 18352-18396): the one `?` item of `trace/inrow.txt`; not decidable from the views of run 2
    (piece 4). Next: look for a copy of the build (`tools/findcell.py 13722 18262 13890 18508`), or leave it for a sharper shot.
-2. **The horizontal part of the L in `ingrp`** is drawn as channel from x 14626 to 14662; whether the active area runs on under
-   it to x 14689 is not read (width only, same transistor).
+2. **The horizontal part of the L in `ingrp`** is drawn as channel from x 14626 to 14662; no edge line crosses the bar
+   between x 14627 and 14685 at any copy (run 5, piece 2), so the active area probably runs on under it to x 14689 (width
+   only, same nets; it would make one channel of the arm's and the rail's).
 3. Geometry, not changed: the output rows' east ends under the band (x 1872 and 1885; R2's tan runs to the gap's bar at
    x 1905) are read on the master and four copies. `inrow`'s VCC band is drawn to y 18258 where its metal reaches y about 18275
    at the CS group. The driver's gates are drawn to x 745 from the master and one copy. The active area of `buf3f` and `buf2f`
-   is drawn from y 18283 where its north edge line lies at y 18274-18280 (run 4).
+   is drawn from y 18283 where its north edge line lies at y 18274-18280 (run 4). The north edge of the boxes of `ingrp`'s a
+   and d under the rail (y 18381) is not read (run 5).
 
 ## Review
 
