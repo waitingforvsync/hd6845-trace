@@ -605,7 +605,8 @@ C 4765,9211
 # the west rail on south from lc2's end (y 9190): the master's pieces + 780
 M 4752,9185:4802,9550
 M 4777,9550 y9740 w=50
-M 4741,9580:4812,9718
+M 4741,9575:4812,9718
+M 4802,9574:4820,9588                       # (lc3 run 5, review round 8: the wider part begins at y 9573-9577, and its north-east corner reaches x 4819-4821 on y 9573-9588 in both metal shots (lc3_r11.py row 9584, col 4816); no contact under it)
 M 4757,9718:4812,9740
 M 4757,9740:4808,9970
 M 4757,9825:4820,9970
