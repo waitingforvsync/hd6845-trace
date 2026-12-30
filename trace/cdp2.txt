@@ -378,7 +378,9 @@ M 9463,7003 y7290 w=18               # m4: bar 2's pad down to the land of net y
 C 9465,7273 s=24x26
 
 # --- NAND pair and its load: VSS strip, gate ne (from m3), gate p1, node x
-D 9485,7052:9533,7176                # down from the VSS strip through both gates
+D 9475,7052:9539,7166                # down from the VSS strip through both gates: edge lines x 9472 and x 9541 in all five
+                                     #   slices (run 5, R22: drawn 9485-9533 until then, the two metals' margin lines in the clean shot)
+D 9506,7160:9539,7172                #   its foot, east of the load's gate block, on into node x's piece
 D 9506,7168:9546,7226                # x: on down into the buried-contact box
 P 9278,7078:9312,7118                # pad of m3's top contact
 C 9289,7096 s=24x26
@@ -430,7 +432,7 @@ N D 9420,7340 cdp2_b_{}_y
 P 9456,7318:9477,7432                # c: poly up from row C's top (track b)
 P 9500,7375:9522,7432                # q: poly up from the row C latch
 P 9498,7375:9565,7397                #   head, on to the right
-P 9543,7302:9563,7397                #   and up under the next slice's VSS rail: the q gate of y
+P 9543,7316:9563,7397                #   and up under the next slice's VSS rail: the q gate of y (its top is y 7316: run 5)
 D 9366,7296:9386,7372                # load strip of y, from the VCC land extension down to the foot
 P 9346,7303:9401,7359                # load gate block: to the U of field beside y's strip,
 P 9333,7341:9401,7359                #   and its foot, from under track b
