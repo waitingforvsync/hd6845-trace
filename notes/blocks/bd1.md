@@ -1506,22 +1506,6 @@ Connections before and after the two fixes (and after the move of X's metal, che
 
 Round 6 (at 4bc78183): no findings that change a connection.
 
-## Corrections (coordinator, from the handoffs of `eof` runs 88-107, 2026-12-05)
-
-- The port `rc_eq_r6 M 13259,16738` is met by `eof`'s metal (run 105); direction `?` -> `out`. The line leads to the
-  data of `bc2`'s latch copy b, about 5,400 px away. It does not join `wr_r5`'s pad (13174,16730) or poly column
-  (x 13162-13180), over which it lies for 100 px without a contact.
-
-## Corrections (coordinator, from the handoffs of 2026-12-22)
-
-- k8 (`h_eq_r1`, x 13478) has no break at y 16594: the metal crosses `eof`'s poly row y 16596-16612 with that row's two edge bars, and its lower end is `trunks`' `h_eq_r1`
-  (`trunks` run 6). The comment in `trace/bd1.txt` is corrected.
-
-## Corrections (coordinator, from the handoff of `rdp3` run 5, 2026-12-26)
-
-- The rails x 13910-13958 (`vss`) and x 13998-14044 (`vcc`), drawn here from y 14690, are the right datapath's first ground rail and first supply rail: `rdp3` draws both down to y 14695 now.
-  The ground piece is on the main ground by it; the supply rail's feed is still not found (R100: this block's end, y 16900, is one of the two places to look).
-
 ### Round 7 (full review), 2026-12-30: run 8, the R12 batch (pieces A to E)
 
 One fresh reviewer on Claude Fable 5.2, started by the coordinating session from the tracer's brief
@@ -1554,3 +1538,19 @@ Findings: none. Could not check: poly through each tie box's own band (Ambiguity
 controls (other packages); what the two stripes are (Ambiguity 1); the clean shot east of the rail was not used.
 
 Round 7 (at eabc9ee8): no findings.
+
+## Corrections (coordinator, from the handoffs of `eof` runs 88-107, 2026-12-05)
+
+- The port `rc_eq_r6 M 13259,16738` is met by `eof`'s metal (run 105); direction `?` -> `out`. The line leads to the
+  data of `bc2`'s latch copy b, about 5,400 px away. It does not join `wr_r5`'s pad (13174,16730) or poly column
+  (x 13162-13180), over which it lies for 100 px without a contact.
+
+## Corrections (coordinator, from the handoffs of 2026-12-22)
+
+- k8 (`h_eq_r1`, x 13478) has no break at y 16594: the metal crosses `eof`'s poly row y 16596-16612 with that row's two edge bars, and its lower end is `trunks`' `h_eq_r1`
+  (`trunks` run 6). The comment in `trace/bd1.txt` is corrected.
+
+## Corrections (coordinator, from the handoff of `rdp3` run 5, 2026-12-26)
+
+- The rails x 13910-13958 (`vss`) and x 13998-14044 (`vcc`), drawn here from y 14690, are the right datapath's first ground rail and first supply rail: `rdp3` draws both down to y 14695 now.
+  The ground piece is on the main ground by it; the supply rail's feed is still not found (R100: this block's end, y 16900, is one of the two places to look).
