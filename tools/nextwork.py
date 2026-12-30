@@ -48,7 +48,11 @@ Rules (`/trace6845` step 2):
     no claim's What names it ("R<n>:"), its region (when it gives coordinates) overlaps no
     such claim, not every prefix its Block column names is claimed, and no waiting handoff of
     a prefix that column names (any handoff, if it names none) speaks of the item in its
-    "Status line" or "Re-read items" section: its status here is then out of date too.
+    "Status line" or "Re-read items" section: its status here is then out of date too. The same
+    for a handoff of any prefix whose entry on the item under "Re-read items" names a block of
+    that column: a column can name a trace file or a cell (`inrow`, `cdp1_reg`) that is worked
+    on under another prefix (`pads`, `cdp1`), and the item was then offered again although the
+    work was merged (2026-12-30).
 A row or item passed over for a waiting handoff is listed in the detail lines. A package asked
 for by name can still be taken: read its newest handoff first.
 """
@@ -110,6 +114,16 @@ def handoff_items(text):
     return set(re.findall(r'\bR(\d+)\b', section(text, 'Status line') + section(text, 'Re-read items')))
 
 
+def handoff_blocks(text):
+    """{Re-read item: the names in backticks in the entries on it} from a handoff's "Re-read items"
+    section. An entry is a list item with its continuation lines, or a paragraph."""
+    out = {}
+    for entry in re.split(r'\n(?=[-*] )|\n\s*\n', section(text, 'Re-read items')):
+        for n in re.findall(r'\bR(\d+)\b', entry):
+            out.setdefault(n, set()).update(names_in(entry))
+    return out
+
+
 def read_state(local):
     """(work-packages text, ambiguities text, {prefix: claim text}, {handoff file: text})."""
     if local:
@@ -146,8 +160,11 @@ def main():
     clash = lambda text: any(claim.overlaps(r, s) for r in claim.regions(text) for s in held_regions)
 
     waiting = {}                       # {prefix: Re-read items its waiting handoffs speak of}
+    reported = {}                      # {Re-read item: blocks the waiting handoffs' entries on it name}
     for h, t in handoffs.items():
         waiting.setdefault(handoff_prefix(h), set()).update(handoff_items(t))
+        for n, blocks in handoff_blocks(t).items():
+            reported.setdefault(n, set()).update(blocks)
     stale = []
 
     queue_free, queue_blocked = [], 0
@@ -177,7 +194,8 @@ def main():
         if m.group(1) in held_items or clash(c[2]) or names and names <= set(claims):
             rr_blocked += 1
             continue
-        if any(m.group(1) in items for p, items in waiting.items() if not names or p in names):
+        if (any(m.group(1) in items for p, items in waiting.items() if not names or p in names)
+                or names & reported.get(m.group(1), set())):
             stale.append('re-read R' + m.group(1))
             continue
         rr_free.append('work: re-read R%s | %s | %s' % (m.group(1), short(c[1], 60), short(c[3])))
