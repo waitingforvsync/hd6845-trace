@@ -1049,7 +1049,7 @@ The contact lies at the rail's east edge, under a bump of the rail (drawn x 1385
 
 Superseded: see "Not done after run 8".
 
-## Run 8 (2026-12-30): re-read item R12 for this file, with R96 and R97: 26 uncertain items drawn firm, 5 left
+## Run 8 (2026-12-30): re-read item R12 for this file, with R96 and R97: 27 uncertain items drawn firm, 5 left
 
 Matt Godbolt's session, an agent on Claude Fable 5.2, 2026-12-30 19:01 +0000. Re-read item R12: the 29 `?` lines of
 `trace/bd1.txt` and the three that `trace/eof.txt` has in this region (its piece `r4lat`); with them R96's item for
