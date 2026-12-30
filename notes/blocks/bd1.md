@@ -4,34 +4,21 @@ Trace: `trace/bd1.txt` (`@requires sel`, `@requires bd3`). Coordinates are metal
 
 ## Status
 
-- Traced, extracted (0 errors, 0 warnings) and checked by overlay: the route of every write
-  strobe that enters the region (R0 to R7 leave north on the track bundle, R8 west in poly);
-  the two big inverters on line X; X's driver; and, new in the second run, **the gate column
-  from y 15385 to 15850**: an inverter, the pull-down networks of both halves of a latch
-  (one half complete with its load and output line), and the pull-down that `rst_a` gates.
-- **The region is mostly a routing channel**: 18 vertical metal tracks (x 13088-13826) with
-  poly cross-unders. The gates are a single column at x 13700-14080, y 15100-16900.
-- NOT traced in runs 1 and 2: the second latch half's load east of the ground rail (y 15640-15705:
-  since drawn by `eof`), the gate column at y 15850-16125 (run 5) and 16280-16900 (run 4), and the
-  lower ends of several channel lines. See Not done.
-- Tracks k7, k8, k9, k11, k15 are traced from the north edge to their first contact (k8: as
-  far as it runs straight); `rst_lat` and `bd1_n2` are followed through the channel.
-- **Run 4 (2026-11-28): the gate column y 16340-16815 is traced** (11 transistors): a second copy of
-  the latch on R4's match, 955 px south of it, on **R0-half's match** (`h_eq_r0half`), enabled by
-  `ck_out` and cleared by `rst_a`; its upper node's wire is followed 4,900 px to `eof`'s wire
-  `eof_w16432`, an input of the NOR `eof_w15955` in the bottom-centre logic. See "Run 4".
-- **Run 5 (2026-11-28): the dense group y 15860-16135 is traced** (6 transistors): a latch on **R0's match**
-  (`h_eq_r0`, passed while `ck_out` is high) whose inverted output is a second pull-down of line X's driver:
-  **`rst_a_n` = NOR(`rst_a`, `h_eq_r0_q_n`)**, so `rst_rc`, `rst_lat` and `rst_ck` are not plain reset copies.
-  See "Run 5". The gate column is now traced from y 15100 to y 16815; where this page still calls those lines
-  copies of the reset, read it with that section.
-- **Run 6 (2026-11-28): line X's driver's own geometry is re-read** (y 16100-16290; run 1's, with three uncertain
-  diffusions). No connection changes. All three are channels, now firm: the pull-down on `rst_a` is one gate 216/22
-  that crosses the diffusion west of the rail, runs diagonally under the rail and turns south east of it as a column
-  (run 1's "block") round the ground land's corner; G2's west arm is a channel too. See "Run 6".
-
-- **Run 7 (2026-12-24): re-read item R11 for this file**: the six contacts that two metal items touch
-  (`tools/padjoin.py --file bd1`) are as drawn; X's metal into its tap pad moved 7 px onto its body. See "Run 7".
+- **Traced, extracted (0 errors, 0 warnings), reviewed** (runs 1-8; 2026-12-30): the routing channel of 18 vertical metal
+  tracks (x 13088-13826) with its poly cross-unders, which carries the write strobes of R0-R7 north and R8 west, and the one
+  gate column at x 13700-14080 from y 15100 to y 16815: the two big inverters on line X; X's driver, **`rst_a_n` = NOR(`rst_a`,
+  `h_eq_r0_q_n`)** (so `rst_rc`, `rst_lat`, `rst_ck` are not plain copies of the reset); the inverter `bd1_an`; three latches,
+  on R4's match (`bd1_n1`, `bd1_n2`, gated by `rst_lat`), on R0's match (`h_eq_r0_q_n`, passed while `ck_out` is high) and on
+  R0-half's match (`h_eq_r0half_q_n` = `eof_w16432`, gated by `ck_out`, cleared by `rst_a`).
+- **The latches on R4's and R0-half's matches are copies of `tl1`'s latch cells** and are firm in every part since run 8
+  (their four load ties, the third pull-downs, the arm), read against five firm copies of the build in the open. `hc2`'s poly
+  into the mid-right array is firm (R97).
+- **Uncertain: five items, all in the latch on R0's match** (its load plate's tie box, the hold device's strip under its
+  plate, the neck at box E): no copy of the build; "Run 8", piece D and Ambiguity 1. `rst_a_n`, `rst_ck` and `h_eq_r0_q_n`
+  depend on the tie.
+- Not traced: the lower ends of k4, k8 and `rst_lat`'s line on x 13435 below y 16740 (R1's remainder). See Not done.
+- The runs: 1-2 the channel and the upper column; 3 the channel re-read (R1); 4 the latch on R0-half's match; 5 the latch on
+  R0's match; 6 X's driver re-read; 7 R11; 8 R12, R96, R97. Each has its section below.
 
 How the gate column was read: plain views are not enough. `tools/rdp3_sharp.py` at 4.3-6.4x
 with `acid1b` and a metal shot side by side, plus two text tools written for this block:
@@ -1060,13 +1047,205 @@ The contact lies at the rail's east edge, under a bump of the rail (drawn x 1385
 
 ### Not done after run 7
 
-- R11 is done for this file: the six contacts `tools/padjoin.py --file bd1` lists are as drawn.
-- The gate column is traced from y 15100 to y 16815 and X's driver is re-read. Left in the column: the load ties
-  marked uncertain (the latch on R4's match, the latch on R0-half's match, the inverter of the latch on R0's match),
-  which these photos do not resolve further (R12, R96, R97 name them).
-- Channel (unchanged): the lower ends of k4, k8 and `rst_lat`'s line on x 13435 in the field of diagonals below
-  y 16740 (R1's remainder); the diagonals at x 13150-13450, y 16680-16890. `wr_r9`, `wr_r11`, `wr_r10` west of
-  x 14100 lie below y 17100, in `busc`'s region.
+Superseded: see "Not done after run 8".
+
+## Run 8 (2026-12-30): re-read item R12 for this file, with R96 and R97: 26 uncertain items drawn firm, 5 left
+
+Matt Godbolt's session, an agent on Claude Fable 5.2, 2026-12-30 19:01 +0000. Re-read item R12: the 29 `?` lines of
+`trace/bd1.txt` and the three that `trace/eof.txt` has in this region (its piece `r4lat`); with them R96's item for
+this file (the box (13894-13940, 16478-16531)) and R97's (the poly run from (13520,15388) to (13030,15497)).
+**No transistor and no net changed**: `tools/t.sh bd1 sameconn.py cd2b1157` and `.venv/bin/python tools/sameconn.py
+cd2b1157` both end `connections identical` (2580 nets, 5421 transistors, 0 errors, 0 warnings), and the list of
+transistors (`tools/netlist.py`: place, W/L, kind, gate, ends) is the same line for line. `tools/unsure.py --equations`:
+1,513 of 1,648 firm (was 1,501), 38 INPUT? (was 46), 97 DEPENDS (was 101), 328 uncertain items (was 355). Firm now:
+`bd1_n1`, `bd1_n2`, `h_eq_r0half_q` (were DEPENDS); `eof_w15955` and the eight comparator equations that take `hc2`
+(`r0c_b2_*`, `r0hc_s3_*`, `r1c_b2_*`, `r2c_b2_*`; were INPUT?); `eof_w16432` is INPUT? now (was DEPENDS): what is left
+is its input `h_eq_r0half`, comparator D's exit in `rdp2` (AMB-080). Numbers are red, 0-255, unless three are given;
+"clean" is chip 1's clean shot. The survey with every command: `cache/scratch/bd1/survey-run8.md`. Views:
+`cache/scratch/bd1/r8_a1.png`, `r8_a2.png` (3x, four shots, the latch on R4's match), `r8_ov_r4.png`, `r8_ov_r0h.png`
+(5x overlays of the two upper ties), `r8_d1.png` to `r8_d3.png` (the latch on R0's match).
+
+### What it establishes
+
+- **The latches on R4's match and on R0-half's match are copies of `tl1`'s latch cells** (`tl1_ua` over `tl1_ub`), upright,
+  at master + (11216,11039) and + (11216,11994), with no thin metal over their tie boxes (in the open east of the ground rail
+  x 13826-13870): `tools/findcell.py 13880 15510 14000 15700 --min 0.6 --orient 0,m0,180,m180 --layer metal` finds `tl1`'s
+  master at 0.82, `eof`'s l18 at 0.93 and the second latch 954 px south at 0.93. Runs 2 and 4 and `eof` run 7 had drawn them by
+  hand; what they drew is the cell's circuit, and each uncertain item is a part of the cell that `tl1` has firm. So each was read
+  **against the firm copies of the build in the open, cut for cut** (`tools/bd1_r35.py`, new: `tools/bc3_r35.py` with the copies
+  `r4` and `r0h` added; the method of `notes/blocks/bc3.md`, "Run 8"): `tl3`'s latches A and B, `bc4`'s `lat4` (mirrored),
+  `eof`'s l17 and l18. Coordinates in pieces A to C are the master's unless they have five digits.
+- **Piece E: `hc2`'s poly from its contact (13520,15390) into the mid-right array is one poly, end to end** (R97).
+- **Left uncertain: the five items of the latch on R0's match** (piece D), whose build has no copy. One new observation there
+  (two stripes across the hold device's channel band), recorded as an ambiguity.
+
+### Piece A: the upper load ties (`tl1_ua`'s), (13907,15555) and (13907,16509): drawn firm, the box moved 13 px north
+
+`.venv/bin/python tools/bd1_r35.py ring ua --copies A,B,lat4,l17,l18,r4,r0h --layers metal,metal1` puts the box's centre at
+(13907,15555) with its lines at x 13896, x 13919, y 15546, y 15564 (r4) and at (13907,16509) with x 13897, x 13919, y 16499,
+y 16518 (r0h), which is l18's box moved by (5487,-629) within 2 px. Runs 2 and 4 had the box 13 px further south, on the strip
+itself ("shape not resolved"). Drawn now as `eof` draws l17's and l18's: the bar's tab `P 13900,15523:13917,15559`, the box
+`B 13897,15542:13920,15564`, the strip's tail `D 13900,15547:13917,15572`; 954 px south `P 13900,16478:13917,16513`,
+`B 13897,16496:13920,16518`, `D 13900,16501:13917,16526`. The bars (`P 13896,15523:13940,15540`, `P 13896,16478:13940,16495`)
+are as they were, firm.
+
+`tools/bd1_r35.py v 4494 4544 2686 2696 2668 2672 2716 2722 --copies A,B,lat4,l17,l18,r4,r0h --layers metal,metal1,acid` (W
+flank / the box's columns / E flank), chip 2's metal shot, r4 (r0h; l17; l18; A):
+
+- The bar (y 4494-4496: 169-174; 126-164), one band y 4500-4508 (lowest 46; 35; 30; 35; 35), the centre y 4512-4518 (129-153;
+  126-146; 121-134; 127-143; 143-158), plain ground west of the box on the same rows (155-164; 148-162).
+- **The flank test** (trap 24, R61): the strip's top line under the box's columns against the same line on the west flank,
+  where no box lies on it (y 4524): 57 against 49 (49 against 37; l17 44 against 37; l18 50 against 42; A 62 against 48). In
+  chip 1's metal shot 52 against 38 (58 against 43; l17 59 against 36; l18 70 against 34). **In chip 2's stripped shot the
+  line is as deep under the box as on the flank** (42 against 43; 39 against 46) where l17 and l18 have 38 against 31 and 45
+  against 33: that shot does not show the entry here.
+- **South of that line the box's ring goes on inside the strip as a U**, in all three shots: a lower cell (y 4528-4530: 83-95;
+  94-100; l17 85-89; l18 97-99) and a bottom line at y 4532-4534 (80-85; 77-95; l17 77-79; l18 82) on rows where the west flank
+  is plain strip (142-160; 156-165); plain under the box from y 4538 (143-172; 161-175). Chip 1's metal shot: bottom line 59 at
+  y 4530 where the flank reads 121 (57-60 at y 4526-4528, flank 76-113; `lat4` 53 at y 4528, flank 114). Chip 2's stripped shot:
+  bottom line 75 at y 4534, flank 145 (78-88 at y 4532-4534, flank 130-137; l17 61, l18 69). A box that ended short of the strip
+  would have the strip's line right across at full depth and nothing of its own inside the strip.
+
+### Piece B: the lower load ties (`tl1_ub`'s), (13899,15669) and (13899,16623): drawn firm where they were
+
+`ring ub`: centre (13899,15669), lines x 13887, x 13913, y 15659, y 15679 (r4); (13899,16623), x 13888, x 13911, y 16614,
+y 16632 (r0h). The items keep their places; the boxes are drawn to these lines: `B 13888,15659:13913,15680`,
+`P 13893,15644:13908,15676`, `D 13893,15663:13922,15685` in `trace/eof.txt` (the piece `r4lat`), and `B 13888,16614:13912,16634`,
+`P 13893,16599:13908,16631`, `D 13893,16618:13922,16640` here. Three cuts, chip 2's metal shot, r4 (r0h; l17; l18):
+
+- **Down the tab** (`v 4596 4660 2678 2686 2664 2668 2706 2712`): the bar to y 4610 (148-176; 162-173), a band y 4614-4622
+  (lowest 37; 35; 31; 38), the centre y 4626-4632 (137-165; 136-162; 137-151; 141-161), a second band y 4636-4644 (59-67; 55-75;
+  54-67; 60-66), plain ground from y 4648 (129-153; 148-153). Chip 1's metal shot and chip 2's stripped shot have the same five
+  parts (bands' lowest 39 and 52 at r4, 40 and 50 at r0h in chip 1; 57 and 59, 61 and 58 in the stripped shot). A poly ending in
+  a buried-contact box (trap 24); nothing goes on south.
+- **Along the centre rows** (`h 2660 2722 4626 4632`): the west outline x 2670-2672 (48-50; 43-50), the centre x 2680-2686
+  (152-169; 151-168), one band x 2694-2700 (46-52; 42-60; l17 40-52; l18 36-51) and the strip x 2706-2710 (159-165; 160-167).
+- **The flank test, on the one flank there is** (`h 2660 2722 4650 4658`): south of the box the strip's own west edge is one
+  line at x 2688-2690 (53-58; 52-64; l17 52-64; l18 64-68) with plain ground west of it (157-170) and the strip east of it. On
+  the box's rows the only line between the centre and the strip is the band x 2694-2700, 4-10 px east of that edge: the ring's
+  line lies inside the strip's own width, so the box is on the strip. Chip 1's metal shot the same (the edge 44-50 at x
+  2690-2692 at r4, 46-53 at r0h; the band at x 2692-2700).
+
+### Piece C: the third pull-down's diffusions and gate, the arm, and `bd1_q`'s poly: drawn firm where they were
+
+Eleven items: `D 13870,15705:13936,15728`, `D 13919,15720:13936,15785`, `D 13919,15766:13957,15820`, `D 13868,15815:13958,15833`,
+`P 13950,15782:13986,15806`, `P 13966,15750:13986,15806` (the latch on R4's match); `D 13919,16675:13936,16740`,
+`D 13919,16721:13957,16775`, `D 13868,16770:13958,16788`, `P 13950,16737:13970,16761` (the second latch); the arm
+`D 13800,15634:13830,15650`; and `P 13896,15618:13908,15642` (`bd1_q` from G4's block to the band: `eof`'s piece `r4lat` has
+the same poly firm, `P 13895,15618:13909,15640`, read in three shots; the second latch has had it firm since run 4).
+
+- **Down the node's strip** (`tools/bd1_r35.py v 4690 4812 2703 2712 2686 2693 2722 2732 --copies A,B,lat4,l17,l18,r4,r0h
+  --layers metal,acid --step 3`), chip 2's metal shot, r4 (r0h; l17; l18): plain strip from y 4690 to y 4732 (165-170;
+  158-165; 152-160; 159-167), the gate's north edge line y 4741 (51; 56; 47; 53), the channel y 4747-4762 (150-181; 147-178;
+  141-165; 142-174), its south edge line y 4768 (66; 49; 53; 54), the wide part y 4774-4786 (144-179; 156-171), the south band's
+  bottom line y 4795 (46; 45; 50; 43), plain ground from y 4801. The west flank (the island, x 2686-2693) is closed by a line
+  at y 4693 (39; 46) and at y 4774-4777 (47-62; 54-56) with plain ground between: field with an outline all round, as at the
+  controls.
+- **Along the gate band** (`h 2664 2786 4751 4759 ... --step 3`): the block's rounded west end, **the diffusion's west edge
+  under the poly at x 2697** (68; 58; l17 66; l18 60), the channel x 2703-2730 (157-180; 145-175), **its east edge under the
+  poly at x 2739** (67; 51; l17 63; l18 65) and the poly on east to the stem (145-160; 151-165 on x 2745-2760). The east line
+  is the join that runs 2 and 4 left `?P` ("as dark as an edge"). `tools/tr1_band.py row 4755 2727 2751 --half 4 --offsets
+  "1041,-1128 1041,478 5729,12276 5729,11669 11216,11039 11216,11994"` (A, B, l17, l18, r4, r0h): **one line, 8.2 and 8.2 px at
+  half depth** in chip 2's metal shot with one minimum (controls 7.4-8.7), 8.2 and 9.0 in chip 1's (8.7-9.4), 9.4 and 7.6 in
+  chip 2's stripped shot (6.1-7.5); the west line by the same command (`row 4755 2688 2708`): 8.1 and 8.2 px (6.2-8.8), 7.5 and
+  9.2 (7.1-9.0), 6.4 and 4.7 (4.8-7.5). A gap between two polys is two edge lines with ground between (16-28 px, trap 32);
+  here the east line is the twin of the west one, which lies under one poly for certain (the block's west end is closed 11 px
+  west of it), and it stands at the x of the wide part's east edge south of the band (x 2739-2742 on y 4782-4788). The block
+  has no other feed (rounded west end, closed long edges).
+- **The south band to the rail's ground land** (`h 2634 2752 4782 4788 ... --step 3`): plain from the rail's edge line
+  (x 2655-2658) to x 2733 (145-177; 134-169; controls 136-176) with no line across, the wide part's east edge at x 2739-2742. **Under
+  the rail's margin** the clean shot (`h 2630 2676 4783 4789 --layers acid1b`, and `--ch rg`) is tan from x 2630 to x 2660
+  (185-199, red over green by 5-22; 191-200, 18-28; controls 191-202) with no line, where on the island's rows (`4726 4736`)
+  the land under the rail ends in a line at x 2654-2658 (76-112; 79-113) with green beyond (red under green by 6-40 and 18-53 at
+  x 2662-2666). On the link's rows (`4674 4684`; `eof` has the link firm, `D 13868,15712:13930,15728`) tan to x 2660 as well.
+- **The arm** (the strip's top segment east through the gap between `bd1_an`'s metal and the rail, `?D` since run 2; firm at
+  the second latch since run 4): `h 2572 2614 4602 4610 --copies tl1,A,B,l17,l18,r4,r0h --layers metal` (and `metal1`): between
+  the thin metal's edge line (x 2578) and the rail's (x 2602-2604) the ground is plain and bright right across (x 2584-2596: 151-169 at
+  r4, 152-166 at r0h, 133-168 at the five others; chip 1 141-153, 128-155), with no line. On rows with no arm (`4646 4656`)
+  the same gap is dark for 10 px (31-56 on x 2578-2588) and dim beyond (79-111). The clean shot does not decide in this gap
+  (a dark bar at every copy: trap 2).
+
+### Piece D: the latch on R0's match, five items left uncertain
+
+`tools/findcell.py 13780 15880 14050 16140 --min 0.55 --orient 0,m0,180,m180 --layer metal`: one hit, itself. No copy, so no
+control of the same build.
+
+- **The plate's tie** (`?P 13954,15962:13980,15996`, `?D 13948,15965:13980,15990`, `?B 13950,15960:13982,15992`): on it rests
+  that `bd1_q3` is `h_eq_r0_q_n`, and so `rst_a_n` = NOR(`h_eq_r0_q_n`, `rst_a`) with `rst_ck`. `tools/bc1_r12.py
+  metal,metal1,acid row 15976 13928 13996 2 --at 0,0 --r 1 --ch rgb` (and y 15970, 15982): the box's centre is bright on y
+  15973-15979 only; along y 15976 the strip K2 (106-128 on x 13936-13940), one band x 13944-13952 (68-90 in chip 2's metal
+  shot, 48-71 in chip 1's), the centre x 13954-13964 (148-171, orange: 171/121/74) fading to plain on x 13966-13972 (142/131/73
+  to 76/75/35), a line at x 13974-13976. Whether K2 enters is not seen, as in run 5; the photos give no more. **Assumption:
+  tied** (a depletion load's plate is on its own node; the plate has no other source).
+- **The hold device's strip under its plate** (`?D 13780,15990:13886,16010`) **and the neck at box E** (`?D
+  13894,15927:13910,15939`): as run 5 left them. New, on the strip: see Ambiguity 1 below.
+
+### Piece E: `hc2`'s poly from the contact (13520,15390) to the mid-right array (R97): drawn firm
+
+`P 13520,15390 x13108 y15499 x13030 w=18` (it was `?P` on y 15388 and y 15497: the row's edge lines are centred on y 15380 and
+y 15402 at x 13390, and on y 15487 and y 15511 at x 13056: `tools/bc1_r12.py metal col 13390 15370 15408 2 --at 0,0 --at
+-334,109 --r 1 --ch rgb`). `tools/bd1_rowcut.py` (new) prints the row sample by sample against two flank rows 22 px either side.
+
+- **East leg** (`tools/bd1_rowcut.py h 15388 13092 13528 4`): open poly in every gap between two tracks in both metal shots
+  (chip 2: 147-178/99-136/45-72 at x 13104-13112, 13144-13152, 13232-13240, 13276-13284, 13320-13324, 13364-13412, 13448-13456,
+  13492-13496; the flanks plain, 139-175/120-156/82-95), and salmon in the clean shot under every track and under `wr_r7`'s jog
+  x 13164-13232 (196-225/147-172/100-123; the flanks pink, 186-197/110-121/122-130). No green hole under any metal but at the
+  row's own pad (x 13512-13524: 143/151/81): no tap on the way (trap 15).
+- Two places looked at again at 1 px. (i) x 13156-13159, the last 4 px before the jog's west edge line: chip 2 reads near plain
+  (137-157/134-141/70-78) where chip 1 is orange to x 13158 (121-140/95-105/50-56, blue under both flanks'): chip 2's red lies
+  about 1 px west of its green along rows (trap 46), and every gap ends so (x 13288-13290: 114-138/108-128/57-69). (ii) A dark
+  spot in the clean shot under track k1 at (13130-13138, 15384-15392) (128/97/66): chip 1's fringed stripped shot has plain poly
+  there (207-209/143-169/92-96) and chip 2's stripped shot is red over green by 57-67 (`tools/bc1_r12.py
+  acid1b,acid1,acid,metal1 row 15388 13120 13146 2 --at 0,-8 --at 0,-4 --at 0,0 --at 0,4 --at 0,8 --r 1 --ch rgb`): a blemish of
+  the clean shot.
+- **The corner and the south leg** (`tools/bd1_rowcut.py v 13108 15376 15512 4 --flank 20`): orange at every sample from y 15384
+  to y 15504 in both chips (chip 2 140-181/97-125/45-67), an edge line at y 15376-15380 with open field north of it (clean
+  121/139/91) and at y 15508 with plain ground south. West of the corner on the east leg's rows the clean shot is pink under k0
+  (197/115/123 at x 13092-13096): the row does not run on west there. **One poly in the gap**: along y 15440 (`tools/bc1_r12.py
+  metal,metal1,acid1b,acid row 15440 13086 13146 3 --at 0,0 --at 0,30 --r 1 --ch rgb`) k0's metal to x 13095, an edge line, poly
+  x 13104-13113 (163-165/105-126/61-63), an edge line x 13116-13122, k1's metal from x 13125: no second poly beside it.
+- **West leg** (`tools/bd1_rowcut.py h 15497 13000 13124 4`): orange in the gap x 13040-13068 (152-172/110-121/47-61), salmon
+  under k0 (198-222/147-168/95-120) and under the `ck_a` rail (206-227/147-169/104-116). **Under that rail the row steps 13 px**:
+  its body is y 15481-15490 at x 12996 and y 15493-15505 at x 13048, and one salmon body y 15478-15505 at x 13016
+  (`tools/bc1_r12.py acid1b col 13022 15466 15520 3 --at -22,0 --at -14,0 --at -6,0 --at 0,0 --at 8,0 --at 16,0 --at 22,0 --r 1
+  --ch rgb`), which is how `trace/mra.txt` draws it (`P 13001,15477:13053,15512`, firm). The step is less than the row's own
+  width: no other row is within reach.
+
+### Ambiguities (run 8)
+
+1. **Two darker stripes across the hold device's channel band** (new). Under the ground rail the clean shot shows the plate
+   over the strip as a bright band y 15990-16008 (196-240/136-182/83-112) between the strip's two edge lines, with two stripes
+   about 6 px wide down it, at x 13832-13838 (125/92/50) and x 13850-13854 (132/102/63), and the part between them the reddest
+   (236/167/106) (`tools/bc1_r12.py acid1b row 15999 13784 13900 2 --at 0,0 --r 2 --ch rgb`; view `r8_d3.png`). Chip 1's
+   fringed stripped shot has one yellow-green patch there, x 13840-13850 (166/162/88, where the band is 210-234/141-165 either
+   side); chip 2's stripped shot is near neutral on x 13830-13850 (red over green by 6-24, against 45-55 either side). Neither
+   metal shot has a ring (`tools/textmap.py 13806 15962 13884 16028 2 --acid`), and the strip's two edge lines (y 15988-15992,
+   y 16010-16014) are dark right across x 13806-13870 in both. `rdp3_lat`'s hold plate has no such stripes (`row 13235 14716
+   14816 3`). Readings: (a) a contact from the rail onto the plate (it would join `vss` to a plate that the bar's contact
+   (13870,15900) already puts on `vss`: no connection changes; but a contact over a channel, with no ring in the metal); (b) the
+   strip is two diffusions with 16 px between them, in which case there is no hold device (against it: the edge lines run
+   unbroken across in both metal shots, and the part between the stripes is the brightest, not poly over field, which is
+   150-181 under this rail on y 15978 and y 16019); (c) something in the photographs only. Not decided; the strip stays `?D`.
+2. **Not seen at any of the four ties drawn firm: poly through the box's own band** (10-12 px of dark between the poly and the
+   box's centre): the standing of every buried contact in these photos (`tl1`, `tl3`, `bc3`, `bc4`).
+3. **The upper ties' entry is not shown by chip 2's stripped shot** (the strip's top line is as deep under the box as on the
+   flank there); it rests on the U of the ring inside the strip in three shots and on the flank test in the two metal shots.
+   The lower ties' entry has one flank, as at every copy of the build.
+4. **The clean shot was not used for pieces A to C east of the rail** (open ground, trap 28), only under the rail's margin.
+
+### Not done after run 8
+
+- R12 is done for this file as far as these photos go: 5 `?` items are left, all in the latch on R0's match (the plate's tie
+  box (13950-13982, 15960-15992), three items; the hold device's strip under its plate, `?D 13780,15990:13886,16010`; the neck
+  at box E, `?D 13894,15927:13910,15939`). The build has no copy. What could still be tried: the tie against other small tie
+  boxes beside a narrow strip (not found by `tools/findcell.py`); Ambiguity 1 of run 8 (the two stripes) is the open question
+  on the strip, for the simulation as well (does the latch hold while `ck_out` is low).
+- R96 and R97 are done for this file (the box (13894-13940, 16478-16531) is firm; `hc2`'s poly is firm).
+- Channel (unchanged since run 7): the lower ends of k4, k8 and `rst_lat`'s line on x 13435 in the field of diagonals below
+  y 16740 (R1's remainder); the diagonals at x 13150-13450, y 16680-16890. `wr_r9`, `wr_r11`, `wr_r10` west of x 14100 lie
+  below y 17100, in `busc`'s region.
+- R33 (`tools/railprof.py` cited), R42 (the gate column y 15850-16125 beside the rail) and R100 (the VCC rail's feed at
+  y 16900) still name this file.
 - Whether `h_eq_r0` is high or low on a match (`rdp2`/`rdp3`); what `cdp4_w10808` does in `tr1` (run 5's list).
 
 ## Review

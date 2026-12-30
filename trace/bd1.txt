@@ -363,7 +363,7 @@ D 13827,15595:13873,15680          # N1 - G4 - ground
 C 13845,15657 s=26x30
 P 13804,15602:13912,15623          # G4: gate y 15602-15623, rounded west end at x 13804; east of the rail a block
 N P 13890,15612 bd1_q
-?P 13896,15618:13908,15642         # ... from the block south (colour profile; 4.85x)
+P 13896,15618:13908,15642          # ... from the block south (firm since run 8: eof's piece r4lat has the same poly, read in three shots)
 P 13896,15630:13993,15650          # ... into a band going east to the edge of the supply land (what it does there: not traced)
 # N1's west end: buried contact to a poly pad that ends 20 px further west (nothing else joins it)
 D 13770,15575:13800,15597
@@ -380,16 +380,19 @@ M 13957,15525 y15753 w=22          # bd1_n1 south on x 13957
 C 13957,15740
 P 13946,15725:13985,15758          # poly pad at its foot; the poly goes on south and west as the gate of N2's third pull-down (below)
 N M 13957,15650 bd1_n1
-# the load's gate tie: a buried contact with a bright centre at 13894-13926, 15558-15576 on N1, joined to the
-# block's top by a poly arm (dark complex 13897-13934, 15521-15556; seen at 4.3x and 4.85x, shape not resolved)
-?P 13896,15523:13940,15540
-?P 13896,15523:13926,15574
-?B 13894,15558:13926,15576
-?D 13896,15560:13924,15570
+# the load's gate tie (run 8, 2026-12-30; firm): this latch is a copy of tl1's latch cells (tl1_ua + tl1_ub, master +
+# (11216,11039)), in the open. The plate's top bar runs west to x 13896 and comes down as a tab into a buried-contact
+# box (ring: x 13896 and x 13919, y 15546 and y 15564; centre (13907,15555)) that lies on a tail of N1's strip: the
+# ring goes on inside the strip as a U in three shots, as at the firm copies of the build in the open (tl3's A and B,
+# bc4's lat4, eof's l17 and l18; tools/bd1_r35.py). Until run 8 the box was drawn 13 px too far south, uncertain.
+P 13896,15523:13940,15540
+P 13900,15523:13917,15559
+B 13897,15542:13920,15564
+D 13900,15547:13917,15572
 
 # --- pull-down of bd1_n2 gated by rst_a, on a strip under bd1_an's metal
 D 13773,15634:13804,15730          # strip: top segment, channel under g (y 15661-15681), lower segment
-?D 13800,15634:13830,15650         # top segment to the ground diffusion through the gap between the two metals (see notes)
+D 13800,15634:13830,15650          # top segment to the ground diffusion through the gap between the two metals (firm since run 8: plain right across the gap in both metal shots, as at the second latch and at five more copies of the cell)
 B 13768,15699:13792,15733          # lower segment to the poly from the west
 P 13674,15713 x13788 w=20
 P 13658,15700:13690,15730
@@ -418,13 +421,14 @@ C 13842,15832 s=24x24
 # N2's diffusion goes east from the rail along y 15705-15728 and south along x 13919-13936 round an island of
 # field (x 13885-13912, y 15735-15812); a poly block (orange in `acid`, y 15782-15806, rounded west end at
 # x 13902) crosses it; below the block a diffusion band y 15815-15833 runs back west to the vss contact's diffusion.
-?D 13870,15705:13936,15728
-?D 13919,15720:13936,15785
-?D 13919,15766:13957,15820
-?D 13868,15815:13958,15833
+# Firm since run 8 (2026-12-30): read against five copies of tl1_ub in the open, cut for cut (tools/bd1_r35.py).
+D 13870,15705:13936,15728
+D 13919,15720:13936,15785
+D 13919,15766:13957,15820
+D 13868,15815:13958,15833
 P 13902,15782:13958,15806          # the block
-?P 13950,15782:13986,15806         # ... joined on the east to the poly coming down from bd1_n1's pad
-?P 13966,15750:13986,15806
+P 13950,15782:13986,15806          # ... joined on the east to the poly coming down from bd1_n1's pad: one poly over the diffusion's east edge (one line of 8 px at x 13955, as the west edge's at x 13913)
+P 13966,15750:13986,15806
 
 # ================================================================ tracks k7, k8, k9, k11 (second run)
 # Nested jogs at y 15087-15176 (3.1x metal view): each steps one track east after the track
@@ -445,7 +449,7 @@ N M 13435,14700 h_eq_r1
 M 13478,14690 y15087 x13521 y15403 w=20
 C 13520,15390
 P 13506,15376:13540,15402
-?P 13520,15388 x13108 y15497 x13030 w=18
+P 13520,15390 x13108 y15499 x13030 w=18     # firm since run 8 (R97): orange in every gap in both metal shots, salmon under every track in the clean shot, one poly in the gap x 13098-13122 (tools/bd1_rowcut.py)
 N M 13478,14700 hc2
 # k11: east at y 15005 to k12's position, south to a contact at 13609,15608 (scan and the first run's 1.5x view);
 # the poly from there (west, then diagonally down-left) is not traced
@@ -542,12 +546,12 @@ M 13957,16480 y16708 w=22          # N1's line south on x 13957
 C 13957,16695
 P 13946,16680:13985,16713          # poly pad at its foot
 N M 13957,16600 eof_w16432
-# the load's gate tie: as in the master, a box on N1 east of the rail joined to the block's top by a poly arm in a
-# dark complex whose shape is not resolved: uncertain
-?P 13896,16478:13940,16495
-?P 13896,16478:13926,16529
-?B 13894,16513:13926,16531
-?D 13896,16515:13924,16525
+# the load's gate tie (run 8; firm): as at the latch on R4's match 954 px north; ring x 13897 and x 13919, y 16499
+# and y 16518, centre (13907,16509)
+P 13896,16478:13940,16495
+P 13900,16478:13917,16513
+B 13897,16496:13920,16518
+D 13900,16501:13917,16526
 @alias eof_w16432 h_eq_r0half_q_n
 # --- the clear: a third pull-down of N2 on a strip under h_eq_r0half_n's metal, gate = rst_a's tap row y 16628
 D 13773,16589:13804,16685          # strip: top segment, channel under the gate (y 16618-16638), lower segment
@@ -574,18 +578,18 @@ P 13937,16599:13992,16659
 D 13916,16614:14004,16644
 D 13908,16639:13929,16683          # the strip's west end turns south ...
 D 13868,16667:13930,16683          # ... and west to N2 under the rail
-?B 13889,16615:13913,16637         # the tie: a heavy-outlined box below the band's west end; uncertain as in the master
-?P 13893,16599:13908,16631
-?D 13893,16618:13922,16640
+B 13888,16614:13912,16634          # the tie: a box below the band's west end (ring x 13888 and x 13911, y 16614 and y 16632); firm since run 8, as tl1_ub's at five copies in the open
+P 13893,16599:13908,16631
+D 13893,16618:13922,16640
 @alias h_eq_r0half_q bd1_q2
 # --- N2's pull-down east of the rail, gate = N1's poly (the block): diffusions uncertain as in the master. The dark
 # line between the block and the column (x 13952-13960) is as dark as an edge in both metal shots and half as deep in
 # the chip-2 stripped shot: read as the diffusion's east edge under one poly, drawn uncertain
-?D 13919,16675:13936,16740
-?D 13919,16721:13957,16775
-?D 13868,16770:13958,16788
+D 13919,16675:13936,16740          # firm since run 8, with the two below and the join (tools/bd1_r35.py)
+D 13919,16721:13957,16775
+D 13868,16770:13958,16788
 P 13902,16737:13958,16761          # the block
-?P 13950,16737:13970,16761         # ... joined on the east to the column
+P 13950,16737:13970,16761          # ... joined on the east to the column
 
 # ================================================================ run 4, piece out2: N1's wire, to eof's eof_w16432
 # (d) The poly column from N1's pad does not end at the block: it runs on south, west and south between the horizontal
