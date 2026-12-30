@@ -1155,6 +1155,9 @@ on x 13663-13688 to y 19071, west on y 19047-19071 to V5's pad (12569,19057). `c
 - `clk` crosses `padring`'s poly column x 13733-13750 without a contact: all three stripped shots are solid poly through the
   centre (`px.py row 19104 13722 13762 3` and `col 13744 19086 19122 3`: clean 222/169/114, chip 1 fringed 213/150/108, chip 2
   171/128/88; no hole), and the metal keeps its width.
+- `clk` also crosses a second, wider poly of another package at x 13822-13868 before x 13880 (two bands; found by the reviewer
+  of round 9): no contact there either (`px.py row 19104 13816 13874 4`: the clean shot solid salmon, 217-225/161-169/114-117 and
+  237-245/166-175/111-122; the metal keeps its width).
 Nothing changed.
 
 ### Ambiguities of run 7
@@ -1517,6 +1520,43 @@ Connections before and after the fixes:
 `.venv/bin/python tools/sameconn.py b53d766f`: `connections identical`.
 
 Round 8 (at b53d766f): no findings that change a connection.
+
+**Round 9: full review of run 7's batch** (re-read item R19 over the block, the lands of T1's and T2's contacts, the two long
+metals; 2026-12-30 20:02 +0000; one fresh agent, Claude Fable 5.2, 31 images in `cache/scratch/clock/review-9/`), at commit
+e5cf6622. **The coordinating session started the reviewer from the tracer's brief** (`cache/scratch/clock/brief-9.md`, unchanged)
+and passed its report on unedited: in this environment the tracing agent has no Agent tool. Told to suspect: for piece 1 the scan
+itself (what lies within 9 px of a metal, strips under 9 px, a diffusion the thresholds miss among the two-vote groups, judged at
+0.4-3x), the band y 19852-19878 at x 11140-11250, the two 9 px strips, the pockets inside a ring of poly; for piece 2 whether T1's
+south part is one diffusion with the strip, the lands' edges under a wide metal, a south part at T2; for piece 3 a contact over
+`padring`'s diffusion or over a poly column, the three corners, a branch on a flank, the stretch x 13800-13880 of `clk`.
+
+Checked and found correct:
+- Piece 2, at 4.5x in all four shots: T1 is one tan area with one outline in the clean shot (north edge stepping down at
+  x ~12712 to y ~19164, east to the line x 12727-12732, south to y 19211, west to x 12680, back up into the strip), no line
+  between strip and land but the contact's ring, nothing east of x 12730. T2 ends at the line x 12727-12731 between y ~19313 and
+  19365, with no south part. Both `sameconn.py` runs: connections identical.
+- Piece 3, the whole length at 3x in both metal shots and the clean shot, x 13700-13900 at 6x: both metals keep their width, no
+  ring, pad, arm or break, the three corners plain, the flanks bare in both chips; over `padring`'s diffusion the clean shot is
+  tan without pits; `clk` over the poly column x 13733-13750 solid salmon through the centre (214-224/158-171) against a
+  near-neutral hole at V6; `clk_b` over B3's column solid, no pad; the notch at (13055,19045) in chip 2 only.
+- Piece 1: the tool's figures reproduce exactly (79.9 / 2.3 %, 97.9 / 13.9 %, one group at three votes, 60 at two, `--reverse`
+  none). The strip x 11829-11838: two separate edge lines (x ~11824 and ~11843) with lighter ground between on rows y 19490,
+  19532, 19572 (under the metals), 19620 and 19700. The band y 19852-19878: a column at x 11215 matches certain field at x 11330
+  in all four shots, below a full edge line at y 19847-19853. The strip x 11554-11562: between the poly column's east line and
+  the diffusion's line (x 11565-11571), ground west of the poly plain, so no transistor either way. The pockets inside poly:
+  the colour of the ground outside in all four shots. The wiring region's pockets, the output stage's groups, the square at
+  x 10887-10914 and the gap y 19920-19944: plain ground with no outline in chip 2's shots. The left pull-down's outline in chip
+  2's metal shot matches the drawing.
+
+Findings: none. One remark, a comment only: `clk` crosses a second, wider poly at x 13822-13868 before x 13880 that the brief
+did not name; no contact there (clean shot 214-242/158-175, solid; the metal keeps its width). Checked by the tracer
+(`px.py row 19104 13816 13874 4`) and written into "Run 7", Piece 3. No file but the notes changed after the round.
+
+Not checked by the reviewer: about 45 of the 60 two-vote groups one by one (seen only on views at 0.7-2x); anything under metal,
+or in gaps under 9 px beside metals, but one gap (x 11218-11230, y 18900: field by chip 2); the top logic (y 18600-19150) only
+at 2x in the clean shot.
+
+Round 9 (at e5cf6622): no findings.
 
 ## Corrections (coordinator, from the handoffs of 2026-12-22)
 
