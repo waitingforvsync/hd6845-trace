@@ -7,7 +7,8 @@ merged, or by `tools/claim.py release` if it is abandoned.
 |---|---|
 | Who | mattgodbolt |
 | Claimed | 2026-12-30 20:09 +0000 |
+| Updated | 2026-12-30 20:15 +0000 |
 | Region | 2440-5060 x 2940-5640 |
-| What | R20: tla's metal contacts over boxes accepted from a bright centre alone, re-read for the clean shot's hole (traps 26, 27) |
+| What | R20: tla's metal contacts re-read for the clean shot's hole (traps 26, 27); with R105: the margin test at thin W's four stretches against uncovered copies |
 | Branch | tla |
 | Status | tracing |
