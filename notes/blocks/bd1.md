@@ -1521,3 +1521,36 @@ Round 6 (at 4bc78183): no findings that change a connection.
 
 - The rails x 13910-13958 (`vss`) and x 13998-14044 (`vcc`), drawn here from y 14690, are the right datapath's first ground rail and first supply rail: `rdp3` draws both down to y 14695 now.
   The ground piece is on the main ground by it; the supply rail's feed is still not found (R100: this block's end, y 16900, is one of the two places to look).
+
+### Round 7 (full review), 2026-12-30: run 8, the R12 batch (pieces A to E)
+
+One fresh reviewer on Claude Fable 5.2, started by the coordinating session from the tracer's brief
+(`cache/scratch/bd1/brief-7.md`; the tracing agent has no Agent tool, as the run's arrangements say), at commit eabc9ee8;
+images in `cache/scratch/bd1/review-7/`. Pieces: A (the two upper load ties), B (the two lower load ties, one of them in
+`trace/eof.txt`), C (the third pull-downs, the arm, `bd1_q`'s poly), D (the two stripes on the hold device's band; no trace
+change), E (`hc2`'s poly). Told to suspect: whether each box lies on its strip or ends short of it, the upper box's place
+(moved 13 px), the offsets of `tools/bd1_r35.py`; the block-to-stem join at x 13952-13960 at both latches, the south band
+under the rail's east margin, the arm in the gap between two metals; on `hc2`'s row the stretch west of `wr_r7`'s jog, the
+dark spot at (13134,15388), the corner, a second poly in the gap, the step under the `ck_a` rail, any contact onto the row.
+
+What it checked (red in chip 2's metal shot unless said): mosaics of r4, r0h, l18, l17, A and B at the tool's offsets in
+`metal`, `metal1`, `acid` (the same build within about 2 px, no metal over either tie). Piece A by `tools/px.py` columns at
+x 13886, 13907, 13927 and rows: the strip's top line y 15564 on the west flank (47), under the box the ring inside the strip
+(cell 87-91 at y 15568-15570, line 83 at y 15572, plain from y 15580) where the flank is plain 125-172, the same in `metal1`
+and `acid` and at r0h (line at y 16526); the U confined to x 13894-13920; the box's centre x 13904-13912, y 15550-15558;
+nothing leaves west or east. Piece B: south of the box the strip's west edge x 13904-13908, on the box's rows the only line
+between centre and strip at x 13910-13916; the tab ends in the box. Piece C: the join one line of about 7 px (x 13952-13957,
+lowest 64; r0h 49), the twin of the west line, poly colour both sides; the stem orange from y 15760 to y 15802; the south band
+without a line from x 13879 to x 13948 at both latches, the clean shot tan to x 13878 on its rows against a line at
+x 13872-13878 with green beyond on the island's rows; the arm plain 148-175 across x 13800-13816, the clean shot tan under
+the rail's west margin there and pink on a row with no arm; `bd1_q`'s poly orange from y 15606 to y 15640. Piece D: neither a
+contact nor a break read (no ring in either metal shot or in `acid` against the rail's two known contacts; the edge lines
+unbroken; the stripes in the clean shot only). Piece E: one poly end to end, no break, no tap; no ring or pad under `wr_r7`'s
+jog (chip 2's stripped shot neutral at x 13196-13204 and a diagonal smudge of the clean shot at (13203,15395) that runs off
+the row: a blemish); the spot at (13134,15388) solid in `acid`, `acid1` and both metal shots; one poly in the gap
+(x 13104-13114); the corner closed west, north and south; one salmon band under the `ck_a` rail stepping within its own width.
+
+Findings: none. Could not check: poly through each tie box's own band (Ambiguity 2 of run 8); the firmness of the five
+controls (other packages); what the two stripes are (Ambiguity 1); the clean shot east of the rail was not used.
+
+Round 7 (at eabc9ee8): no findings.
