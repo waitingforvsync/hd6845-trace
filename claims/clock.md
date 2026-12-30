@@ -7,7 +7,7 @@ merged, or by `tools/claim.py release` if it is abandoned.
 |---|---|
 | Who | mattgodbolt |
 | Claimed | 2026-12-30 19:42 +0000 |
-| Region | 9450-13100 x 18550-19950 |
-| What | R19: every open area of the clock block scanned for undrawn open diffusion (run 7) |
+| Region | 9450-13100 x 18550-19950; 12556-14080 x 18520-19120 |
+| What | R19 for the clock block (run 7); T1/T2's contact lands; the two long metals east of x 12900 (clk_b, clk) re-read at 4x |
 | Branch | clock |
 | Status | tracing |
