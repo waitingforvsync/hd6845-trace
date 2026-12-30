@@ -1306,6 +1306,50 @@ under W beyond the half-weight line above.
 
 Round 21 (rounds 20 and 21, at 97fd4716): no findings that change a connection.
 
+### Round 22 (full review of run 17's batch: R20 and R105), 2026-12-30
+
+One fresh agent on claude-fable-5-2 at commit `d93ee181`, with the round-1 brief for the batch of three pieces
+(`cache/scratch/tla/brief-22.md`). **The coordinating session started the reviewer from the tracer's brief,
+unchanged, and passed its report on unedited** (the tracing agent has no Agent tool in this environment). 24 images
+in `cache/scratch/tla/review-22/`.
+
+**Told to suspect**: piece A, a contact beside a box whose "hole" is the box's floor or rim, most of all (2865,3488),
+(2862,4172), (4143,4070), (2738,3027); the three pale holes; the 73 poly contacts seen only at 2.4x; a pass-over box
+that does carry a contact ((2920,4182), (3057,4202)). Piece B, the moved wire's x and the jog's y, whether it now
+touches anything; the green patch under E at (2914,4220). Piece C, whether `tl3`'s three boxes are the build and
+without metal, their placement to the pixel, whether the east line under W could be something else, and the claim
+that the other two builds have no uncovered copy.
+
+**Checked and found as drawn**: all 85 poly contacts in four shots (the twelve beside boxes at 4x, the three pale
+ones in five shots with the hole green in the fringed shot, the other 70 at 3x): each a ring, a single centre, a hole
+in a widened pad, pits; the five diffusion contacts; the ten pass-overs without ring, pad or hole (clean-shot maps at
+1 px: (2920,4182) frame lines only, (3057,4202) a green line along the box's east rim that runs on south, not a
+hole). The moved wire's body x 6768-6782 on every bright row from y 7096 to y 8228 in both chips, no arm or pad (a
+1 px scan), both corners on the overlay, the jog's body y 8232-8247; both `sameconn.py` runs identical; no free end.
+E at y 3856-3881 over the edge of a field notch; at y 4222-4238 the green a diagonal band 37 px or more wide past
+both of E's lines, no ring. The five boxes of piece C one build, the three in `tl3`'s column without metal (five
+shots); every count quoted reproduced, and the `--rows` readings at y 4920/4930 and y 3055-3090; W at its own width
+with no hole at all four stretches.
+
+**Findings: none changes a connection; two about the evidence, both confirmed here, the notes corrected, no shape
+changed.**
+
+| Finding | Check here | Outcome |
+|---|---|---|
+| piece C, y 5231-5276: on the box's centre rows y 5252-5260 the east line of the fringed shot is at x 2710-2711, 2-3 px from the box's own line, and the uncovered copies lack the line at the margin's place only by 3 px of placement; the spacing against the clean shot (24-25 against 22 under W, 20-21 against 21 at the copies) still supports the claim, more weakly | `eof_edgepair.py 2682 2713 5231 5276 --layers acid1 --rows`: x 2710-2711 on y 5252-5260, x 2713-2715 on y 5248-5251; the spacing test re-run: 24/22 and 25/24 under W, 20-21/20-21 at the copies | confirmed; evidence only. "Run 17", piece C has a paragraph saying so |
+| piece C, y 3049-3108: the search prints 63 hits, eight `open`; the notes named only the best. Six of the open ones viewed by the reviewer: none is the build | the count is as the tool prints | confirmed; the notes say it now |
+
+No shape changed after the review. The run's one geometry change (the wire of trace line 202, before the review):
+`tools/t.sh tla sameconn.py c2cc5e01`: `connections identical`; `.venv/bin/python tools/sameconn.py c2cc5e01` (every
+trace file; 2,580 nets, 5,421 transistors, 0 errors, 0 warnings before and after): `connections identical`.
+
+**What it could not check**: W's continuity on the boxes' centre rows (not decidable); two `open` hits and the `?`
+hits of the search for y 3049-3108; the open hit (3939,3354) for y 4905-4950 seen only at 3x (a wider loop, not the
+build); the free ends, by the tool only; the file's boxes under other packages' metals (x 4076-4116 at y 3398-3432,
+3836-3870 and 4056-4094; x 2698-2722, y 7906-7935); which metal reaches the pad (4192,3413).
+
+Round 22 (at d93ee181): no findings that change a connection.
+
 ## Corrections from `tl1`-`tl4` (coordinator, from the handoffs of 2026-11-17/18)
 
 Each is in the named block's notes in full; the trace fixes are on main.
@@ -3905,7 +3949,9 @@ at W's place.
   (the wide NOR's node strip's bottom edge and the east end of `tl1`'s gate row)**: **no uncovered copy found**
   (`tla_r105.py 2672 3036 2734 3100 --min 0.62`: the best hit, 0.68, is `tl5`'s mirrored top inverter at offset
   +2334,0, itself under `tl5`'s thin W; `tla_r105.py 2666 4896 2734 4956 --min 0.66`: six hits, five under a metal and
-  one of 0.67 that is not a row end). The search covers the top-left logic only and one shot.
+  one of 0.67 that is not a row end). The first search prints 63 hits at 0.62 or more, eight of them `open`; only
+  the best was looked at in this run, and review round 22 viewed six of the open ones: none is the build. The search
+  covers the top-left logic only and one shot.
 
 **The test** (rows with both lines / west only / east only / neither, of 46 rows; chip 1's fringed shot; the
 margin's places x 2682 and x 2714 under W, +1042 at the copies):
@@ -3930,6 +3976,18 @@ window) and does so weakly at 2 px (4-5 against 15 and 19). So at y 3669-3714 an
 stands on a controlled line, in chip 1; what it does not exclude is as before: at y 5231-5276 the east line is
 missing on rows y 5253-5265 at 2 px (5 rows running at 3 px), the box's south part, and a break confined to those
 rows is not excluded by this test.
+
+**Weaker than the table reads, on the box's centre rows** (review round 22, confirmed here: `tools/eof_edgepair.py
+2682 2713 5231 5276 --layers acid1 --rows`). On y 5252-5260 the east line under W stands at x 2710-2711, 2-3 px east
+of the box's own east line (x 2708 in the clean shot), not at the margin's x 2713-2715 that the rows north of the
+box have (y 5248-5251). And the uncovered copies "lack" the line at the margin's place because their own east line,
+x 3748-3749, lies 3 px inside the window's limit: the counts turn on a placement of 2-3 px. A measure that does not
+depend on placement says the same, more modestly: the spacing of the two lines in the fringed shot against the clean
+shot at the same place (`tools/eof_edgepair.py 2686 2708 5237 5266 --layers acid1b,acid1 --win 4`, and `3728 3750`
+with the copies' rows) is 24 against 22 px under W at y 5237-5266 and 25 against 24 at y 3675-3700, where the three
+copies have 20-21 against 20-21: the fringed shot's east line stands about 2 px further out under W than the box's
+own, and not at the copies. So the control upholds the line on the rows north and south of each box's centre, and on
+the nine centre rows of `rcs_in2`'s box it rests on 2 px.
 
 At the other two the control cannot be made, and the line is read against what lies under W at the place itself
 (`.venv/bin/python tools/tla_r105.py --rows 2700 2722 Y ...`: chip 1's fringed shot row by row at 1 px, brightness):
