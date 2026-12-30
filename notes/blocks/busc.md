@@ -383,10 +383,10 @@ Poly has blue 60-67 in chip 2 and 45-56 in chip 1 (green 121-129 and 86-109); ba
 tools/busc_r21.py` (the same measure, with the poly of the `dpad_prot` copy that this file places: a copy's items carry their
 cell's block, so the first tool does not list them): 111 pieces of at most 60 px.
 
-- **70 read and below the limit in both shots: poly.** G1 (169-180/112-128/60-64; 141-158/85-88/45-49), G2, G3, G4, G5, G6,
-  G7 along their whole length in their gaps (171-187/115-133/57-65 in chip 2, 139-162/82-91/40-49 in chip 1), the load gate
-  Gs (169-172/121-125/60-61), the foot and the block over stage 2's load, the arm into the tie box, `d7_in`'s row and column,
-  and of the copy the clamp gate (eight pieces, 169-179/121-133/56-63), the frame's arm at the foot and the tie run.
+- **70 read and below the limit in both shots: poly** (over all of them blue 39-65 in chip 2 and 39-54 in chip 1, green
+  90-133 and 72-113; red 125-187 and 127-162). G1 to G7 along their whole length in their gaps, the load gate Gs, the
+  foot and the block over stage 2's load, the arm into the tie box, `d7_in`'s row and column, and of the copy the clamp
+  gate (eight pieces), the frame's arm at the foot and the tie run.
 - **1 listed**: line 51 (`P 17222,17756:17248,17790`), the end of Gs inside its own tie box (145/115/75; 143/113/63): poly on
   bare silicon reads plain (trap 24); the box is read below.
 - **40 not read** (under drawn metal). Read in the clean shot, where the metal protected them, against poly under metal
