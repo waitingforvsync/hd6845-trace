@@ -662,9 +662,11 @@ D 13868,15712:13930,15728
 # -- the tie: a heavy-outlined box with a light centre (13890-13906, 15661-15678) below the band's west end and west of
 # the strip's end, in both metal shots and the chip-2 stripped shot; no metal over it. Inside the outline (10 px of
 # dark towards the band, 8-10 px towards the strip) neither the poly nor the diffusion can be followed: uncertain.
-?B 13889,15660:13913,15682
-?P 13893,15644:13908,15676
-?D 13893,15663:13922,15685
+# Firm since bd1 run 8 (2026-12-30): the lower tie of tl1's cell tl1_ub, read against five firm copies in the open
+# (tools/bd1_r35.py; notes/blocks/bd1.md, "Run 8"); ring x 13887 and x 13913, y 15659 and y 15679.
+B 13888,15659:13913,15680
+P 13893,15644:13908,15676
+D 13893,15663:13922,15685
 # -- from gate G4's block to the band: poly in three shots at x 13900 from y 15626 to 15650 (px.py col 13900 15626
 # 15716 3 all: 150-170/97-130/42-72 in the chip-2 metal shot, orange in its stripped shot); bd1 has it as ?P
 P 13895,15618:13909,15640
