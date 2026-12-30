@@ -27,7 +27,7 @@ P 17084,17400:17376,17418              # G3
 P 17084,17471:17376,17489              # G4
 P 17067,17476:17099,17508              # pad P4
 C 17083,17492
-P 17084,17612:17372,17634              # G6
+P 17084,17612:17386,17634              # G6 (its east end is the edge line x 17389; 10 px of field between it and the east column: run 4)
 P 17066,17604:17098,17636              # pad P6
 C 17082,17620
 # rd_data_e_b: gates G2 and G5, joined by a column along the block's east side; the column's foot turns
@@ -37,6 +37,7 @@ P 17406,17329:17424,17704              # east column
 P 17100,17542:17424,17558              # G5
 P 17340,17686:17424,17704              # the column's foot, west
 P 17305,17690:17362,17727              # block over the load's channel
+P 17358,17704:17392,17726              # the foot is as tall as the block as far as x 17392, and rounds off under the rail (run 4)
 P 17252,17698:17307,17722              # arm west into the tie box
 B 17250,17686:17280,17724              # tie: rd_data_e_b's poly to strip B6
 # rd_data_e: gate G7, east and south to the pad where the thin metal from bd2's pad (17080,17949) ends.
@@ -105,9 +106,9 @@ C 17136,17890 17177,17889 17217,17891 17256,17890 17295,17890 17335,17890
 # ends of G3 and G4 (no contact) to the strap over B4; and the output north along x 17367 and east along
 # y 17084 to the data bus column's d_hiz metal (dpad: M 17641,7374 y18155).
 M 17140,17218:17376,17254              # strap over A3
-M 17176,17254:17206,17392              # link south (over B1's west end and G2: no contact)
+M 17184,17254:17208,17392              # link south (over B1's west end and G2: no contact); its body is x 17185-17207 (run 4)
 M 17176,17356:17372,17392              # strap over B2
-M 17338,17356:17372,17532              # link south
+M 17352,17356:17372,17532              # link south; its body is x 17354-17370, 23 px of bare ground west of it to the VCC strap's end (run 4)
 M 17180,17500:17372,17532              # strap over B4
 M 17363,17077 y17254 w=20              # north
 M 17353,17084 x17641 w=14              # east to the column's d_hiz metal

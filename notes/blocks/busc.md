@@ -6,8 +6,9 @@ protection, which `dpad` left). Trace: `trace/busc.txt`. Most of the region is o
 
 ## Status
 
-As of 2026-12-19 05:42 +0000 (run 3, a run of Tom Seddon's loop; Claude Fable 5.2). **The package is finished:
-nothing in its region is undrawn** (the cuts behind that are under "Run 3", "The survey").
+As of 2026-12-30 20:55 +0000 (run 4, an agent of Matt Godbolt's session; Claude Fable 5.2). **The package is finished:
+nothing in its region is undrawn** (the cuts behind that are under "Run 3", "The survey"), and nothing of re-read
+items R11, R21 or R72 is left in this file (run 4: all as drawn; four shapes resized, connections identical).
 
 - **The driver of `d_hiz`** (run 1; x 17040-17450, y 17070-17965; 10 transistors, firm): `d_hiz` = NOT
   `rd_data_e`, two inverters and a push-pull stage; its two supply metals (run 2).
@@ -17,14 +18,21 @@ nothing in its region is undrawn** (the cuts behind that are under "Run 3", "The
   input buffer by drawn geometry, as D0-D6 do. No uncertain item.
 - **Three VCC rails to the VCC band** (run 3; metal only): `bd3`'s rail x 14586-14634, `regs`' x 15798-15890 and
   `bd2`'s x 16491-16539 with its arm y 17518-17564 into this package's wide vertical x 16952-17040, each drawn on
-  south to `inrow`'s band (y 18130). `vcc` falls from 30 separately drawn pieces to 26.
+  south to `inrow`'s band (y 18130).
+- **Re-reads** (run 4, "Run 4" below): R21 (every poly in a gap between two metals is poly in both metal shots; the
+  two buried-contact boxes are framed boxes), R11 (the four contacts that two metal items reach: strap and link are
+  one metal), R72 (no contact of a thin metal on a lone small box: the eight such contacts are on this file's own
+  poly pads, each with ring and hole).
 
 ## Not done
 
 Nothing in the package's region (x 13200-17750, y 16900-18560; x 17750-18150, y 17040-18150). Left to other rows:
 
 1. **The comb inside the protection** (x 17868-17920 of the cell; here y 17590-17975): not drawn in any of the
-   eight copies (`notes/blocks/dpad.md`, "Seen and NOT drawn"; AMB-005). D7's copy has it like the others.
+   eight copies (`notes/blocks/dpad.md`, "Seen and NOT drawn"; AMB-005). D7's copy has it like the others: ten
+   fingers at x 17875-17899, y 17568-17952, about 39 px apart, orange in both metal shots where the metal leaves
+   them open (`tools/amr_r16.py --gaps 17500 16990 18000 18120`, run 4: blue 53-62 in chip 2, 38-49 in chip 1),
+   so the fingers are poly, as `padring` run 2 read the plate's fingers. `dpad`'s cell, not this file's.
 2. `inrow`'s band is a rectangle from y 18130; beside the wide vertical its real top edge lies at y about 18176
    (x 16938) and 18210 (x 17060) (`tools/px.py col`, both metal shots; view `r3_j1.png`; review round 3), so the
    rectangle covers 45-80 px of bare ground there. Geometry only, in `inrow`'s file: the vertical's own metal runs
@@ -342,6 +350,132 @@ The port of run 2 "the wide VCC metal runs on south" (16976-17040,17420) is gone
 ### Ambiguities (run 3)
 
 None new. The comb of the protection (AMB-005) is as open in this copy as in the other seven.
+
+## Run 4 (2026-12-30): re-read items R21, R11 and R72 for this file
+
+Matt Godbolt's checkout (a cloud container), an agent on Claude Fable 5.2, 2026-12-30 20:20-20:55 +0000 (`date`). Three
+re-reads, one review (round 4). **Result: every connection as drawn**; four shapes resized (below, "Geometry"), with the
+connections shown identical. Images: `cache/scratch/busc/r4_*.png`.
+
+### Piece 1. R21: poly strips in the gaps between two metals, and boxes at a row's end
+
+R21's lesson (`dpad`, `pads` run 3): in a 20-25 px gap between two metals bare diffusion was drawn as a poly strip, and a
+bright-green box at a row's end was bare diffusion, not a buried contact. The driver of `d_hiz` is the picture it is about:
+all seven gate rows (G1-G7) and the load gate Gs lie in gaps of 20-40 px between the contact straps.
+
+Controls, this block's own (`.venv/bin/python tools/clock_r21.py pt NAME=X0,Y0:X1,Y1 ...`; median R/G/B):
+
+| What | Rectangle | chip 2 metal | chip 1 metal |
+|---|---|---|---|
+| open poly, not in a gap: `d7_in`'s row | 17670,17489:17712,17499 | 179/128/67 | 165/109/56 |
+| open poly: `d7_in`'s column north of pad C | 17535,17030:17544,17095 | 171/121/64 | 149/86/49 |
+| open poly: the clamp gate of D7's protection (49 px gap) | 17787,17620:17805,17960 | 175/129/60 | 156/87/45 |
+| bare diffusion in a 23 px gap (island A1 between the VCC strap and G1) | 17125,17171:17212,17184 | 164/130/87 | 143/121/69 |
+| bare diffusion (the stage-2 load's strip between strap B6 and the poly block) | 17312,17678:17356,17687 | 149/118/80 | 145/115/62 |
+| field in the gap between the gates' ends and the VSS rail | 17381,17425:17401,17465; 17381,17500:17401,17535 | 168/138/83; 170/140/82 | 146/126/79; 146/126/80 |
+| field in the gap between the thin metal x 17083 and the inner VCC rail | 17097,17645:17119,17700 | 161/137/86 | 143/121/80 |
+| open field north of the driver | 17150,17085:17340,17120 | 156/134/85 | 140/114/74 |
+
+Poly has blue 60-67 in chip 2 and 45-56 in chip 1 (green 121-129 and 86-109); bare ground of either kind 80-87 and 62-80
+(green 118-140 and 114-126). `tools/clock_r21.py`'s limits (blue 70 and 60) lie between here too.
+
+`.venv/bin/python tools/clock_r21.py gaps --block busc --all` (the file's own `P` items) and `.venv/bin/python
+tools/busc_r21.py` (the same measure, with the poly of the `dpad_prot` copy that this file places: a copy's items carry their
+cell's block, so the first tool does not list them): 111 pieces of at most 60 px.
+
+- **70 read and below the limit in both shots: poly.** G1 (169-180/112-128/60-64; 141-158/85-88/45-49), G2, G3, G4, G5, G6,
+  G7 along their whole length in their gaps (171-187/115-133/57-65 in chip 2, 139-162/82-91/40-49 in chip 1), the load gate
+  Gs (169-172/121-125/60-61), the foot and the block over stage 2's load, the arm into the tie box, `d7_in`'s row and column,
+  and of the copy the clamp gate (eight pieces, 169-179/121-133/56-63), the frame's arm at the foot and the tie run.
+- **1 listed**: line 51 (`P 17222,17756:17248,17790`), the end of Gs inside its own tie box (145/115/75; 143/113/63): poly on
+  bare silicon reads plain (trap 24); the box is read below.
+- **40 not read** (under drawn metal). Read in the clean shot, where the metal protected them, against poly under metal
+  over a channel (G3's east end, 17344,17404:17368,17414: 238/170/118), poly under metal over field (the column under the
+  VCC metal, 17534,16998:17545,17014: 216/166/114; the row under a thin metal, 17590,17489:17600,17499: 214/166/110),
+  diffusion under metal (17186,17506:17202,17526: 195/177/131; 17230,17436:17244,17452: 198/176/133) and field under metal
+  (17130,17640:17150,17700: 172/124/117; 17432,17360:17448,17530: 184/122/118). The west column under the VCC metal
+  (17086,17225:17096,17262 and 17086,17270:17096,17380): 217/163/113 and 215/164/115; the east column under the VSS rail
+  (17409,17352:17421,17540 and 17409,17562:17421,17680): 216/161/113 and 215/159/111; G7's south leg
+  (17424,17870:17436,17904): 213/166/113; `d7_in`'s row under the VSS rail (17722,17489:17768,17499): 216/167/117; of the
+  copy, the right arm (17930,17640:17950,17960: 211/158/113), the U (216/168/119), the outer strip (17985,17640:17994,18060:
+  220/160/111) and the tie run's two ends (214/144/109; 213/141/111). All poly (red over green by 47-72; diffusion 18-22).
+  The eight pads with a contact are in piece 3.
+
+The other way round (poly the photos show within 9 px of a metal and no file draws): `.venv/bin/python tools/amr_r16.py --gaps
+17040 17060 17460 17980` listed two groups, both the ends of drawn polys (Geometry, below), and lists none now; `--gaps 17500
+16990 18000 18120` lists one shoulder 2 px wide and the ten fingers of the protection's comb (Not done 1).
+
+**The two buried-contact boxes** (`.venv/bin/python tools/clock_r21.py boxes --block busc`; `r4_boxes.png`, 3.5x, three
+shots): neither is bright green in the clean shot (3 % and 2 % of the rectangle; `dpad`'s false box was all green), both lie
+in the open but for a metal's edge.
+
+- **Stage 2's tie** (`B 17250,17686:17280,17724`). `.venv/bin/python tools/wl_edges.py col 17262 17670 17740 --layers
+  metal,acid,metal1` and `row 17708 17230 17320`: a frame line on all four sides in all three shots (north y 17694-17695,
+  south y 17718-17720, west x 17251, east x 17274-17278; 15-44 where the interior is 47-121), strip B6's tongue arriving from
+  the north and the poly arm from the east (orange between the box and the block in both metal shots). A framed box at a
+  poly's end, as drawn.
+- **Stage 1's tie** (`B 17222,17756:17252,17792`). `wl_edges.py row 17774 17195 17270` and `col 17237 17740 17815`: Gs's
+  poly (133/95/47 in chip 2) to a double line x 17222-17228, a plain interior x 17232-17244 (139/108/65; stripped
+  133/119/69), a line x 17249, bare ground beyond; north line y 17764, south y 17782-17789, D1's tab arriving from the
+  south. Framed in all three shots, as drawn.
+
+### Piece 2. R11: the contacts that two metal items reach
+
+`.venv/bin/python tools/padjoin.py --file busc` listed four: `C 17158,17726` (the inner VCC rail and the strap over Ds1),
+`C 17215,17376` (strap B2 and the west link from strap A3), `C 17336,17376` and `C 17333,17516` (straps B2 and B4 and the
+east link between them). In each the strap covers the contact and a second item of the same net ends in the strap; the
+question of trap 16 is whether that second metal is one with the strap or passes it. `r4_link.png` (3.2x, both metal shots
+and the clean shot) and `r4_s1.png`:
+
+- **The east link** (strap B2 to strap B4, over the east ends of G3 and G4): a metal 17 px wide, body x 17354-17370
+  (`tools/t.sh busc px.py row 17440 17320 17400 3 metal,metal1,acid1b`: bright 176-214 in chip 2 and 197-220 in chip 1 on x
+  17359-17368, its edge lines at x 17350-17353 and 17371-17377, and 23 px of bare ground, 156-185/119-146/87-89, between it
+  and the VCC strap's end at x 17329). `.venv/bin/python tools/tl5_tracks.py v 17364 17350 17540`: chip 2 fails nowhere for
+  20 px; the stretches without metal in both chips are bars of 7-9 px at y 17394-17402, 17418-17427, 17464-17471 (the edges
+  of G3 and G4 beneath; chip 1 is dim over G3 as a whole, y 17393-17413), the one at strap B2's edge no wider than those
+  at the gates' far edges; the clean shot is protected along the whole link. One metal with both straps.
+- **The west link** (strap A3 to strap B2, over B1's west end and G2): body x 17185-17207 (`px.py row 17270 17160 17225`:
+  183-246 in chip 2, 171-240 in chip 1). `tl5_tracks.py v 17196 17225 17400`: neither chip fails for 20 px; bars of 7-9 px
+  at G2's and the strips' edges. One metal with both straps.
+- **The inner rail and the strap over Ds1**: `tl5_tracks.py v 17140 17690 17760` and `h 17726 17125 17300`: chip 1 fails
+  nowhere down the rail through the strap's rows; chip 2 is dark on y 17700-17736 (the contact's ring and Ds1's edge).
+  The strap leaves the rail's east side over its whole height (`r4_s1.png`). One metal.
+
+As drawn; the two links are redrawn to their bodies (Geometry), after which `padjoin.py` lists two (the east link's ends,
+which still lap the straps' end contacts).
+
+### Piece 3. R72: contacts of thin metals on small boxes
+
+`.venv/bin/python tools/busl_cland.py busc --all`: 54 contacts. 46 lie on this file's own diffusions (the straps' rows on
+strips 24 px and more wide, the two supply boxes of the loads, and the copy's two contact columns), two of them shown as
+"nothing drawn under it" because their centres lie on the seam y 17376 of two abutting rectangles of strip B2. None lies on
+a buried-contact box, and none on a land another file draws. The eight contacts of thin or narrow metals lie on poly pads
+of this file's own wires, each of which it drew with its wire: P3, P4, P6 (the thin metal x 17083 on the pads of G3, G4,
+G6), G7's pad (17428,17949), `d7_in`'s pads A, B, C, and the pad of the protection's tie run (17727,18097). Each, at 3.6-5x
+in three shots (`r4_pads.png`, `r4_pads2.png`, `r4_p156.png`): a ring with a bright centre in chip 2's metal shot, a pale
+pitted box in its stripped shot, a green hole in the clean shot, and the pad's own poly arriving in the open (orange). The
+shape R72 is about (a contact on a lone box of 35 px or less under which nothing was drawn) does not occur.
+
+### Geometry (no connection changed)
+
+- G6's east end: drawn to x 17372, the row runs to the edge line x 17389 (`wl_edges.py row 17622 17340 17440`: orange
+  163/108/65 on x 17376-17384 in chip 2, 132/70/44 in chip 1). Now `P 17084,17612:17386,17634`. **G6 (`rd_data_e_n`) stays
+  clear of the east column (`rd_data_e_b`, x 17406-17424 under the rail)**: x 17393-17398 is bare ground in both metal
+  shots (134/109/62; 130/111/70) and x 17379-17402 khaki field in the clean shot (130/123/75). G3 and G4 end at x 17380
+  with ground beyond (rows 17409 and 17480); G2, G5 and G7 run on orange through the gap into the rail, as drawn.
+- The foot of the east column: drawn 18 px tall (y 17686-17704); east of the block it is as tall as the block as far as
+  x 17392 (`wl_edges.py col 17384 17660 17745`: poly y 17692-17725 in three shots) and rounds off to y 17692-17709 at
+  x 17396. Added `P 17358,17704:17392,17726` (the same poly, over field).
+- The two links of `d_hiz` redrawn to their bodies: x 17184-17208 (was 17176-17206) and x 17352-17372 (was 17338-17372).
+
+`tools/t.sh busc sameconn.py 1e149580`: connections identical. `.venv/bin/python tools/sameconn.py 1e149580`: connections
+identical. 38 nets, 130 transistors, 0 errors, 0 warnings, and every W/L as before (`tools/t.sh busc netlist.py`).
+
+### What the re-reads rest on, and what they do not
+
+Colour in the two metal shots for the strips in the gaps, against this block's own controls; the clean shot's protected
+colours for poly under metal; the frame in three shots for the two boxes. They do not show the poly inside either tie box
+(the 8-12 px where it enters: trap 42), which is as run 1 read it.
 
 ## Review
 
