@@ -2,7 +2,7 @@
 
 ## Status
 
-True after run 5 (2026-12-30 18:45 +0000, Matt Godbolt's cloud checkout, an agent on Claude Fable 5.2). **The strip is traced and has no
+True after run 5 (2026-12-30 18:42 +0000, Matt Godbolt's cloud checkout, an agent on Claude Fable 5.2). **The strip is traced and has no
 `?` item**: the gate pair (two inverters: `lc1_w7170` = NOT `rst_c`, `lc2_w9079` = NOT `r10_b5_q`), two stages of the
 five-stage ripple counter (E4, a turned copy of `lc2_ff`; B0, the same four gates folded over both columns and drawn
 by hand; stage W3 between them is `eof`'s), and the wiring east of them (track field, corner bundle, crossing field,
@@ -557,7 +557,8 @@ wider part). **One metal: the rail widens over the stage's VSS boxes, and both c
   from x 5070, with open green field west of it (`lc3_r11.py row 9420 5000 5110`, `row 9470`). Drawn x 5084: within
   about 5 px, left.
 - `tools/tr1_r11.py rail 5084 5164 6 9380 9600`: at x 5102 the longest stretch without metal is 19 and 16 px over
-  y 9386-9552. The green patch at (5101-5130, 9385-9436) in the clean shot is run 3's item 4 (i), not a feature.
+  y 9386-9552. Review round 8: the two rings' centres are (5150,9423) and (5133,9550), about 5 px north-west of the
+  copy's contacts, whose boxes cover them (left: the cell's placement). The green patch at (5101-5130, 9385-9436) in the clean shot is run 3's item 4 (i), not a feature.
 
 ### Piece D: stage W3's two VSS contacts, (4768,9560) and (4752,9688) (`trace/eof.txt`, the copy `@inst lc2_ff 0,780`)
 
@@ -569,6 +570,8 @@ part), `M 4757,9718:4812,9740`. **One metal, as drawn; both contacts are under i
   y 9600 and y 9650 the west line is x 4733-4742 and metal begins at x 4741-4745, the east body is x 4804-4810 and
   its line x 4813-4819; at y 9728 one unbroken body x 4758-4807 (217/177/100; chip 1 x 4758-4812). These are the
   drawn rectangles' edges: x 4752-4802, then x 4741-4812, then x 4757-4812.
+  (Review round 8: the wider part begins at y 9575, not y 9580, and has a corner piece to x 4820 on y 9574-9588;
+  `trace/eof.txt` corrected, same nets.)
 - (4768,9560): `lc3_r11.py col 4768 9520 9600`: metal y 9528-9539, ring y 9541-9557, the centre y 9560-9571 in
   chip 1 (204/179/103; half-bright in chip 2, 155-183), ring y 9575-9589, metal from y 9593.
 - (4752,9688): `col 4752 9650 9730`: metal y 9650-9662, the ring y 9666-9681, the centre y 9684-9700 (212/170/99;
@@ -721,6 +724,8 @@ diffusions under `urch`'s lower legs), R33, R94 (a lead at the end of "Run 5": n
    rail and `clk_w`; node T's box of the cell `lc2_ff` is drawn 12 px inside its ring's outer line (fixed at B0, review
    round 7; the cell is `lc2`'s). `ur`'s box on the strip's west edge (x 4405-4414) reads as field by colour in chip 2, like the
    open diffusions here: not looked at further (it is `ur`'s).
+6. From review round 8 (run 5), not decided: the U-shaped outline at (5112-5136, 9436-9482) under E4's east rail, a
+   slot in the metal or an outline beneath it; the metal joins north and south of it either way.
 
 ## Review
 
@@ -950,6 +955,56 @@ cell); anything under rails or thin metals; rows H1-H5 and the wiring east of x 
 pad profiles.
 
 Round 7 (at 81bb08e5): no findings that change a connection.
+
+### Run 5's batch (R11: the pad on track A', the pair's north VSS contact, E4's two VSS contacts, `eof`'s two at W3)
+
+Round 8 (run 5, Fable; full review of the batch of four pieces, one reviewer; 2026-12-30; reviewed 59f06bc3; images
+in `cache/scratch/lc3/review-8/`, 8 files). **The coordinating session started the reviewer, a fresh agent on Claude
+Fable 5.2, from this run's brief (`cache/scratch/lc3/brief-8.md`, unchanged) and sent its report back unedited**: the
+tracing agent of this run had no Agent tool. Told to suspect: at piece A, a second metal starting at the pad's ring on
+the same track, anything arriving from the west, a poly leaving the pad on another side; at piece B, a break of the
+rail north (y 9220-9236) or south (y 9272-9286) of the contact, a buried-contact box in place of the contact, the
+added contact reaching a poly row or a second diffusion; at piece C, the wider part's west strip (read from a 5 px
+sliver between two lines), the contact (5154,9428) on a separate metal, the contact (5138,9556) without a bright
+centre in chip 1, the green under the rail at (5101-5130, 9385-9436); at piece D, the wider part's two strips as thin
+metals passing the rail, a break at y 9550 or y 9718, the contact (4752,9688); everywhere, the dark and half-bright
+runs of `tools/lc3_r11.py`'s strings under a rail, matched to the drawing on views only, and the tool itself.
+
+What it checked (3.3x to 5.8x in the four shots; `tools/px.py` and `tools/lc3_r11.py` at 1-3 px): A: track A' is
+metal on both sides of the ring (ring y 9406-9421 and 9436-9445, clean shot pink throughout), `tools/tl5_tracks.py v
+5430 9340 9520` has gaps only at the ring, bare ground west of the pad at x 5404-5410, poly leaves east only. B: the
+rail's edges run straight from y 9150 to y 9450; the column x 5704 has metal from y 9202 to y 9275 with only the box's
+edge line (y 9221-9226); one oval contact, centre (5682,9254), with pits in both stripped shots and no heavy outline;
+the tan box one piece, y 9226-9282; the added `C` touches nothing else. C: the west strip is the rail's own metal (row
+9545 in chip 1: metal x 5086-5109 unbroken, edge line x 5076-5083; row 9565: the edge back at x 5097-5101; the line
+x 5092-5097 is in the clean shot too, an edge underneath); (5154,9428): ring 10 px on the west with the body bright to
+x 5128, rows 9391 and 9488 metal right across in both chips; (5138,9556): full-bright centre in chip 2, a greenish hole
+in the clean shot, south of it 7 px of ring and the rail at full width (row 9580: x 5102-5148). D: row 9622 one metal
+x 4741-4810 in both chips; the column x 4790 continuous through y 9550, 9580, 9718 and 9740 with only 5-10 px lines
+that the clean shot also has; both contacts 4 px of ring between centre and body, holes or pits in the clean shot.
+`tools/lc3_r11.py` reads what its docstring says. `tools/sameconn.py 0a7c05e8`: connections identical.
+
+Findings, both geometry only:
+
+1. Piece D, `eof`'s `M 4741,9580:4812,9718`: the wider part begins at y 9573-9577, and at y 9573-9590 its north-east
+   corner reaches x about 4821 (4812 drawn); no contact under the bulge. Confirmed (`.venv/bin/python
+   tools/lc3_r11.py row 9584 4790 4835`: metal x 4802-4819 in chip 2, x 4804-4818 in chip 1, the clean shot protected
+   to x 4827; `col 4816 9555 9610`: metal y 9575-9586 in both; `col 4807` from y 9573, `col 4746` from y 9577; rows
+   9570 and 9596 dark there). Fixed in `trace/eof.txt`: the rectangle begins at y 9575, and `M 4802,9574:4820,9588` is
+   added. Nothing else is drawn under the corner (the cell's poly column x 4818-4838 begins at y 9592).
+2. Piece C: both ring centres lie about 5 px north-west of the copy's contacts, (5150,9423) for (5154,9428) and
+   (5133,9550) for (5138,9556); the drawn boxes cover them. Accepted and left: they are the cell `lc2_ff`'s contacts
+   at its turned placement, whose 5-6 px offset from the photo is run 4's Not done 5.
+
+`tools/t.sh lc3 sameconn.py 59f06bc3`: `connections identical`. `.venv/bin/python tools/sameconn.py 59f06bc3`:
+`connections identical` (2,580 nets, 5,421 transistors, 0 errors, 0 warnings).
+
+Not checked by the reviewer: chip 1's metal shot at (5138,9556) (a blotch); whether the U-shaped outline at
+(5112-5136, 9436-9482) is a slot in the rail's metal or an outline beneath it (the metal joins north and south of it
+either way); the clean shot's green under the rail at (5101-5130, 9385-9436) beyond both metal shots showing unbroken
+metal with no line there.
+
+Round 8 (at 59f06bc3): no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-19)
 
