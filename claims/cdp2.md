@@ -7,7 +7,8 @@ merged, or by `tools/claim.py release` if it is abandoned.
 |---|---|
 | Who | tom-seddon |
 | Claimed | 2027-01-01 22:09 +0000 |
+| Updated | 2027-01-01 22:51 +0000 |
 | Region | 7600-10850 x 5700-8450; 8330-10850 x 4757-5700 |
-| What | R11: padjoin contacts of trace/eof.txt in cdp2's region ((8726,6176), (8727,6717)) and cdp2's own (trap 16, tests a-c, one copy of each cell) |
+| What | R101: the pads of cdp2's track b, q metal and track c (after R11, merged 74835e15) |
 | Branch | cdp2 |
 | Status | tracing |
