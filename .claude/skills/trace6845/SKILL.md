@@ -155,7 +155,10 @@ overlaps no claim, and that no waiting handoff of a block it names speaks of. Cl
 yet listed as done in its status, for an item that covers many blocks) with `--what "R<n>: ..."`
 (the tool reads that "R<n>:" as the item being taken), and work it as a `(continue)` run of that
 package: the item's "What to re-read" is your Not done, and its status line is what your handoff
-proposes for it. Precedent: `trunks` for R4, `regs` for R52 and R72.
+proposes for it. **Read the item's whole row before you claim it**: `tools/brief.py R<n>` prints it,
+its status first, which says which blocks are left and carries leads from earlier runs and the
+coordinator. `tools/nextwork.py` shows only the start of it. Precedent: `trunks` for R4, `regs` for R52
+and R72.
 
 **When the tool says there is nothing** (exit status 3 or 4), stop, having claimed nothing, and
 make its output your report: its first line as it stands, then its detail lines. `nothing free`
@@ -171,7 +174,8 @@ Say which package you chose and why, in one line, and go on. Do not ask. Then:
 ```
 
 prints the package's rows of the master list (its Queue row, its master row, the Re-read items
-that name it), the current **Status** and **Not done** of its notes, and how to list its ports and
+that name it, the open ones with their status first; where a row or a section is cut it says so and
+how to see the rest: do, for what you are about to work on), the current **Status** and **Not done** of its notes, and how to list its ports and
 open ends (`tools/openports.py --prefix PREFIX`: the ports whose wire stops with nothing drawn
 beyond). That is your starting point. The rest of the notes is the record: search it when a
 piece needs it.

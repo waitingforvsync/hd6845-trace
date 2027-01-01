@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The start-of-round brief: what a tracer needs from the big shared notes, in one page.
 
-usage: brief.py [PREFIX] [--chars N] [--lines N] [--row-chars N] [--no-claims]
+usage: brief.py [PREFIX | R<n>] [--chars N] [--lines N] [--row-chars N] [--no-claims]
 
 notes/work-packages.md and notes/operation.md have grown past what one agent can read
 (the Queue's rows alone are several thousand words each), and a package's own notes can
@@ -20,13 +20,18 @@ With PREFIX (starting or continuing a package):
   - every row of notes/work-packages.md that names it in its first cell: the Queue row
     and the master-list row, each cut to --row-chars characters (default 3000; 0 for the
     whole row: some rows have grown to tens of thousands of characters, and what they
-    hold beyond the package's state is history), and the Re-read rows (cut to --chars);
+    hold beyond the package's state is history), and the Re-read rows: an open one with
+    its status first (what is done, what is left, leads), cut to --row-chars too, and a
+    finished one in one line. A cut row says that it is cut and how to see the rest;
   - from notes/blocks/PREFIX.md: the last section whose heading begins "Status", the last
     that begins "Not done" and the last that begins "Next", each cut to --lines lines
     (default 80; the cut is said). These three are the package's current state; the
     rest of the notes is the record, to be searched (grep) when a piece needs it;
   - its ports file's size, and the commands for what the ports say:
     `tools/ports.py --prefix PREFIX`, `tools/openports.py --prefix PREFIX`.
+
+With R<n> (an item of the Re-read list): that row whole, and nothing else. Whoever takes an
+item reads it so, before claiming it.
 
 It reads the checkout it is run in and writes nothing. It does not replace
 notes/tracing-guide.md and notes/layers.md, which a tracer and a reviewer read in full.
@@ -81,6 +86,22 @@ def cut(text, n):
     return text if len(text) <= n else text[:n].rstrip() + ' ...'
 
 
+def is_done(c):
+    return '~~' in c[0] or c[-1].replace('*', '').strip().lower().startswith(('done', '~~'))
+
+
+def item_state(c):
+    return 'finished' if is_done(c) else 'standing' if c[-1].startswith('standing') else 'open'
+
+
+def reread_text(c, n=0):
+    """An open row of the Re-read list, its status first, cut to n characters (0: whole)."""
+    text = 'STATUS: %s\n   ITEM: %s' % (c[-1], ' | '.join(c[1:-1]))
+    if n and len(text) > n:
+        text = '%s ...\n   (CUT: the row has %d characters; all of it: tools/brief.py %s)' % (text[:n].rstrip(), len(text), c[0].strip('~* '))
+    return text
+
+
 def last_section(lines, word):
     """The last heading (any level) that begins with word, and its lines up to the next
     heading of the same or a higher level."""
@@ -116,6 +137,13 @@ def main():
 
     wp = open(WP).read()
     secs = sections(wp)
+    if a.prefix and re.fullmatch(r'R\d+', a.prefix):
+        for title, body in secs:
+            for c in map(cells, table_rows(body)) if title.startswith('Re-read') else ():
+                if c[0].strip('~* ') == a.prefix:
+                    print('== Re-read %s (%s)\n   %s' % (a.prefix, item_state(c), reread_text(c)))
+                    return
+        sys.exit('%s: no such item in the Re-read list of notes/work-packages.md' % a.prefix)
     claims = '' if a.no_claims else claims_text()
     claimed = set(re.findall(r'^([a-z][a-z0-9_]*)\s', claims, re.M))
 
@@ -149,7 +177,10 @@ def main():
             if not c or p not in names_in(c[0]) and not (title.startswith('Re-read') and len(c) > 1 and p in names_in(c[1])):
                 continue
             if title.startswith('Re-read'):
-                print('\n== Re-read %s: %s' % (c[0], cut(' | '.join(c[1:]), max(a.chars, 400))))
+                if is_done(c):
+                    print('\n== Re-read %s, finished: %s' % (c[0], cut(c[-1], a.chars)))
+                else:
+                    print('\n== Re-read %s (%s)\n   %s' % (c[0], item_state(c), reread_text(c, a.row_chars)))
             else:
                 row_text = ' | '.join(c)
                 if a.row_chars and len(row_text) > a.row_chars:

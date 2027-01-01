@@ -7779,3 +7779,10 @@ Reported by `tla` run 17 (a 58 x 44 px master over 4,400 x 8,000 px, stopped aft
 
 **New: `--over X`**, for the comparison trap 24 and R105 ask for: each hit ends with the share of rows on which either chip's metal shot has metal at that place, and `open`, `covered` or `?`. It is `tools/tla_r105.py`'s measure (116 hits: the same figures on all), turned with the copy (tried in all eight orientations on a drawn line). A small master without it prints a reminder on stderr. Trap 24 has the command, and R61, R65 and R106 name it.
 It finds places to look at: a metal that certainly runs over scores little more than 50 %, so the figures count, not the word. R106 has a lead from the first use of it, not looked at in the photographs. No trace file changed.
+
+## 2027-01-01 21:42 UTC  `tools/brief.py` shows the status of an open Re-read item
+
+Found at the owner's question whether the agent that takes R106 would see the lead left in its row: it would not. `brief.py PREFIX` cut every Re-read row at 400 characters, ending in "...", and in 56 of the 67 open items the status, which says what is left, came after the cut. Whether an earlier run missed something by it was not looked into.
+Now an open item is printed with its status first, up to 3,000 characters, and a finished one in one line; a cut row says so and gives the command for the rest. `brief.py R<n>` prints one item whole, and `/trace6845` step 2 says to read it before claiming.
+Checked on all 76 packages: every open item's status is there in full, nothing else in the briefs changed, and they grow by 4,500 characters in the median, 16,300 at most (`cdp4`). A `|` in the text of R101's status split it in two for every tool that reads the table; it reads "or" now.
+Changed at the owner's word by the session of the entries above (Claude Opus 5.6). No trace file changed.
