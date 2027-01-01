@@ -1,22 +1,22 @@
 {
  "who": "Tom Seddon",
- "generated": "2026-12-27T22:45:30+00:00",
+ "generated": "2027-01-01T22:47:19+00:00",
  "price_source": "Claude API list prices per million tokens, as of 2026-11-03",
  "unpriced_models": [
   "<synthetic>",
   "claude-opus-5-6"
  ],
- "responses": 44263,
+ "responses": 44562,
  "first": "2026-11-17T14:22:35.769000+00:00",
- "last": "2026-12-27T22:44:48.419000+00:00",
- "total_cost": 6246.01,
- "review_cost": 2339.7,
+ "last": "2027-01-01T22:46:35.948000+00:00",
+ "total_cost": 6285.32,
+ "review_cost": 2349.99,
  "tokens": {
-  "input": 89642,
-  "output": 55587780,
-  "cache_write_5m": 78053277,
-  "cache_write_1h": 99046233,
-  "cache_read": 8941336829
+  "input": 90298,
+  "output": 56000104,
+  "cache_write_5m": 78375915,
+  "cache_write_1h": 100209745,
+  "cache_read": 9002925215
  },
  "by_model": {
   "claude-opus-5-5": {
@@ -24,36 +24,36 @@
    "responses": 1818
   },
   "claude-fable-5-2": {
-   "cost": 6016.16,
-   "responses": 41922
+   "cost": 6037.3,
+   "responses": 42067
   },
   "<synthetic>": {
    "cost": 0.0,
    "responses": 5
   },
   "claude-opus-5-6": {
-   "cost": 66.74,
-   "responses": 518
+   "cost": 84.91,
+   "responses": 672
   }
  },
  "by_package": {
   "eof": {
-   "cost": 1690.23,
-   "review_cost": 707.6,
-   "responses": 12174,
+   "cost": 1702.62,
+   "review_cost": 717.9,
+   "responses": 12252,
    "models": {
-    "claude-fable-5-2": 12174
+    "claude-fable-5-2": 12252
    }
   },
   "(coordination)": {
-   "cost": 1076.4,
+   "cost": 1097.71,
    "review_cost": 22.89,
-   "responses": 8583,
+   "responses": 8757,
    "models": {
     "claude-opus-5-5": 1818,
-    "claude-fable-5-2": 6243,
+    "claude-fable-5-2": 6263,
     "<synthetic>": 4,
-    "claude-opus-5-6": 518
+    "claude-opus-5-6": 672
    }
   },
   "tla": {
@@ -473,6 +473,14 @@
     "claude-fable-5-2": 164
    }
   },
+  "cdp2": {
+   "cost": 5.61,
+   "review_cost": 0.0,
+   "responses": 47,
+   "models": {
+    "claude-fable-5-2": 47
+   }
+  },
   "pads_in_top": {
    "cost": 5.2,
    "review_cost": 3.02,
@@ -554,6 +562,7 @@
   "2026-12-24": 9.14,
   "2026-12-25": 6.88,
   "2026-12-26": 481.81,
-  "2026-12-27": 505.87
+  "2026-12-27": 506.82,
+  "2027-01-01": 38.36
  }
 }
