@@ -54,6 +54,7 @@ from shapely.geometry import box
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+import packages                        # noqa: E402
 import ports as portslib               # noqa: E402
 import tracelib                        # noqa: E402
 from netlist import Netlist            # noqa: E402
@@ -62,16 +63,9 @@ SUPPLY = portslib.SUPPLY
 Row = collections.namedtuple('Row', 'port cls sub node gap near others')
 
 
-def package_of(src, prefixes):
+def package_of(src):
     """trace/eof.txt:12 (or 'trace/a.txt:3 <- trace/b.txt:9' for an instance) -> package."""
-    stem = os.path.basename(src.split(' <- ')[0].rsplit(':', 1)[0])
-    stem = stem[:-4] if stem.endswith('.txt') else stem
-    if stem in prefixes:
-        return stem
-    for p in sorted(prefixes, key=len, reverse=True):
-        if stem.startswith(p + '_'):
-            return p
-    return stem
+    return packages.label(src.split(' <- ')[0].rsplit(':', 1)[0])
 
 
 def analyse(prefix=None, near=100.0, reach=25.0, tol=40.0):
@@ -82,7 +76,6 @@ def analyse(prefix=None, near=100.0, reach=25.0, tol=40.0):
     channel terminal; with prefix, only those the package draws on)."""
     os.environ.pop('TRACE', None)          # the question is about the whole trace
     ports, errors = portslib.load()
-    prefixes = {p.prefix for p in ports}
     nl = Netlist(tracelib.Trace())
     trees = nl._trees
 
@@ -93,7 +86,7 @@ def analyse(prefix=None, near=100.0, reach=25.0, tol=40.0):
         geoms, tree = trees[it.layer]
         if tree is None:
             continue
-        pk = package_of(it.src, prefixes)
+        pk = package_of(it.src)
         for i in tree.query(it.geom):
             if geoms[i].intersection(it.geom).area >= 1.0:
                 drawn[nl._node_of(it.layer, int(i))].append((pk, it.layer, it.geom))

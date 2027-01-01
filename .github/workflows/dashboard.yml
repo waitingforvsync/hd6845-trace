@@ -54,6 +54,7 @@ jobs:
             dashboard
             tutorial
             tools/dashboard.py
+            tools/packages.py
             out/report.txt
             out/netlist.json
             out/floorplan_legend.txt

@@ -9,7 +9,7 @@ repository's main into the branch. It prints each check and ends with PASS or FA
 (exit status 0 or 1). It checks:
 
  1. the branch contains the remote's current main (merge it first);
- 2. the files changed against main are the tracer's own (trace/PREFIX*.txt,
+ 2. the files changed against main are the tracer's own (its trace files as tools/packages.py has them,
     notes/blocks/PREFIX.md, floorplan.d/PREFIX.txt, ports.d/PREFIX.txt, tools/PREFIX_*.py),
     notes/signals.md, or other blocks' trace files (allowed, listed: each must be a fix
     of a clear error, in a commit of its own, and named in the handoff). Anything else
@@ -19,6 +19,8 @@ repository's main into the branch. It prints each check and ends with PASS or FA
  2d. notes/operation.md is main's (user, 2026-12-24: a tracer writes what the page should say into
     the handoff, and the handoff pass or a refresh edits the page). The one change allowed is what
     tools/rename.py makes for the branch's own renames;
+ 2e. every trace file the branch changes has an owner (tools/packages.py): a new one is called
+    trace/PREFIX_something.txt;
  2c. no file lost content against main (tools/shrinkcheck.py --against: an append-only file
     shorter, a numbered item gone, a document cut by more than 150 lines or half, or deleted;
     a "Shrink-OK: PATH: reason" line in one of the branch's commits allows it), and, as a
@@ -36,10 +38,10 @@ repository's main into the branch. It prints each check and ends with PASS or FA
     "no findings" or "no issues" anywhere in the section, as before. A last verdict line
     that is not clean fails (STRICT_LAST_ROUND; set it False to only warn, as before
     2026-11-17);
- 5c. if the branch changed the package's own trace files (trace/PREFIX*.txt), the last verdict
+ 5c. if the branch changed the package's own trace files (tools/packages.py), the last verdict
     line names the commit the round reviewed, "Round N (at <commit>): ...", that commit is an
     ancestor of HEAD, and the package's connections now are those at that commit
-    (tools/sameconn.py with TRACE=PREFIX), allowing for renames listed under "Former names" in
+    (tools/sameconn.py with TRACE=its files, all of them), allowing for renames listed under "Former names" in
     notes/signals.md (the catch-up after a refresh). Anything else needs a review round or a fix
     check. A warning until CHECK_5C_FAIL is set (issue #21, 2026-12-20);
  5b. notes/blocks/PREFIX.md cites no script under cache/scratch/ (not in git, so nobody else
@@ -49,7 +51,7 @@ repository's main into the branch. It prints each check and ends with PASS or FA
     not on main (listed; each must be written up in the block notes, not a failure);
  7. a no-op merge into main: main must fast-forward to the branch;
  8. costs/<git user.name>.json (tools/costs.py) is newer than the claim, and the models it
-    records for this package are Claude Fable 5.2 only (the project's rule since 2026-11-17).
+    records for this package's files are Claude Fable 5.2 only (the project's rule since 2026-11-17).
 """
 import os
 import re
@@ -58,6 +60,9 @@ import sys
 import tempfile
 import json
 import datetime
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import packages  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PY = os.path.join(ROOT, '.venv', 'bin', 'python')
@@ -185,7 +190,11 @@ def reviewed_connections(p, txt):
     sys.path.insert(0, os.path.join(ROOT, 'tools'))
     import sameconn
     old = os.environ.get('TRACE')
-    os.environ['TRACE'] = p
+    # every file of the package, those it had at that commit too: a package can have several, and none of its
+    # own name (pads: until 2027-01-01 this loaded trace/pads.txt, which does not exist, and compared nothing)
+    then = git('ls-tree', '--name-only', commit, 'trace/')[1].split()
+    sel = ','.join(sorted(set(packages.files(p)) | set(packages.files(p, [f for f in then if f.endswith('.txt')]))))
+    os.environ['TRACE'] = sel
     try:
         _, before = sameconn.snapshot(commit)
         _, after = sameconn.working_tree()
@@ -194,6 +203,8 @@ def reviewed_connections(p, txt):
             os.environ.pop('TRACE', None)
         else:
             os.environ['TRACE'] = old
+    if not before['nodes'] and not after['nodes']:
+        return False, 'nothing was compared: no net in TRACE=%s' % sel
     diffs, _ = sameconn.differences(before, after)
     if not diffs:
         return True, 'connections identical to %s, the commit the last round reviewed' % commit
@@ -204,7 +215,7 @@ def reviewed_connections(p, txt):
         return True, ('connections identical to %s once the renames under "Former names" in notes/signals.md are '
                       'applied' % commit)
     return False, ('the connections changed after %s, the commit the last round reviewed; these changes need a review '
-                   'round or a fix check (TRACE=%s tools/sameconn.py %s):\n      ' % (commit, p, commit)
+                   'round or a fix check (TRACE=%s tools/sameconn.py %s):\n      ' % (commit, sel, commit)
                    + '\n      '.join(diffs2[:12]) + ('\n      ... %d more' % (len(diffs2) - 12) if len(diffs2) > 12 else ''))
 
 
@@ -231,15 +242,22 @@ def main():
           '' if contains else 'run: git merge %s/main, resolve, re-run' % remote)
 
     changed = git('diff', '--name-only', '%s...HEAD' % main_rev)[1].split()
-    own = re.compile(r'^(trace/%s[^/]*\.txt|notes/blocks/%s\.md|floorplan\.d/%s\.txt|ports\.d/%s\.txt|tools/%s_[^/]*\.py)$'
-                     % ((re.escape(p),) * 5))
+    own = re.compile(r'^(notes/blocks/%s\.md|floorplan\.d/%s\.txt|ports\.d/%s\.txt|tools/%s_[^/]*\.py)$'
+                     % ((re.escape(p),) * 4))
+    tfiles = [f for f in changed if re.match(r'^trace/[^/]+\.txt$', f)]
+    own_trace = [f for f in tfiles if packages.owner(f, (p,)) == p]
     shared_ok = {'notes/signals.md', 'notes/operation.md'}
-    others = [f for f in changed if f.startswith('trace/') and f.endswith('.txt') and not own.match(f)]
-    bad = [f for f in changed if not own.match(f) and f not in shared_ok and f not in others
+    others = [f for f in changed if f.startswith('trace/') and f.endswith('.txt') and f not in own_trace]
+    bad = [f for f in changed if not own.match(f) and f not in own_trace and f not in shared_ok and f not in others
            and not re.match(r'^costs/[A-Za-z0-9_.-]+\.json$', f)]
     check(not bad, '2. only the package\'s own files and the glossary changed',
           ('not allowed: ' + ' '.join(bad)) if bad else
           ('other blocks\' trace files changed (name each in the handoff): ' + ' '.join(others)) if others else '')
+
+    lost = [f for f in tfiles if packages.owner(f, (p,)) is None and packages.stem(f) not in packages.SHARED
+            and os.path.exists(os.path.join(ROOT, f))]
+    check(not lost, '2e. every trace file changed here has an owner (tools/packages.py)',
+          ('no package owns %s: call a file of this package trace/%s_something.txt' % (' '.join(lost), p)) if lost else '')
 
     ok, why = operation_page(main_rev)
     check(ok, '2d. notes/operation.md is left to the handoff pass and the refresh', why)
@@ -275,10 +293,9 @@ def main():
     txt = open(notes).read() if os.path.exists(notes) else ''
     ok, why = review_verdict(txt)
     check(ok, '5. notes/blocks/%s.md has a Review section ending in a clean round' % p, why)
-    own_trace = [f for f in changed if re.match(r'^trace/%s[^/]*\.txt$' % re.escape(p), f)]
     what = '5c. the last round reviewed the package\'s trace as it is now'
     if not own_trace:
-        print('info  %s: skipped, the branch changes no trace/%s*.txt' % (what, p))
+        print('info  %s: skipped, the branch changes no trace file of %s' % (what, p))
     else:
         ok, why = reviewed_connections(p, txt)
         if ok or CHECK_5C_FAIL:
@@ -316,7 +333,7 @@ def main():
         check(False, '8. cost report costs/%s.json' % os.path.basename(cpath)[:-5], 'run: python3 tools/costs.py, and commit it')
     else:
         rec = json.load(open(cpath))
-        pk = {k: v for k, v in rec.get('by_package', {}).items() if k == p or k.startswith(p + '_')}
+        pk = {k: v for k, v in rec.get('by_package', {}).items() if packages.owner(k, (p,)) == p}
         models = set()
         for v in pk.values():
             models |= set(v.get('models', {}))

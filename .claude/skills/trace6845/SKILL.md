@@ -444,7 +444,7 @@ section). `<commit>` is the commit the round reviewed: the branch tip you gave t
   next round: a fix check of those fixes and of any geometry-only fixes made with them.
 
 After the last round, keep the package's connections as that commit has them. The merge gate's
-check 5c compares them whenever your branch changed `trace/PREFIX*.txt`: geometry, comments and
+check 5c compares them whenever your branch changed one of its trace files (`tools/packages.py PREFIX`): geometry, comments and
 renames made with `tools/rename.py` pass; any other change, a join to another package's nets
 after merging main among them, needs a fix check (a short round of its own) before the merge.
 

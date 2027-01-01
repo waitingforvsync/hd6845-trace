@@ -30,6 +30,10 @@ import os
 import re
 import shutil
 import subprocess
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import packages  # noqa: E402  (also in the sparse checkout of .github/workflows/dashboard.yml)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = 'https://github.com/waitingforvsync/hd6845-trace'
@@ -354,8 +358,9 @@ def utc_minute(iso):
 
 
 def package_history(prefixes, commits):
-    pats = [re.compile(r'^(trace/%s(_[^/]*)?\.txt|notes/blocks/%s\.md|floorplan\.d/%s\.txt)$' % (p, p, p)) for p in prefixes]
-    rows = [c for c in commits if any(any(pt.match(f) for pt in pats) for f in c['files'])]
+    named = {f % p for p in prefixes for f in ('notes/blocks/%s.md', 'floorplan.d/%s.txt')}
+    mine = lambda f: f in named or bool(re.match(r'trace/[^/]+\.txt$', f)) and packages.owner(f, tuple(prefixes)) in prefixes
+    rows = [c for c in commits if any(mine(f) for f in c['files'])]
     if not rows:
         return {}
     who = collections.Counter(c['author'] for c in rows)
@@ -383,7 +388,7 @@ def package_cost(costs, prefixes):
     total, review, models = 0.0, 0.0, collections.Counter()
     for r in costs.values():
         for k, v in r.get('by_package', {}).items():
-            if any(k == p or k.startswith(p + '_') for p in prefixes):
+            if packages.owner(k, tuple(prefixes)) in prefixes:
                 total += v.get('cost', 0)
                 review += v.get('review_cost', 0)
                 models.update({m: n for m, n in v.get('models', {}).items() if m != '<synthetic>'})

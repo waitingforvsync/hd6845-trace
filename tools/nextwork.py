@@ -53,6 +53,8 @@ Rules (`/trace6845` step 2):
     that column: a column can name a trace file or a cell (`inrow`, `cdp1_reg`) that is worked
     on under another prefix (`pads`, `cdp1`), and the item was then offered again although the
     work was merged (2026-12-30).
+A name that is a trace file counts as the package that owns it (tools/packages.py: `inrow` is `pads`), in the
+lists and in the handoffs; any other name, a cell's for instance, is taken as it stands.
 A row or item passed over for a waiting handoff is listed in the detail lines. A package asked
 for by name can still be taken: read its newest handoff first.
 """
@@ -66,6 +68,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import claim  # noqa: E402  (canon_remote, fetch, claims_at, field, regions, overlaps)
 import closurecheck  # noqa: E402  (waiting)
+import packages  # noqa: E402  (is_file, label)
 
 SKIP = set(claim.LOCKS) | {'verification'}
 
@@ -80,6 +83,11 @@ def names_in(cell):
     if not out and re.match(r'^[a-z][a-z0-9_]*$', cell.strip()):
         out.add(cell.strip())
     return out
+
+
+def owners(names):
+    """These names, each trace file's replaced by the package that owns it."""
+    return {packages.label(n) if packages.is_file(n) else n for n in names}
 
 
 def section(text, title):
@@ -120,7 +128,7 @@ def handoff_blocks(text):
     out = {}
     for entry in re.split(r'\n(?=[-*] )|\n\s*\n', section(text, 'Re-read items')):
         for n in re.findall(r'\bR(\d+)\b', entry):
-            out.setdefault(n, set()).update(names_in(entry))
+            out.setdefault(n, set()).update(owners(names_in(entry)))
     return out
 
 
@@ -171,7 +179,7 @@ def main():
     for c in rows(section(wp, 'Queue')):
         if len(c) < 3:
             continue
-        names = names_in(c[0])
+        names = owners(names_in(c[0]))
         if names & SKIP or re.match(r'^\W*done\b', c[2], re.I):
             continue
         if names & set(claims) or clash(c[1]):
@@ -190,7 +198,7 @@ def main():
         st = c[-1].replace('*', '').strip().lower()
         if '~~' in c[0] or st.startswith(('done', '~~', 'standing')):
             continue
-        names = names_in(c[1])
+        names = owners(names_in(c[1]))
         if m.group(1) in held_items or clash(c[2]) or names and names <= set(claims):
             rr_blocked += 1
             continue

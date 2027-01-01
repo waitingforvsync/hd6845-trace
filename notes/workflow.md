@@ -94,7 +94,9 @@ leave a lone carriage return (git then takes the file for binary).
 
 What you may change on your branch:
 
-- your own files: `trace/PREFIX*.txt`, `notes/blocks/PREFIX.md`, `floorplan.d/PREFIX.txt`,
+- your own files: `trace/PREFIX.txt` and `trace/PREFIX_something.txt` (with the underscore; four older files
+  are named otherwise: `tools/packages.py PREFIX` lists a package's trace files, and is the one place that says
+  which package owns a file), `notes/blocks/PREFIX.md`, `floorplan.d/PREFIX.txt`,
   `ports.d/PREFIX.txt` (your ports, one per line: tracing guide, section 8),
   `tools/PREFIX_*.py`, `cache/scratch/PREFIX/`;
 - `notes/signals.md`: rows for your new names, and renames made with `tools/rename.py`;
@@ -251,8 +253,8 @@ width and a direction in a comment. The rule since 2026-11-17:
   - anything else (say `Round N (at <commit>): two findings, fixed.`): a connection changed. The next round
     is a fix check of those fixes, and of the geometry-only fixes made with them.
 - **After the last round, the package's connections must stay as that commit has them.** The
-  merge gate (check 5c) compares them (`tools/sameconn.py` with `TRACE=PREFIX`) whenever the
-  branch changed `trace/PREFIX*.txt`. Geometry and comments may change; a rename made with
+  merge gate (check 5c) compares them (`tools/sameconn.py` with `TRACE=` all the package's trace files) whenever the
+  branch changed one of them. Geometry and comments may change; a rename made with
   `tools/rename.py` (it records the old name under "Former names") passes. Anything else, a
   join to another package's nets made after merging main among them, needs a fix check first.
 - The limit stays: if round 3 has a confirmed finding that changes a connection, the package

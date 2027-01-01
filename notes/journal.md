@@ -7728,3 +7728,17 @@ and one net to every check, so neither the count of open ends nor the netlist sa
 **Estimates**: the owner leaves the question of how much work is left for after a few more runs. What was found for it: counted by block, the open Re-read items are 264 tasks (172 on 2026-11-30, 291 on 2026-12-26) with ten items that named none, and the last 46 handoffs closed 105 and added 76, so no figure can be given from it. R28's 59 blocks come on top.
 
 PR 27 (Matt Godbolt: `/trace6845` from cloud sessions) is merged as a59ec3f9, by git, as the token of `gh` here may not merge; `tools/costs.py` gives the same report on this computer. No trace file changed, `out/` is as it was.
+
+## 2027-01-01 16:03 UTC  tools/packages.py: one place that says which package owns a trace file
+
+By the same session (Claude Opus 5.6), on a plan the owner approved. The owner asked where `tools/nextwork.py` should have read that `inrow` is `pads`'s. Nowhere: it stood in prose in the master list, and five tools each went by file names in their own way. `tools/packages.py` now says it: `PREFIX.txt`
+and `PREFIX_*.txt` are PREFIX's; `inrow` and `inprot` are `pads`'s, `amrs` and `amrw` `amr`'s; `zz_joins` is shared. `mergecheck.py`, `nextwork.py`, `openports.py` and `dashboard.py` use it (the dashboard's GitHub Action checks out named files only: `packages.py` is on that list now).
+
+**What was wrong**: check 5c of the merge gate loaded `trace/PREFIX.txt` alone. For `pads`, which has no such file, it compared nothing with nothing and said "connections identical"; for `amr` it left out `amrs` and `amrw`. It loads all of a package's files now, and says so if there is nothing to compare. Check 8b did not see work booked to `inrow`,
+`inprot`, `amrs` or `amrw`. `mrach`, `urch`, `eofw` and `bustop` passed for files of `mra`, `ur`, `eof` and `bust`. New check 2e: a trace file the branch changes has an owner.
+**Nothing got through for `pads`**: its four files give the same connections as on 2026-12-20, before the check existed (285 transistors became 288, the three in parallel with others), and the same as at 987a960a, the commit its last round reviewed.
+**Cost reports are left as they are**: they record by file name, and the readers translate. Translating in `costs.py` would count work twice, since a report carries old figures on under the old names.
+
+**Checked**: before and after, `nextwork.py` prints the same today; `openports.py` has the same verdict for every port, with other neighbour names, and four of `urch`'s ports now count as listed by their partner (`amr`); on the dashboard only the cost of `amr` and `pads` and the history of `pads` changed, and it builds from the Action's partial checkout.
+In local clones: with a contact of `inrow` taken out, the old 5c said "identical" and the new one names the transistor; with `pads` claimed, an item naming only `inrow` is no longer offered. **Not changed, for the owner**: 5c only warns (`CHECK_5C_FAIL` is off since 2026-12-20), so that broken clone still ended in PASS; and it is
+skipped when a run changes only another package's file, as the `bc4` runs that edit `trace/eof.txt` do.
