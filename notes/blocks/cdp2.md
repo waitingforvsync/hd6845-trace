@@ -27,9 +27,10 @@ State at the end of run 6, 2027-01-01 (159 transistors, 123 nets in `trace/cdp2.
 
 - **Traced, nothing open in them**: row A (R11, five latch bits s3..s7), row C (R10, seven latch bits s1..s7),
   channel 1 (x 8480-10850), the chain output's line of channel 2, the supply rails.
-- **Rows B1/B2, the 5-bit comparator of R10 with the row address**: one cell, five copies. Its two loads that
-  had guessed ties are re-read: one firm, one marked. Marked by two `?P` per slice: that the chain's inverter output and the node
-  `_p1` are one net, and that inverter's load tie (Ambiguities 6, 8). **The chain input is VSS** (piece `cin`): no enable.
+- **Rows B1/B2, the 5-bit comparator of R10 with the row address**: one cell, five copies (and five more in `cdp1`'s
+  rows D and E, the comparator of R11, placed by `trace/cdp1.txt`). The cell holds no `?` item: the join of `_p1` and the
+  load ties were read firm on ten copies (commit b91d59f1; corrected here in run 6, this line still called them marked).
+  **The chain input is VSS** (piece `cin`): no enable.
 - **The logic left of rows B** (x 7645-8750): the inverter `ga` (marked: two `?B`), the two series gates
   `gl`, `gu`, the load `gh` (marked: one `?B`).
 - **The slice-0 position above it** (x 8330-9075, y 4757-5800, in `cdp1`'s region): the latch `s0l` (firm), the load
@@ -57,7 +58,7 @@ State at the end of run 6, 2027-01-01 (159 transistors, 123 nets in `trace/cdp2.
   at each of its pads in channel 1 as drawn; q's metal ends on its pad in row A, with open poly between it and the cell's
   piece of track c. All as run 3 drew them.
 - What it does (believed; the equations are the extraction's, the reading of `cdp2_w7128` is not traced):
-  `cdp2_w7272` is high while RA >= R10; `cdp2_w7128`, the line of the undrawn comparator of R11 in `cdp1`'s rows D
+  `cdp2_w7272` is high while RA >= R10; `cdp2_w7128`, the line of the comparator of R11 in `cdp1`'s rows D
   and E, is high while RA <= R11; `cdp2_w7092` = their NAND is latched by `ral_stb` (the RA latches' strobe), and
   the latch's output `tc2_r5718` is an input of the cursor's NOR `bc2_w15739`: low while the raster is in the cursor.
 
@@ -1035,23 +1036,25 @@ Run of 2026-11-20:
 
 ## Not done
 
-- **`cdp1`'s rows D and E** (x 8760-10760, y 5150-5700, five slices; `cdp1`'s region) is the natural next group: the
-  comparator of R11 (`r11_b#_q`) with the row address. Its ends are known now: the chain input is the VSS wire of
-  piece `cin` (port (8760,5480)), its wired line is `cdp2_w7128` (port (9040,5176), load drawn).
-- The one open join of rows B (Ambiguities 6) and the uncertain ties of `ga` and `gh` (Ambiguities, run of
-  2026-11-20).
-- `?P` pads at the top contacts of row A's outputs and of the through tracks (y 5728-5752; `trace/cdp2.txt`, channel 1):
-  drawn from a 1.4x view; they belong to the wires into `cdp1`'s rows D and E and are to be read with them.
-- Re-read items that still name this file: R54, R55 (piece `ga`'s through line and the knot), R68 (the slices west of x
-  8244), R74 (channel 1's poly lines under the rails), R90 and R96 (two `?B`: the tie of `cdp2_b_hl`'s load at
-  (8688-8716, 7352-7376) and the output box of piece `ga` at (7972-8002, 7072-7100)), R12, R66, R71, R73, R81. **R11 and R101 are done for this file** (run 6; R11 with `eof`'s
-  two contacts in this region). R6 is done
-  (run 3) and **R22 is done for the whole file** (runs 4 and 5). Not read by R22, sizes only: the comparator's and the left
-  logic's loads; the hold devices (`?D`, R12); the north edge of the land under the two pull-downs of net y in `cdp2_cmp`
-  (drawn y 7322-7324, the lines across the two gates stand at y 7329-7331: 41 and 43 drawn, 37 and 40 between the lines).
+Nothing is undrawn in x 7600-10850, y 5700-8040 (`tools/undrawn.py`, 2026-12-17); `cdp1`'s rows D and E are drawn by
+`trace/cdp1.txt`. What is left is re-reading.
+
+- **Next, as one batch: the file's seven `?` items** (`grep -n '^?' trace/cdp2.txt`; re-read items R12, R90, R96):
+  `?B 8688,7352:8716,7376`, the tie of `cdp2_b_hl`'s load (R90, AMB-048: at 6x in four shots against a firm load tie of the
+  block); `?B 7972,7072:8002,7100`, the output box of piece `ga` (R96: against a firm box of the same build), with `ga`'s
+  `?B 8098,7076:8136,7092` and `?M 7988,7085 y7107`; the two `?M` on x 8336 (y 7268-7326 and y 7096-7150: trap 27's re-read,
+  `tools/eof_edgepair.py`); the latch cell's `?D 9341,6113:9446,6128`, the hold device's strip (R12's status: the tests of
+  `tools/rdp3_hold.py`).
+- Then R54 and R55 (piece `ga`'s through line and the knot, x 7800-8100, y 6800-8330), R68 (the tracks west of x 8244 where
+  they cross channel 2's rows), and the array items that name `cdp1`-`cdp4`: R66, R71, R73, R74 (channel 1's poly lines
+  under the rails), R81, R103; R28 and R33 name the file too.
+- **Done for this file**: R6 (run 3), R22 (runs 4 and 5), R11 and R101 (run 6; R11 with `eof`'s two contacts in this
+  region).
+- Sizes R22 did not read: the comparator's and the left logic's loads; the hold devices; the north edge of the land under
+  the two pull-downs of net y in `cdp2_cmp` (drawn y 7322-7324, the lines across the two gates stand at y 7329-7331: 41 and
+  43 drawn, 37 and 40 between the lines).
 - The strobes `wr_r10`, `wr_r11` east of x 10895 are `wrs`'s; channels 2 and 3 are drawn by `busl`, `amrw`, `slbus`,
-  `fld`, `eof`, `bw`; row D is `cdp3`'s row A (R14). `tools/undrawn.py` shows nothing else left in x 7600-10850,
-  y 5700-8040 (2026-12-17).
+  `fld`, `eof`, `bw`; row D is `cdp3`'s row A (R14).
 
 ## Review
 
