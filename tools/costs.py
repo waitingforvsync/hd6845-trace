@@ -31,6 +31,10 @@ the report is compared with the one already in costs/, and the part that is gone
 "kept" block, which every later report carries on and which all the totals include. Before
 2026-12-24 a report simply shrank (Matt's lost 17-21 November, $1,125 that way).
 
+In a Claude Code cloud session only that session's transcripts are there, and a report made from them
+alone would drop what the person's own computer reported. There this tool adds the session's part to the
+report on main instead (tools/costs_cloud.py says how), unless --out names another file.
+
 Writes costs/<NAME>.json (NAME defaults to git's user.name): totals, and the split by package,
 model and day. Only numbers leave the transcripts: no text, no file contents. The dashboard
 (tools/dashboard.py) adds up every costs/*.json; commit yours with your package's merge.
@@ -485,12 +489,25 @@ def kept_part(prev, rs, commits):
     return rounded(combine(kept or EMPTY, gone))
 
 
+def breakdown(rec):
+    for k, v in list(rec['by_package'].items())[:15]:
+        print('  %-16s $%9.2f  %6d responses' % (k, v['cost'], v['responses']))
+    for k, v in rec['by_model'].items():
+        print('  model %-20s $%9.2f  %6d responses' % (k, v['cost'], v['responses']))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--who', default=git('config', 'user.name').strip() or 'unknown')
     ap.add_argument('--out')
     ap.add_argument('--print', action='store_true')
     a = ap.parse_args()
+    if os.environ.get('CLAUDE_CODE_REMOTE_SESSION_ID') and not a.out:
+        import costs_cloud
+        rec = costs_cloud.run(a.who)
+        if a.print:
+            breakdown(rec)
+        return
     commits = package_commits(a.who)
     rs = responses()
     name = '%s.json' % re.sub(r'[^A-Za-z0-9_.-]+', '_', a.who)
@@ -520,10 +537,7 @@ def main():
         a.who, rec['responses'], rec['total_cost'], rec['review_cost'],
         ', $%.2f kept from transcripts since deleted' % kept['cost'] if kept else '', os.path.relpath(out, ROOT)))
     if a.print:
-        for k, v in list(rec['by_package'].items())[:15]:
-            print('  %-16s $%9.2f  %6d responses' % (k, v['cost'], v['responses']))
-        for k, v in rec['by_model'].items():
-            print('  model %-20s $%9.2f  %6d responses' % (k, v['cost'], v['responses']))
+        breakdown(rec)
 
 
 if __name__ == '__main__':
