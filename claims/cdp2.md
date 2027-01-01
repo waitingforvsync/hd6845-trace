@@ -11,4 +11,4 @@ merged, or by `tools/claim.py release` if it is abandoned.
 | Region | 7600-10850 x 5700-8450; 8330-10850 x 4757-5700 |
 | What | R101: the pads of cdp2's track b, q metal and track c (after R11, merged 74835e15) |
 | Branch | cdp2 |
-| Status | tracing |
+| Status | tracing (part merged aacb34c at 2027-01-01 23:11 +0000) |
