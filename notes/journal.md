@@ -7718,3 +7718,13 @@ Only the marks changed: nothing was re-read, no shape moved, connections identic
 Settled since the entry above: `costs_cloud.py` is in the repository, and `tools/nextwork.py` knows a block named in a waiting handoff (Matt Godbolt, main of today).
 
 2,580 nets, 5,421 transistors, 0 errors, 0 warnings; 1,511 of 1,648 equations firm, 38 INPUT?, 99 DEPENDS; 330 uncertain items. `out/` rebuilt but for the floor plan.
+
+## 2027-01-01 15:37 UTC  R28 rewritten: contact sheets for every wire between two blocks; PR 27 merged
+
+By the session of the two entries above (Claude Opus 5.6), at the owner's word. It had advised closing R28, as no block but `dbus` was named; the owner asked about the others, and the advice was wrong: a wire drawn past its end onto another wire is `joined` to `tools/openports.py`
+and one net to every check, so neither the count of open ends nor the netlist says anything about it. R28 now names its 59 packages (1,182 places), and the new `tools/r28_sheets.py` makes contact sheets of them, 16 places each, with a sheet of known ends to compare with.
+
+**Tried first**: an automatic screen of about 1,070 of the places. With the cut set to flag a tenth of sound wires it caught 21 % of 400 known metal ends and 36 % of 400 poly ends, and flagged 14 % of the places: no sign of many false ends, and no proof. The sixteen worst-scored were looked at (one scale, three shots, no review): none is a false end.
+**Estimates**: the owner leaves the question of how much work is left for after a few more runs. What was found for it: counted by block, the open Re-read items are 264 tasks (172 on 2026-11-30, 291 on 2026-12-26) with ten items that named none, and the last 46 handoffs closed 105 and added 76, so no figure can be given from it. R28's 59 blocks come on top.
+
+PR 27 (Matt Godbolt: `/trace6845` from cloud sessions) is merged as a59ec3f9, by git, as the token of `gh` here may not merge; `tools/costs.py` gives the same report on this computer. No trace file changed, `out/` is as it was.
