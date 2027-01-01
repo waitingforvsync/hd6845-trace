@@ -1376,6 +1376,32 @@ copy; in `a` the clean shot's dark 6 px north of the pad; in `bus` a short gap s
 
 Round 14 (at 080ba1b6): no findings that change a connection.
 
+Round 15 (full review of run 6's second batch of three re-read pieces, R101: `tbc`, `tbt`, `tc`; one fresh Fable 5.2 reviewer,
+started by the tracing session; 2027-01-01 23:02 +0000; 15 images, in `cache/scratch/cdp2/review-15/`). Told to suspect: in `tc` the 8 px
+south of the pad's ring (orange open poly or dim metal), at each of the five slices; in `tbc` a gap hidden in the ring's north
+side and whether the ground south of the pad is bare at every slice; in `tbt` the top pads at y 5740, s4's start, a one-sided
+gap at a through pad; an arm or second metal that one slice has alone.
+
+- No finding.
+- Checked and found as drawn (4.4x mosaics of every slice in both metal shots and the clean shot, chip 2's stripped shot for
+  `tc`; colour profiles at 1-3 px). `tc`, all five slices: q's metal arrives from the north (a yellow sliver y 6016-6022 in
+  both metal shots, clean shot pink); the stretch y 6067-6072 is open poly, chip 2 152-171/112-130/49-62 and chip 1
+  130-141/76-89/31-44, against open poly nearby (156-172/114-131/50-61 and 141-152/68-90/39-45) and metal slivers of the same
+  size between a ring and a poly edge (183-209/150-189 and 172-213/145-199); chip 2's stripped shot orange there with no pale
+  ghost; the dark line y 6076-6082 has no edge beneath it in the clean shot, so it is the lower piece's end. `tools/follow.py`
+  at its default gap bridges the place at s3 and s5 (chip 2's poly reaches red 180): the follower, not metal. `tbc`, all five:
+  metal at 190-230 down to the ring from the north, clean shot pink; row 7544 plain ground right across in both metal shots,
+  no edge lines at the track's x, clean shot green over red; the lower piece starts at about y 7554. `tbt`: 12-14 px of bare
+  ground north of each top pad's ring (at s5-s7 the metal that begins at about y 5700 is `cdp1_s3_mfloat`, a separate
+  piece); s4 starts at (9332,5869) (ground, line 5826's open poly, ground, y 5806-5848); a bright sliver on both sides of each
+  through pad's ring. No arm at any pad, no slice that differs; `tools/busl_mdrawn.py` on nine rows y 5712-6070 and on y 7490
+  and 7544, x 8860-10760: no undrawn metal. The notes' `rdp3_r6.py` figures came out again.
+- Could not check: the clean shot is protected through `tc`'s gap, so that reading rests on the two metal shots and chip 2's
+  stripped shot; "on nothing" for the cell's pieces depends on their south ends (run 3, piece `r70`), not re-read; channel 1
+  was checked for undrawn metal only along those cuts; `acid1` was not used.
+
+Round 15 (at 864c1d7a): no findings.
+
 ## Correction from the coordinating session (2026-11-15)
 
 Channel 3 (y 7830-8030) was read in the clean shot from x 7950 to x 11040 while following
