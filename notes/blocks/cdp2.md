@@ -52,7 +52,10 @@ State at the end of run 6, 2027-01-01 (159 transistors, 123 nets in `trace/cdp2.
 - **Re-read item R11 is done for this file, and for `trace/eof.txt`'s two contacts in this region** (run 6, 2027-01-01):
   the 25 contacts that two metal items reach (five cases) and `eof`'s pads (8726,6176), (8727,6717) are each read at
   their place; every second metal is on its pad, as drawn. The VSS land of `cdp2_cmp` is drawn 18 px wider (an outline).
-  With it the first place of R101: the bus lines run through the pads at y 7789 and on south, all seven.
+- **Re-read item R101 is done for this file** (run 6): the bus lines run through their pads at y 7789 and on south, all
+  seven; track b arrives at its pad at the top of row C from the north and ends there (s3..s7), and runs through or ends
+  at each of its pads in channel 1 as drawn; q's metal ends on its pad in row A, with open poly between it and the cell's
+  piece of track c. All as run 3 drew them.
 - What it does (believed; the equations are the extraction's, the reading of `cdp2_w7128` is not traced):
   `cdp2_w7272` is high while RA >= R10; `cdp2_w7128`, the line of the undrawn comparator of R11 in `cdp1`'s rows D
   and E, is high while RA <= R11; `cdp2_w7092` = their NAND is latched by `ral_stb` (the RA latches' strobe), and
@@ -875,6 +878,62 @@ south. This is also the first of the three places re-read item R101 names in thi
 - View `e_line_s3.png` (3.3x, three shots, every trace outlined): the clean shot's protected stripe x 8843-8868 runs
   unbroken from the pad to y 8040.
 
+#### Run 6, second batch: re-read item R101, the other pads on track b, on q's metal and on track c
+
+R101 asks of each pad on a line that run 3 said runs through it or onto it: is there a short gap between the pad's ring
+and the metal, which a count of dark pixels reads as the ring (trap 11, last paragraph)? It names three places in this
+file; the bus lines at y 7789 are piece `bus` above. The test is `tools/rdp3_r6.py pad X Y N|S --line XW XE --padl PW PE`
+(row by row from the hole outward: the line's own pair of edge lines, the pad's, or the body's brightness; a gap is six
+rows or more with none of them in both metal shots), with the colour down the centre line where that test cannot decide.
+Three pieces, all re-reads. **Everything is as run 3 drew it.** Outputs and views in `cache/scratch/cdp2/` (not in git).
+
+**Piece `tbc`: track b at its pad at the top of row C** ((9334,7517) and its copies at dx -391, 390, 781, 1171; cell
+`cdp2_lat_ctop`). The track arrives from the north and ends on the pad.
+
+- The lines: x 9324 and 9346 on the plain row 7480, x 9320 and 9348 on the pad's row 7517 (`tools/t.sh cdp2 px.py row
+  7480 9316 9356 2 metal,metal1,acid1b`, `row 7517 9310 9360 ...`).
+- `.venv/bin/python tools/rdp3_r6.py pad 9334 7517 N --line 9324 9346 --padl 9320 9348 --reach 50 --dx "-391 0 390 781
+  1171"`: the pad's or the line's pair on every row at all five slices in both metal shots (rows without: 0-3), none of
+  them in the clean shot. **It arrives.**
+- The same with `S`: 15-20 rows running with neither pair nor body in both metal shots at all five, from about 19 rows
+  south of the hole (y 7536-7553), before the pair of the cell's piece begins. **It ends on the pad**: run 3's reading
+  (bare ground there by colour, 133-143/113-126/69-74 in chip 2) by a second method.
+- View `tbc_s4.png` (4.4x, both metal shots and the clean shot, every trace outlined): khaki open ground y 7535-7548
+  between the ring and the square top of the cell's piece.
+
+**Piece `tbt`: track b's other pads, in channel 1** (the contact on each slice's poly line and the top contact at y 5740).
+`rdp3_r6.py pad X Y N|S --line X-9 X+13 --padl X-14 X+15 --reach 40`, rows without pair or body in chip 2 / chip 1:
+
+| Pad | North | South | Drawn |
+|---|---|---|---|
+| s4, (9332,5869) | 31 / 26 | 0 / 1 | the track starts at this contact |
+| s5, (9725,5916) | 1 / 1 | 0 / 4 | through |
+| s6, (10113,5958) | 0 / 0 | 1 / 2 | through |
+| s7, (10502,6000) | 2 / 0 | 0 / 1 | through (piece `a` above) |
+| tops (9725,5740), (10113,5740), (10502,5740) | 31 / 29, 25 / 36, 31 / 33 | 1 / 0, 0 / 0, 2 / 2 | the track ends on each |
+| s3's metal x 8900: (8900,5825) (`--line 8891 8909 --padl 8886 8914`) | 3 / 3 | 4 / 1 | through |
+| s3's top (8900,5739) | 28 / 31 | 5 / 3 | ends |
+
+Each as drawn.
+
+**Piece `tc`: q's metal on its pad (9508,6044) in row A, and the cell's piece of track c south of it** (s3..s7, dx -390, 0,
+390, 780, 1170; `cdp2_lat_top`'s `M 9509,5730 y6070`, `cdp2_lat`'s `M 9509,6084 y6338`). Two metals, as drawn: q's arrives
+from the north and ends on the pad; the cell's piece begins 20 px south of the ring and is on nothing.
+
+- The lines: x 9497 and 9519 on row 5980, the pad's x 9494 and 9523 on row 6044.
+- `.venv/bin/python tools/rdp3_r6.py pad 9508 6044 N --line 9497 9519 --padl 9494 9523 --reach 50 --dx "-390 0 390 780
+  1170"`: a pair on every row but one at most, all five. It arrives.
+- `S`: here the test does not decide: 4-12 rows without pair or body in chip 2 and 7-18 in chip 1, but one line is found on
+  most of them (the output poly strip under the place, x 9502-9520, has its own edges within the window). What decides
+  is the colour: `tools/t.sh cdp2 px.py col 9509 6056 6092 2 metal,metal1,acid1b` and `col 10289 ...` (s4, s6): the ring to
+  y 6064; **y 6066-6074 orange in both metal shots** (chip 2 166/122/51 and 161/100/40, chip 1 125-147/81-87/33-50: open
+  poly, green under 0.75 of red and blue under 60, where metal is yellow, trap 16); a dark line y 6076-6082, the north
+  edge of the cell's piece; metal from y 6084-6086. The clean shot is salmon all the way and says nothing (8 px of open
+  poly lie inside the two metals' margins).
+- View `tc_s4.png` (4.4x).
+- Row C's copies of the cell's piece (`cdp2_c_s#_mfloat`, piece `r70`) have no pad at their north end and were not read
+  again here.
+
 ## Ports
 
 | Name | Layer | Where it crosses | Direction | What |
@@ -985,9 +1044,8 @@ Run of 2026-11-20:
   drawn from a 1.4x view; they belong to the wires into `cdp1`'s rows D and E and are to be read with them.
 - Re-read items that still name this file: R54, R55 (piece `ga`'s through line and the knot), R68 (the slices west of x
   8244), R74 (channel 1's poly lines under the rails), R90 and R96 (two `?B`: the tie of `cdp2_b_hl`'s load at
-  (8688-8716, 7352-7376) and the output box of piece `ga` at (7972-8002, 7072-7100)), R12, R66, R71, R73, R81, and R101 (left of
-  it here: track b north of its pad at the top of row C, (9334,7517) and its four copies, and track c; the bus lines at
-  y 7789 are done, run 6). **R11 is done** (run 6, with `eof`'s two contacts in this region). R6 is done
+  (8688-8716, 7352-7376) and the output box of piece `ga` at (7972-8002, 7072-7100)), R12, R66, R71, R73, R81. **R11 and R101 are done for this file** (run 6; R11 with `eof`'s
+  two contacts in this region). R6 is done
   (run 3) and **R22 is done for the whole file** (runs 4 and 5). Not read by R22, sizes only: the comparator's and the left
   logic's loads; the hold devices (`?D`, R12); the north edge of the land under the two pull-downs of net y in `cdp2_cmp`
   (drawn y 7322-7324, the lines across the two gates stand at y 7329-7331: 41 and 43 drawn, 37 and 40 between the lines).
