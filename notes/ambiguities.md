@@ -2187,3 +2187,18 @@ No copy of the units' output box free of metal has been compared: none stands in
 more evidence for no contact (the block's Ambiguity 361). Would settle it in the photographs: such a copy (`tools/findcell.py`), or another die.
 
 **Settle by: simulate.** With the short, DISPTMG's skew of one character (R8 bits 5,4 = 0,1) and the logic on `bc2_p15520` would misbehave, which a program can see.
+
+## AMB-083: two darker stripes across the hold device's channel band in the latch on R0's match, (13832-13854, 15990-16008) (2026-12-30)
+
+From `bd1` run 8 (Matt Godbolt's checkout; `notes/blocks/bd1.md`, "Run 8", Ambiguity 1, which has the numbers; review round 7). Under the ground rail chip 1's clean shot has two stripes about 6 px wide down the
+band, at x 13832-13838 and x 13850-13854 (125/92/50 and 132/102/63 in a band of 196-240 red); chip 1's fringed stripped shot has a yellow-green patch at x 13840-13850, and chip 2's stripped shot is near neutral
+there. Neither metal shot has a ring, and the strip's two edge lines run unbroken across. The strip is the hold device of AMB-068, drawn `?D 13780,15990:13886,16010`.
+
+- **A (adopted)**: the strip is whole and the stripes are something in the photographs only.
+- **B**: a contact from the rail onto the plate. No connection changes: the plate is on `vss` already through (13870,15900). A contact over a channel, with no ring in the metal.
+- **C**: the strip is two diffusions with 16 px between them. Then there is no hold device, and the latch on R0's match does not hold while `ck_out` is low.
+
+The reviewer read neither a contact nor a break.
+
+**Settle by: new evidence.** B changes nothing, and C is AMB-068's question (is there a device that holds `h_eq_r0_q`): a stripped shot of another die would show the strip. `bd1` run 8 proposed the simulation or a better photograph; the handoff pass
+of 2027-01-01 keeps the label AMB-068 has, whose reason applies here too: at the chip's clock rate no program sees whether the latch holds.

@@ -7683,3 +7683,27 @@ four stretches of AMB-065 among it; no handoff says that a connection changed.
 
 2,580 nets, 5,421 transistors, 0 errors, 0 warnings; 1,501 of 1,648 equations firm, 46 INPUT?, 101 DEPENDS; 355 uncertain items; 0 names outside the glossary, no former names left. `out/` is rebuilt but for the floor plan, which the
 refresh redrew after its rename and whose inputs have not changed since. Coverage: 0.2 % untraced and in no Queue row.
+
+## 2027-01-01 14:08 UTC  Handoffs applied: lc3, bd1, pads, clock, tla, busc, cdp2, larr; R21, R23 and R105 done, AMB-083 new
+
+Run by Tom Seddon's session on Claude Opus 5.6, under the lock `handoffs`; it traced and reviewed none of it. Eight handoffs, one a package, all from Matt Godbolt's session of 2026-12-30 (Claude Fable 5.2), none sent by mistake: `lc3` run 5, `bd1` run 8,
+`pads` run 5, `clock` run 7, `tla` run 17, `busc` run 4, `cdp2` run 5, `larr` run 13. All are re-reads.
+
+**The circuit has not changed.** Against the last pass (126e9d18) `tools/sameconn.py` says: connections identical. Newly firm, by `bd1` run 8: the latches on R4's and R0-half's matches (`bd1_n1`, `bd1_n2`, `h_eq_r0half_q`), `eof_w15955`, and the eight comparator equations
+that take `hc2`; `eof_w16432` is INPUT? now (was DEPENDS), by comparator D's exit (AMB-080). Sizes put right: the series pair of `cdp2_cmp` under `ne` and `p1` (48 wide is 64, ten transistors), `ingrp`'s four pull-downs (45/25 is 95/25, 39/25 is 61/25, twelve transistors),
+`busc`'s load (59/37 is 68/38).
+
+**Lists.** Done: R21 (`busc` was the last), R23 (`larr`'s left column), R105. Narrowed: R11 (`lc3` with `eof`'s two contacts, `busc`), R12 (`bd1` with `eof`'s three), R19 (`inrow`, `clock`; left `regs`), R20 (`tla`), R22 (`cdp2`, `inrow`), R72 (`busc`; left `bust`), R96, R97 (`bd1`). R94 has `lc3`'s
+lead. AMB-083 is new: two stripes across the hold device's band in the latch on R0's match. `notes/operation.md`: the counts, the row of `hc2` gone from the INPUT? table, the two latches firm in the Comparators table, and the Re-read range (it said R105, R106 exists since the last pass). `notes/signals.md`:
+the same latches' aliases run through ties that are firm now.
+
+**Added or decided by this pass, not a tracer's finding:** AMB-083's label is **new evidence**, where `bd1` run 8 proposed the simulation or a better photograph: its one reading that matters is AMB-068's question, whose label says why no program sees it. `larr` run 13's two proposals for `wl_ckgen` (two U gates about 20 and
+14 px wider, band Gq's end; nets unchanged) went to R22 as `wl`, since this pass edits no trace file. R22's Block column names prefixes now (`pads` for `inrow`'s bar, `dbus`, `sel`, `ras`), so that `tools/nextwork.py` connects them with a waiting handoff.
+
+**Not taken up:** nothing. **For the owner:** `tools/nextwork.py` does not know that `inrow` is `pads`' file (`clock` run 7; avoided in R22 by the prefix); `tools/clock_r21.py gaps --block` leaves out cell copies though its docstring says otherwise (`busc` run 4); `tools/findcell.py` on the layer `acid` ran over ten minutes on a
+4,400 x 8,000 px region (`tla` run 17); `costs/Claude.json` is folded into `costs/Matt_Godbolt.json` by a script that is not in the repository (`cache/scratch/coord/costs_cloud.py`); from the last pass, whether T10 goes back to `?` (R106) and whether R28 is worth going on with.
+
+**Checked here** in the photographs (chip 2's metal and stripped shots, trace over them): one slice of `cdp2_cmp` (the column's edges are at x 9472 and x 9541 as redrawn), both load ties of the latch on R4's match in `bd1` (the upper box's ring goes on inside the strip, the lower box lies against it), and the master of `wl_ckgen` at the
+upper U gate (the closed box east of the rail is there; `tools/wl_edges.py col 11503` and `row 8489` give `larr`'s lines again). **Not looked at**: everything else, `ingrp`'s pull-downs and the second latch of `bd1` among it; no handoff says that a connection changed.
+
+2,580 nets, 5,421 transistors, 0 errors, 0 warnings; 1,513 of 1,648 equations firm, 38 INPUT?, 97 DEPENDS; 328 uncertain items; 0 names outside the glossary, no former names left. `out/` is rebuilt but for the floor plan, whose inputs have not changed. Coverage: 0.2 % untraced and in no Queue row.
