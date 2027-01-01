@@ -7,8 +7,8 @@ merged, or by `tools/claim.py release` if it is abandoned.
 |---|---|
 | Who | tom-seddon |
 | Claimed | 2027-01-01 22:09 +0000 |
-| Updated | 2027-01-01 22:51 +0000 |
+| Updated | 2027-01-01 23:13 +0000 |
 | Region | 7600-10850 x 5700-8450; 8330-10850 x 4757-5700 |
-| What | R101: the pads of cdp2's track b, q metal and track c (after R11, merged 74835e15) |
+| What | R12, R90, R96: the seven ? items of trace/cdp2.txt (the load tie of cdp2_b_hl, piece ga's two ?B and ?M, two ?M on x 8336, the latch cell's ?D) |
 | Branch | cdp2 |
 | Status | tracing (part merged aacb34c at 2027-01-01 23:11 +0000) |
