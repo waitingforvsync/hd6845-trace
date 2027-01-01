@@ -37,8 +37,9 @@
   edge lines (3-14 px) and two added (the two latch columns' wider lower parts), the M rail's piece y 17312-17560
   redrawn, the other four rails as drawn. No connection changed. Sizes, second and fourth latch: gates A' 70/21 and
   B' 70/19 (were 70/18, 70/16), gate C' 53/21 and 51/21 (were 45/14) ("Run 14").
-- Uncertain items left in the region: none in `trace/bc4.txt` or `trace/eof.txt`; in `bc2`'s file,
-  `?D 9245,16922:9262,16942` (the tab of T14 onto the capacitor `cap16b`: read in run 11 as joined, not edited).
+- Uncertain items left in the region: **T10**, the fourth latch's lower load tie (`?B 9772,16847:9802,16879`, `?D 9770,16857:9795,16869` in
+  `trace/eof.txt`), back to `?` since 2027-01-01 by the owner's decision (R106): `eof_w16920` and `bc4_m17062` are DEPENDS by it, whatever
+  the run sections below say. None in `trace/bc4.txt`; T14's tab onto `cap16b` is firm since `bc2` run 18.
 - This file had no Status until run 6; its first line said "Nothing of this region's logic is traced yet", which had
   been out of date since `eof` run 109.
 
@@ -2190,4 +2191,11 @@ Round 15 (at 05a1a85d): no findings that change a connection.
 - Not done, item 1: the four `?M` of `bc2_e15343` and the tab are read and firm; `eof_w17427` is FIRM. The M rail's east edge and `eof`'s
   `D 10490,16266:10618,16332` are still open (R102).
 - "Run 7", **T10**: questioned, not changed (re-read item R106). Its diffusion entry has one flank, and `bc2` run 18 kept its twin at (9787,16257) `?` on the
-  same reading. Whether T10 goes back to `?` waits for the owner.
+  same reading. Whether T10 goes back to `?` waits for the owner. (Decided: the section of 2027-01-01 below.)
+
+## T10 back to `?` (coordinator, 2027-01-01, the owner's decision; re-read item R106)
+
+`trace/eof.txt`: the box `B 9772,16847:9802,16879` and its ground `D 9770,16857:9795,16869` are `?` now, as at the twin (9787,16257) 608 px north, which `bc2` run 18
+kept so on the same reading: the diffusion entry has one flank only. The tab `P 9780,16837:9796,16869` and the block stay firm. Nothing was re-read and no shape moved.
+**Assumption: tied** (a depletion load's plate is on its own node). `tools/sameconn.py`: connections identical; `tools/unsure.py --equations`: `eof_w16920` and
+`bc4_m17062` go from FIRM to DEPENDS, no other equation changes (1,511 firm, 99 DEPENDS, 330 uncertain items).

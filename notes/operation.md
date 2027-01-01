@@ -10,7 +10,7 @@ Every statement carries one of three marks.
 
 | Mark | Meaning |
 |---|---|
-| **Firm** | The extracted netlist says it, and still says it when every item marked uncertain (`?`) is deleted from the trace: the gate, and the wire that brings each of its inputs from that input's driver. `tools/unsure.py --equations NAME` prints this for any equation: 1,513 of the 1,648 extracted equations are firm (2026-12-30, since `bd1` run 8 read the latches on R4's and R0-half's matches and `hc2`'s poly; 1,501 before it, since `bc2` run 18 and `tc1` run 13, 2026-12-28; 1,496 before them, since `bc3` runs 4-8, 2026-12-27, read the load ties of the DISPTMG latches, inverters and NORs in the bottom-centre logic and the exit boxes of the two select drivers `eof_ga`, `eof_gb`; 1,479 before them, since `bc1` runs 5-7 read those of the west gate column and of column B, `bc4` run 11 the box on `eof_w17000`'s input; 1,467 before those, since `bc4` runs 6-10, 2026-12-26; 1,454 before those, since `sel` run 3, 2026-12-23; 1,442 after `r9c` run 2; counted this way since that day: the wires were not looked at before). |
+| **Firm** | The extracted netlist says it, and still says it when every item marked uncertain (`?`) is deleted from the trace: the gate, and the wire that brings each of its inputs from that input's driver. `tools/unsure.py --equations NAME` prints this for any equation: 1,511 of the 1,648 extracted equations are firm (2027-01-01, the fourth latch of the cursor's chain being marked again: R106; 1,513 on 2026-12-30, since `bd1` run 8 read the latches on R4's and R0-half's matches and `hc2`'s poly; 1,501 before it, since `bc2` run 18 and `tc1` run 13, 2026-12-28; 1,496 before them, since `bc3` runs 4-8, 2026-12-27, read the load ties of the DISPTMG latches, inverters and NORs in the bottom-centre logic and the exit boxes of the two select drivers `eof_ga`, `eof_gb`; 1,479 before them, since `bc1` runs 5-7 read those of the west gate column and of column B, `bc4` run 11 the box on `eof_w17000`'s input; 1,467 before those, since `bc4` runs 6-10, 2026-12-26; 1,454 before those, since `sel` run 3, 2026-12-23; 1,442 after `r9c` run 2; counted this way since that day: the wires were not looked at before). |
 | **Marked** | Extracted, but it depends on at least one uncertain item or on a join that is believed and not drawn. The assumption is named. |
 | **Open** | Not traced. Nothing is claimed. |
 
@@ -377,7 +377,7 @@ which is the data of the third latch of this build (x 9636-9940, y 15950-16470, 
 while `ck_out` is low). So the three latches are a chain on `bc2_w15739`: open on `ck_out` low, high, low (by the
 equations, not simulated).
 Since "Run 114": a fourth latch of the build lies under the E rail south of the third (x 9641-9982,
-y 16508-17067), open while `ck_out` is high and cleared by `lc2_w8907` (firm since `bc4` run 7, 2026-12-26); its upper node is `bc4_m17062`, the input
+y 16508-17067), open while `ck_out` is high and cleared by `lc2_w8907` (marked by its lower load tie, as the third is: R106; called firm from `bc4` run 7, 2026-12-26, to 2027-01-01); its upper node is `bc4_m17062`, the input
 of `bc4`'s east NOR (`bc4_e17127` = NOR(`bc4_m17062`, `bc2_e15690`), firm since `bc4` run 9), as the second latch's `bc4_m17040` is of the
 west one. Its data `eof_w16518` = NOT `eof_w16477` ("Run 115": an inverter of the third latch's upper node, firm
 since `bc4` run 8), so the four latches are two master-slave pairs in series (by the equations, not simulated).
@@ -392,7 +392,7 @@ the M rail, a thin metal west, a wide poly under the bottom band, a thin metal w
 the cell's input poly; no uncertain item on the wire). So the CUDISP pin, the inverse of `cudisp_drv_in`
 (`pads_out`: `cudisp_pu` = NOT `cudisp_drv_in`, firm), is high while the chosen one of `bc2_w15739`, its copy
 one master-slave pair later and its copy two pairs later is high, and stays low while R8's bits 7,6 are 1,1
-(by the equations, not simulated; the three NORs, the NOR they meet at and the first, second and fourth latch are firm, marked is the third latch by its lower load tie): the datasheet's cursor skew. That makes `bc2_w15739`
+(by the equations, not simulated; the three NORs, the NOR they meet at and the first and second latch are firm, marked are the third and the fourth, each by its lower load tie: R106): the datasheet's cursor skew. That makes `bc2_w15739`
 the cursor signal before the skew (an assumption from the datasheet). Its six inputs (`notes/blocks/eof.md`, "Run
 122"): `bc2_w15042` and `bc2_w15216` (two NORs of `bc2` on R10's blink bits: `r10_b6_q` is bit 6,
 and `r10_b5_q`, behind `lc2_w9079` and `lc2_w9125`, is bit 5; firm wires, `cdp2`'s piece `r10`, 2026-12-17), the bus lines `cur_eq_q_n` (**the cursor match, active low**:
@@ -540,7 +540,7 @@ So that silence is not read as knowledge:
   two wires to the fourteen rows of the left array, seven rows each (`eof` runs 37 and 38); in each row it gates one transistor between two nodes of the array's east column (`eof` run 39), one of which is the common end of two more pass transistors, from the row's diffusion line and from its south band (`eof` run 40), chosen by `rcs_mv` (`eof_ga` = NOT `rcs_mv`, `eof_gb` = NOT `eof_ga`: `eof` run 42, firm since `bc3` run 6, 2026-12-27): the start address, R13's bit (rows s0-s7) or R12's (s8-s13), while `rcs_mv` is low, the row's compared line while it is high (`eof` run 43, firm joins); the other node is the input of the row's reload latch (`larr`, 2026-12-17, firm).
   **CUDISP's last steps are traced** (`eof` runs 108-119, 2026-12-06/07; the paragraph on `bc2_w15739`'s latches): from the
   six-input NOR `bc2_w15739` through two master-slave latch pairs and three NORs on R8's bits 7,6 to `cudisp_drv_in` and the
-  pin (marked by the load ties of the first and third latch and `bc2_e15343`'s thin metal; the rest firm since `bc4` runs 6-11, 2026-12-26). Open there is what `bc2_w15739`'s six inputs stand for.
+  pin (marked by the lower load ties of the third and fourth latch, R106; the rest firm since `bc4` runs 6-11, 2026-12-26, and `bc2` run 18, 2026-12-28). Open there is what `bc2_w15739`'s six inputs stand for.
 - The end-of-frame sequence (R4, then R5 extra lines, then restart) and the interlace
   odd/even logic. What is traced towards it (the `eof` lead group, 2026-11-19): R4's match reaches
   a transparent latch gated by `rst_lat` (complete since `eof`'s piece `r4lat`: open while `rst_lat` is

@@ -7707,3 +7707,14 @@ the same latches' aliases run through ties that are firm now.
 upper U gate (the closed box east of the rail is there; `tools/wl_edges.py col 11503` and `row 8489` give `larr`'s lines again). **Not looked at**: everything else, `ingrp`'s pull-downs and the second latch of `bd1` among it; no handoff says that a connection changed.
 
 2,580 nets, 5,421 transistors, 0 errors, 0 warnings; 1,513 of 1,648 equations firm, 38 INPUT?, 97 DEPENDS; 328 uncertain items; 0 names outside the glossary, no former names left. `out/` is rebuilt but for the floor plan, whose inputs have not changed. Coverage: 0.2 % untraced and in no Queue row.
+
+## 2027-01-01 15:00 UTC  T10 of `bc4` back to `?` (R106)
+
+The owner's decision, asked for by the handoff pass above; done by the same session (Claude Opus 5.6) under the claim `bc4`. In `trace/eof.txt` the box and the ground of the fourth latch's lower load tie, (9787,16863), are `?` again, as at its twin (9787,16257).
+Only the marks changed: nothing was re-read, no shape moved, connections identical. `eof_w16920` and `bc4_m17062` are DEPENDS now; no other equation changes. Changed with it: `notes/operation.md` (the cursor's chain; one sentence there still called the first latch and
+`bc2_e15343` marked, which `bc2` run 18 made firm), the glossary, `bc4`'s notes, R12 and R106. R106 is left for `tl3`'s latches A and B, whose ties are firm on the same reading.
+
+**Added by this session, not a tracer's finding:** four more ties to R106: `bc3`'s l17 and l18 and `bd1`'s two lower ties (on R4's and R0-half's matches), which the runs 8 of those packages made firm against A, B and T10's own latch (`lat4`), with one flank as well. None was changed: the decision was about T10.
+Settled since the entry above: `costs_cloud.py` is in the repository, and `tools/nextwork.py` knows a block named in a waiting handoff (Matt Godbolt, main of today).
+
+2,580 nets, 5,421 transistors, 0 errors, 0 warnings; 1,511 of 1,648 equations firm, 38 INPUT?, 99 DEPENDS; 330 uncertain items. `out/` rebuilt but for the floor plan.

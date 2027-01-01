@@ -8229,7 +8229,8 @@ P 9710,16947:9732,16999                # the pad's poly south
 P 9710,16980:9787,16999                # its foot east: the gate
 D 9692,16853:9768,16879                # the strip under the plate, onto the VCC land
 P 9697,16825:9754,16895                # the plate (gate C's poly)
-# The lower load's tie, read at its own place (bc4 run 7; tl1_ub's tie mirrored, in the open). Firm: as tl3's two copies in
+# The lower load's tie, read at its own place (bc4 run 7; tl1_ub's tie mirrored, in the open). Box and ground are `?` again
+# since 2027-01-01 (the owner's decision, R106): one flank only, as at the twin (9787,16257). Read as tl3's two copies in
 # the open, column for column in four shots (tools/bc4_cmp.py metal,metal1,acid,acid1b r 2660 2722 2 4592 4654 2, the same
 # three --at): bar y 16825-16841, one band y 16845-16853, centre x 9780-9794, y 16857-16867, one band x 9771-9779 to the
 # strip (x 9758-9768). South of the box the block's own east edge line is at x 9782-9784 (y 16881-16893, both metal shots;
@@ -8237,8 +8238,8 @@ P 9697,16825:9754,16895                # the plate (gate C's poly)
 # The tab was drawn 26 px wide from x 9772: it is x 9780-9796, with a corner at its south-east end (orange in three shots).
 P 9780,16837:9796,16869                # tab of the row south into the box
 P 9791,16865:9803,16878                # the tab's south-east corner (104/65/45, 80/50/23, 75/61/35 at (9800,16872)); joins nothing
-D 9770,16857:9795,16869                # the box's ground, west into the block
-B 9772,16847:9802,16879                # tie (buried contact) on the block's tip, to its ring
+?D 9770,16857:9795,16869               # the box's ground, west into the block: an ASSUMPTION (R106)
+?B 9772,16847:9802,16879               # tie (buried contact) on the block's tip, to its ring; uncertain with it
 D 9766,16855:9780,16879                # the block's tip under the box
 D 9889,16833:9919,16893                # the east strip under the thin metal x 9899
 D 9894,16887:9904,16927                # its foot
