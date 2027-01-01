@@ -23,7 +23,7 @@ the most significant of the five compared bits, s7 the least.**
 
 ## Status
 
-State at the end of run 5, 2026-12-30 (159 transistors, 123 nets in `trace/cdp2.txt`; extracts clean).
+State at the end of run 6, 2027-01-01 (159 transistors, 123 nets in `trace/cdp2.txt`; extracts clean).
 
 - **Traced, nothing open in them**: row A (R11, five latch bits s3..s7), row C (R10, seven latch bits s1..s7),
   channel 1 (x 8480-10850), the chain output's line of channel 2, the supply rails.
@@ -49,6 +49,10 @@ State at the end of run 5, 2026-12-30 (159 transistors, 123 nets in `trace/cdp2.
   gate band against its edge lines. **One size changed: the comparator's series pair under gates `ne` and `p1` is 64
   wide, not 48** (ten transistors; the column had been drawn between the margin lines of two metals in the clean shot).
   Everything else lies on its lines as drawn (within 7 px). No connection changed.
+- **Re-read item R11 is done for this file, and for `trace/eof.txt`'s two contacts in this region** (run 6, 2027-01-01):
+  the 25 contacts that two metal items reach (five cases) and `eof`'s pads (8726,6176), (8727,6717) are each read at
+  their place; every second metal is on its pad, as drawn. The VSS land of `cdp2_cmp` is drawn 18 px wider (an outline).
+  With it the first place of R101: the bus lines run through the pads at y 7789 and on south, all seven.
 - What it does (believed; the equations are the extraction's, the reading of `cdp2_w7128` is not traced):
   `cdp2_w7272` is high while RA >= R10; `cdp2_w7128`, the line of the undrawn comparator of R11 in `cdp1`'s rows D
   and E, is high while RA <= R11; `cdp2_w7092` = their NAND is latched by `ral_stb` (the RA latches' strobe), and
@@ -779,6 +783,98 @@ from y 7329; the same in all five slices (`col 9163`, `9943`, `10333`, `10723 72
 | pull-down of node n, gate `tc2_r5589` (103/20) | `row 5489 8370 8520` | x 8390-8393 and x 8493-8495 | x 8394-8497 |
 | the output inverter's pull-down (194/21), a row, a column and a row | `row 5584 8440 8580` (east end of the upper row), `row 5659 8380 8500` (west end of the lower) | x 8520-8522; x 8397-8400 | x 8520; x 8401 |
 
+### Run 6 (2027-01-01): re-read item R11, the contacts that two metal items reach
+
+R11 asks of every contact that one metal item covers and another only grazes (`tools/padjoin.py`): is the second metal on
+the pad, or does it pass it or end short of it (trap 16)? `.venv/bin/python tools/padjoin.py --file cdp2` lists 25 such
+contacts, five distinct cases (the rest are copies of the cells); `--file eof` lists two in this region. Five pieces, all
+re-reads. **Every connection is as drawn**; one outline moved (geometry only). Views in `cache/scratch/cdp2/` (not in git).
+
+**Piece `e1`: `eof`'s thin metal x 8727 between its pads (8726,6176) and (8727,6717)** (`trace/eof.txt`, piece `h0in`;
+`tc2_sr_q` on its way east). The metal arrives at each pad and ends there; nothing else is on either pad.
+
+- `.venv/bin/python tools/bc2_r11.py 8726,6176 8727,6717 --clean`. Upper pad: from the south the ring only (22 px in chip
+  2, 17 in chip 1) and then the metal's body, the clean shot protected for 52 px up to the hole; nothing from the north; to
+  the west 34 px with 8-10 px of open poly (the row that arrives: 154/116/53, 147/79/41) before `cdp2`'s thin metal x 8684;
+  to the east bare ground (156/133/77) before the rail. Lower pad: from the north the ring (17, 21 px) then the body, clean
+  protected for 56 px; nothing from the south or west; to the east 15-16 px of open poly (the row that leaves) before the
+  VSS rail x 8771.
+- `tools/t.sh cdp2 follow.py 8727 6450 N --gap 16` ends at (8727,6170), `S` at (8727,6720): on the two pads (test (a)).
+- `.venv/bin/python tools/tl5_tracks.py v 8727 6150 6745`: between the pads only bars of 8-13 px (the edges of the nine
+  rows it crosses), and the clean shot has a hole only at y 6175 and y 6716.
+- Views `p1_top.png`, `p1_bot.png` (4.6-4.8x; both metal shots, clean shot).
+
+**Piece `a`: s7's track b through the pad (10502,6000)** (two items, `M 10506,5730 y5990` and `M 10506,5985 y6080`, meet
+10 px north of the contact). One metal through the pad.
+
+- `.venv/bin/python tools/bc2_r11.py 10502,6000 10113,5958 --clean --len 70` (the second is s6's pad, the control): north
+  19-20 px then metal, south 15-21 px then metal for 27 and 48 px; the control 19 and 16-18 px.
+- The clean shot's north arm leaves its protected colour for 6 px at y 5968-5974. `tools/t.sh cdp2 px.py col 10506 5960
+  5984 2 metal,metal1,acid1b` against `col 9726 5960 5984 ...` (s5's track b on the same rows, no pad near): the same dark
+  line at y 5966-5972 in both metal shots at both slices (s7 93/69/40 and 64/58/31; s5 56/60/19 and 84/51/36), metal's
+  yellow again at y 5974-5976 (188/190/104, 207/175/82) before the ring. It is the south edge of the poly row y 5956 under
+  the metal, 7 px: too narrow for a gap, and there at a slice where the metal certainly runs on.
+- View `a_pad.png` (4.2x).
+
+**Piece `vss`: the comparator cell's two VSS lands** (`cdp2_cmp`, five copies here and five in `cdp1`'s rows D and E).
+
+- **The tab over the left contact is the rail's own** (`C 9537,7030` under `M 9520,7012:9562,7050`, `C 9570,7030` under
+  the rail x 9551-9597). `.venv/bin/python tools/lc3_r11.py row 7030 9495 9610 7000 9495 9610 5252 9495 9612 5252 10665
+  10775 7030 10665 10775`: on row 7030 the left hole's bright centre x 9532-9544, a ring of 6 px, 5 px between the two
+  rings (x 9554-9558: chip 1 213/178/119, metal; chip 2 159/131/71), a ring, the right hole's centre x 9567-9580; the clean
+  shot stays protected from one hole to the other (x 9547-9560). On row 7000, above the tab, the rail's west edge line is
+  at x 9542-9548 with bare ground west of it. `tools/t.sh cdp2 textmap.py 9510 6996 9610 7066 2`: chip 2 is full bright
+  between the rings on y 7016-7020. Two rings and 5 px of metal leave no room for two edge lines and ground. The copy in
+  `cdp1`'s rows (row 5252) and the two east end copies (x 10707 / 10740, where the rail is `cdp1`'s x 10712-10764) read
+  the same. Views `b_tab.png` (4.6x, four shots), `b_end.png` (3.5x).
+- Both contacts are on one land, so the tab decides nothing in the circuit.
+- **The land is 18 px wider than drawn, to the west** (geometry only). `.venv/bin/python tools/lc3_r11.py row 7018 9480
+  9530 7042 9480 9530 7058 9480 9530`: its west outline is x 9499-9506 in both metal shots and the clean shot on rows
+  7018 and 7042, with plain ground inside (x 9507-9521: chip 2 151/121/83; clean 142/89/78, not the green of field) and
+  field west of it (clean 69/100/69 on x 9489-9496, between the outline and the poly block that ends at x 9490); on row
+  7058 there is no outline (the VSS strip joins there). The same line at x 9497-9505 on row 5252 and at the east end copy
+  (x 10668-10675 = 9498-9505 in the master). `D 9523,7008:9605,7066` is now `D 9505,...`. The 9523 drawn was the west side
+  of the tab's ring.
+- **The rail is one metal where its two drawn pieces meet** (`C 9185,7430`; `M 9184,6345 y7430`, `M 9184,7425 y7830`).
+  `.venv/bin/python tools/lc3_r11.py col 9166 7385 7475 9185 7385 7475 9203 7385 7475`: on the east flank (x 9203) metal
+  without a break on y 7413-7457 in chip 2 and y 7411-7468 in chip 1; the west flank (x 9166) is dark for 27 px, the height of the
+  contact: its ring's west side. The other five rails on their east flanks (`lc3_r11.py col 8813
+  7400 7465 9593 ... 9983 ... 10373 ... 10763 ...`): chip 1 metal on every row below the land's north edge.
+- 40 px south, a dark line crosses the rail at y 7470-7477 in both metal shots, and the clean shot is greenish for 6 px
+  there (136/144/87): the south edge of the land under the rail (tan north of it, the pink of field under metal south of
+  it), with the metal's body on both sides (`lc3_r11.py col 9166 7455 7560 9203 7455 7560`). Not a break.
+
+**Piece `hl`: the pad (8933,4797) and the thin metal south from it** (`M 8933,4780 y4813 w=34`, `M 8944,4790 y5135 w=18`).
+The metal is on the pad. Between the pad's ring and the metal's plain body lie 32 px (y 4814-4848) over the load's tie
+box (`B 8940,4818:8966,4842`), dark in both metal shots at a glance (`bc2_r11.py 8933,4797 --clean --len 60`: 50 px
+without metal south of the hole): the stretch of trap 27.
+
+- `tools/t.sh cdp2 px.py col 8946 4806 4858 2 metal,metal1,acid1b,acid`: the ring y 4814-4822; **the metal's body over
+  the box's centre, y 4824-4834** (chip 2 191/162/105 and 194/172/95, chip 1 159-174/128-170/66-101; an uncovered box
+  centre is about 138/138/70, trap 27); two bars y 4836-4848 (the band's south edge and the plate's foot); the plain body
+  from y 4850. `px.py row 4828 8900 8972 3 ...`: 215/186/98 at x 8948 in chip 2, 182/154/69 in chip 1.
+- The two edge lines (x 8934 and x 8956 on the plain rows 4855 and 5070): `.venv/bin/python tools/eof_edgepair.py 8934
+  8956 4806 4862` finds both on 31 of 57 rows and the west one on 17 more in chip 2 (neither on three: y 4816-4817, 4836);
+  `--layers acid1b,acid`: the clean shot has a line near the west place only on y 4817-4822 and y 4834-4838 and never a
+  pair, so the lines on y 4823-4833 are the metal's own; `--shifts="-6,-3,3,6"`: no pair 6 px west, 16 rows 6 px east.
+  Chip 1's metal shot shows the pair only from y 4841 (its reading of the box's rows is the body's colour alone).
+- What is not seen: the 9 px of the ring (y 4814-4822) and the two bars, each too narrow for a gap between two metals.
+- Were the metal to end on the tie box instead, the net would be the same: box, band and pad are `cdp2_w7128`.
+- Views `d_line.png` (3.1x, the whole metal to its south contact (8943,5132), three shots), `d_pad.png` (6x, four shots).
+
+**Piece `bus`: the bus lines through the latch cell's contact in row C** (`C 9244,6313` at y 7789 in the seven copies;
+the cell's line a to y 7821 and `cdp3`'s bit lines from y 7556 lie on one another). One metal each, through the pad and on
+south. This is also the first of the three places re-read item R101 names in this file.
+
+- `.venv/bin/python tools/rdp3_r6.py pad 8854 7789 S --line 8847 8868 --padl 8838 8871 --reach 55 --dx "-780 -390 0 391
+  781 1172 1562"`: at all seven slices the pad's pair of lines for 22-25 rows south of the hole and the line's pair on
+  every row after (rows without either: 0-6 in a run), none of them in the clean shot; `N --brief`: 0-5. No run of rows
+  without the metal such as a gap leaves (6 or more in both metal shots).
+- `.venv/bin/python tools/tl5_tracks.py v 8856 7740 8050`: south of the pad bars of 8-11 px over channel 3's rows; the 22
+  px at y 7796-7817 are the pad's ring and the land's south edge.
+- View `e_line_s3.png` (3.3x, three shots, every trace outlined): the clean shot's protected stripe x 8843-8868 runs
+  unbroken from the pad to y 8040.
+
 ## Ports
 
 | Name | Layer | Where it crosses | Direction | What |
@@ -889,7 +985,9 @@ Run of 2026-11-20:
   drawn from a 1.4x view; they belong to the wires into `cdp1`'s rows D and E and are to be read with them.
 - Re-read items that still name this file: R54, R55 (piece `ga`'s through line and the knot), R68 (the slices west of x
   8244), R74 (channel 1's poly lines under the rails), R90 and R96 (two `?B`: the tie of `cdp2_b_hl`'s load at
-  (8688-8716, 7352-7376) and the output box of piece `ga` at (7972-8002, 7072-7100)), R12, R66, R71, R73, R81. R6 is done
+  (8688-8716, 7352-7376) and the output box of piece `ga` at (7972-8002, 7072-7100)), R12, R66, R71, R73, R81, and R101 (left of
+  it here: track b north of its pad at the top of row C, (9334,7517) and its four copies, and track c; the bus lines at
+  y 7789 are done, run 6). **R11 is done** (run 6, with `eof`'s two contacts in this region). R6 is done
   (run 3) and **R22 is done for the whole file** (runs 4 and 5). Not read by R22, sizes only: the comparator's and the left
   logic's loads; the hold devices (`?D`, R12); the north edge of the land under the two pull-downs of net y in `cdp2_cmp`
   (drawn y 7322-7324, the lines across the two gates stand at y 7329-7331: 41 and 43 drawn, 37 and 40 between the lines).

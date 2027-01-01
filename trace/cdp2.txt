@@ -360,7 +360,7 @@ N M 10507,7700 cdp2_c_s7_bfloat
 # outside the cell) down to VSS: gate bar 1 (net p1) above gate bar 2 (net y, via m4)
 D 9292,6950:9425,7068                # the stack: line, bar 1, strip, bar 2, VSS strip
 D 9292,7048:9545,7070                # VSS strip, on to the right under m4 to the next slice's land
-D 9523,7008:9605,7066                # VSS land under the next slice's rail, two contacts (s3's own rail has none here)
+D 9505,7008:9605,7066                # VSS land under the next slice's rail, two contacts (s3's own rail has none here); its west outline is x 9499-9506, 18 px west of the tab's ring (run 6, 2027-01-01: was 9523)
 C 9537,7030 s=24x28
 C 9570,7030 s=26x30
 M 9520,7012:9562,7050                # tab of the next slice's VSS rail over the left contact
