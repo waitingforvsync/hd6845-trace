@@ -800,8 +800,8 @@ re-reads. **Every connection is as drawn**; one outline moved (geometry only). V
   protected for 56 px; nothing from the south or west; to the east 15-16 px of open poly (the row that leaves) before the
   VSS rail x 8771.
 - `tools/t.sh cdp2 follow.py 8727 6450 N --gap 16` ends at (8727,6170), `S` at (8727,6720): on the two pads (test (a)).
-- `.venv/bin/python tools/tl5_tracks.py v 8727 6150 6745`: between the pads only bars of 8-13 px (the edges of the nine
-  rows it crosses), and the clean shot has a hole only at y 6175 and y 6716.
+- `.venv/bin/python tools/tl5_tracks.py v 8727 6150 6745`: between the pads only bars of 8-13 px (the edges of the eight
+  rows it crosses: `tools/tl5_tracks.py rows col 6190 6700 3 8727` has eight poly bands in the clean shot), and the clean shot has a hole only at y 6175 and y 6716.
 - Views `p1_top.png`, `p1_bot.png` (4.6-4.8x; both metal shots, clean shot).
 
 **Piece `a`: s7's track b through the pad (10502,6000)** (two items, `M 10506,5730 y5990` and `M 10506,5985 y6080`, meet
@@ -1283,6 +1283,40 @@ pair of shots, apart from the inverter and the pass transistor. No findings; not
 (`tools/t.sh cdp2 sameconn.py 3d063eb0` and `.venv/bin/python tools/sameconn.py 3d063eb0`: both `connections identical`).
 
 Round 13 (at 63c42504): no findings.
+
+Round 14 (full review of run 6's batch of five re-read pieces, R11: `e1`, `a`, `vss`, `hl`, `bus`; one fresh Fable 5.2 reviewer,
+started by the tracing session; 2027-01-01 22:46 +0000; 72 tool calls; images in `cache/scratch/cdp2/review-14/`). Told to suspect:
+in `hl` the 32 px between the pad's ring and the metal's body over the tie box (the bright patch: metal or the box's own centre;
+whose the edge lines are; a contact hole); in `vss` the 5 px between the two contacts' rings and the land's west outline on every
+copy; in `a` the clean shot's dark 6 px north of the pad; in `bus` a short gap south of the ring that every slice shows alike; in
+`e1` an end short of its pad or an arm; the line across the rail at y 7470-7477.
+
+- **One finding, a comment** (geometry only, confirmed): the comment above `M 8727,6176 y6717 w=14` in `trace/eof.txt`, and this
+  file's piece `e1`, said the metal crosses nine poly rows; it crosses eight (y 6360, 6399, 6446, 6489, 6532, 6577, 6617, 6664:
+  `rst_c`'s, `amrw`'s, `busl`'s and `slbus`'s five). Checked: `.venv/bin/python tools/tl5_tracks.py rows col 6190 6700 3 8727`
+  has eight poly bands in the clean shot. Corrected in both (`trace/eof.txt`: commit ba9a880e, the comment only).
+  `tools/t.sh cdp2 sameconn.py 080ba1b6`: `connections identical`; `.venv/bin/python tools/sameconn.py 080ba1b6`:
+  `connections identical`.
+- Checked and found as drawn (4x and more, two to four shots, with measurements). `hl`: the patch (8946-8952, 4824-4834) is
+  metal, 215/186/98 in chip 2 and 214/174/89 in chip 1, where about 70 box centres with no metal within 6 px (x 6500-12500,
+  y 3500-9500) reach at most 181/139 and 168/136; chip 2 has the metal's west edge line at x 8932-8938 on those rows and the
+  clean shot none; no contact (both chip-1 stripped shots solid there, 194/171/100 and 199/169/123, against 101/108/82 and
+  82/74/53 in the pad's hole). `vss`: the left hole's centre reaches x 9544-9546, the rail's own west edge, with one ring of 6
+  px before the rail's metal; all ten copies alike in four shots; the land's outline at x 9500-9504 and field in the sliver x
+  9494-9498 (chip 2's stripped shot, red minus green about 0) at all ten; all six rails bright on the east flank across y
+  7408-7468; the line at y 7470-7477 runs on past the rail's edges on both sides. `a`: the line at y 5965-5971 is 7 px with both
+  edge lines and a brighter body across it; the dark stretches either side of the pad are equal, about 15 px. `bus`: at all
+  seven pads a crescent of metal's colour (y 7805-7811; chip 1 167-209/158-194) between the ring and a bar of 4-6 px on the
+  land's south edge. `e1`: the dark stretch is 16 px on every side of the upper pad and 14 px north of the lower; orange open
+  poly between the upper pad and `cdp2`'s metal; no arm on either flank; the clean shot protected and without a hole from y
+  6186 to 6710. Blots looked at, none hiding anything: chip 2 on x 8727 at y 6207-6220; chip 1 beside the rail at (10373,
+  7480-7492); the clean shot under s7's bus line at (10418, 7950) (no ring, no hole in `acid1`); chip 2 on `hl`'s metal at y
+  5038-5056.
+- Could not check: in `hl` the bars y 4813-4822 and y 4838-4850 cannot be seen through (too narrow for a gap; no copy of the
+  build exists, `findcell.py` best 0.57); in `bus` chip 2's crescent is at or below ground brightness at three slices, which
+  rest on chip 1, and south of y 7830 the lines were tested with `tools/tl5_tracks.py` only; `tools/unsure.py` was not run.
+
+Round 14 (at 080ba1b6): no findings that change a connection.
 
 ## Correction from the coordinating session (2026-11-15)
 
