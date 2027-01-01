@@ -11,6 +11,11 @@ edge lines frame whatever lies in it, and the clean shot shows only a dark bar t
 diffusion was drawn as a poly strip. What decides is the colour between the lines in both
 metal shots: open poly is orange (blue low), bare ground has more blue.
 
+`--block` takes a trace file's name or a package's (`pads`: all its files, tools/packages.py). The
+block's items are all that its files draw or place, copies of another block's cells included (their
+source reads `busc.txt:N <- dpad.txt:M`), and the copies of its own cells that other files place.
+Until 2027-01-01 the copies of other blocks' cells were left out, without a word (`busc` run 4).
+
 `gaps`: every drawn `P` item of the block (cell copies included; `?P` too), cut into pieces of
 at most N px along its long side (default 60). Of each piece the pixels are taken that lie
 4 px or more inside the item, 5 px or more from every drawn metal of any trace file, are not
@@ -47,6 +52,7 @@ import cv2
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import view
 import tracelib
+import packages
 
 LIMIT = {'metal': 70, 'metal1': 60}
 
@@ -73,6 +79,16 @@ def shrink(m, n):
     return cv2.erode(m, k)
 
 
+def of_block(tr, block, layer):
+    """The items of one layer that the block's files draw or place, and the copies of its cells elsewhere."""
+    names = {packages.stem(block), *packages.files(block)}
+    names = {n for n in names if packages.is_file(n)}
+    if not names:
+        sys.exit('%s: no trace file and no package of that name' % block)
+    return [it for it in tr.items if it.layer == layer and
+            (it.block in names or packages.stem(it.src.split(':')[0]) in names)]
+
+
 def gaps(a):
     block, seg, every = 'clock', 60, '--all' in a
     if '--block' in a:
@@ -80,7 +96,7 @@ def gaps(a):
     if '--seg' in a:
         seg = int(a[a.index('--seg') + 1])
     tr = tracelib.Trace()
-    mine = [it for it in tr.items if it.layer == 'P' and it.block == block]
+    mine = of_block(tr, block, 'P')
     shown = clean = unread = 0
     for it in sorted(mine, key=lambda i: (i.geom.bounds[1], i.geom.bounds[0])):
         bx0, by0, bx1, by1 = [int(round(v)) for v in it.geom.bounds]
@@ -151,7 +167,7 @@ def boxes(a):
     if '--block' in a:
         block = a[a.index('--block') + 1]
     tr = tracelib.Trace()
-    mine = [it for it in tr.items if it.layer == 'B' and it.block == block]
+    mine = of_block(tr, block, 'B')
     print('%-26s %-25s %6s %6s  %-23s %-23s' % ('item', 'rectangle', 'metal%', 'green%', 'metal W E N S', 'acid W E N S'))
     for it in sorted(mine, key=lambda i: (i.geom.bounds[1], i.geom.bounds[0])):
         x0, y0, x1, y1 = [int(round(v)) for v in it.geom.bounds]

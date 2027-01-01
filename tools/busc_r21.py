@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Re-read item R21 in `busc`: `tools/clock_r21.py gaps`' measure for the poly of the cell copy that
-`trace/busc.txt` places (D7's input protection, `dpad_prot`), which that tool does not list under
-`--block busc` because a copy's items carry their cell's block (`dpad`).
+`trace/busc.txt` places (D7's input protection, `dpad_prot`), which that tool did not list under
+`--block busc` until 2027-01-01, because a copy's items carry their cell's block (`dpad`). It does now.
 
 usage: .venv/bin/python tools/busc_r21.py [--seg N] [--limits C2,C1]
 

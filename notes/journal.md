@@ -7762,3 +7762,10 @@ It costs nothing when no trace file changed after the review, otherwise two extr
 
 **Tested**: 39 past merges (those 25, and 14 that took main in after their review), no false alarm; the 118 merges again with the new `sameconn.py`, none. In local clones, as `bc4`: a size changed after the review while main changed a connection of `eof.txt`, passes the whole gate; a contact taken out instead, fails on 5d alone, which names that contact's transistor and not main's;
 the same with main unchanged, and with no review in the run, fails; a conflict fails, and passes once a verdict names the merged commit; a rename on main followed by `rename.py --catch-up` passes. **Little tried by history**: only 2 of the 39 had trace changes coming in from main. A rename on main of a line right beside one the run changed gives a git conflict, so it asks for a fix check though only a name changed.
+
+## 2027-01-01 20:01 UTC  `tools/clock_r21.py` lists the copies of other blocks' cells
+
+Reported by `busc` run 4 and fixed at the owner's word by the session of the entries above (Claude Opus 5.6). `--block X` took the items whose cell belongs to X, so it left out, without a word, the copies of other blocks' cells that X's file places.
+It now takes everything X's files draw or place, and the copies of X's own cells elsewhere as before; X may be a trace file or a package (`pads`: all its files), and a name that is neither is an error, where it printed zeroes.
+
+Checked: `gaps` and `boxes` for `clock` print the same as before, byte for byte; `gaps --block busc` gives 111 pieces where it gave 76, the same pieces and figures as `tools/busc_r21.py`. **R21 stays done**: `clock` places only cells of its own, and `busc` was read with `tools/busc_r21.py`. No other tool selects by `block` in this way. No trace file changed.
