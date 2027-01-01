@@ -536,7 +536,12 @@ Traps, all of them real:
    for the same build under a thin metal, where chip 1's clean shot is protected: `tools/findcell.py` with
    the load's rectangle, orientations `0,m0,180,m180`, in the metal shot and the clean shot, best hits first
    (`| head`); `tl4` found firm copies in `tla`, `tl1` and `tl3` for most of its ties (trap 27 for how much
-   such a copy protects).
+   such a copy protects). Which of the hits lie under a metal the tool says itself: `tools/findcell.py X0 Y0 X1
+   Y1 --orient 0,m0,180,m180 --layer acid --over X`, X being the centre line of the vertical metal at your box, or
+   of the one that would protect it. Chip 2's stripped shot (`acid`) is the layer for it: in a metal shot a copy
+   under a metal does not look like one in the open. The same command finds the opposite control, a copy **in
+   the open** of a box you read under a metal (R105: whether a line beside it is the metal's or the box's own).
+   Go by its two percentages, and look at each hit before you lean on it.
 
 25. **A port is drawn to the boundary only after the boundary itself has been looked at.** A
    line still there 50 px short of the edge may end on a pad. `dbus`'s `rd_b0` was drawn
@@ -1245,7 +1250,7 @@ pieces is useful; a block fully covered by unchecked geometry is not.
 
 Most of the die is repeated cells. Trace a cell once.
 
-- `tools/t.sh BLOCK findcell.py x0 y0 x1 y1 --min 0.5 [--region x0,y0:x1,y1] [--orient 0,m0] [--layer metal|acid1b] --cell NAME`
+- `tools/t.sh BLOCK findcell.py x0 y0 x1 y1 --min 0.5 [--region x0,y0:x1,y1] [--orient 0,m0] [--layer metal|acid|acid1b] [--over X] --cell NAME`
   finds other copies of a rectangle in any of eight orientations and prints `@inst`
   lines. It can lock onto the wrong period of a periodic structure: check every
   placement by overlay.

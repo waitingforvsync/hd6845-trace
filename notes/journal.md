@@ -7769,3 +7769,13 @@ Reported by `busc` run 4 and fixed at the owner's word by the session of the ent
 It now takes everything X's files draw or place, and the copies of X's own cells elsewhere as before; X may be a trace file or a package (`pads`: all its files), and a name that is neither is an error, where it printed zeroes.
 
 Checked: `gaps` and `boxes` for `clock` print the same as before, byte for byte; `gaps --block busc` gives 111 pieces where it gave 76, the same pieces and figures as `tools/busc_r21.py`. **R21 stays done**: `clock` places only cells of its own, and `busc` was read with `tools/busc_r21.py`. No other tool selects by `block` in this way. No trace file changed.
+
+## 2027-01-01 21:29 UTC  `tools/findcell.py`: searches in seconds, and `--over X` (which copies lie under a metal)
+
+Reported by `tla` run 17 (a 58 x 44 px master over 4,400 x 8,000 px, stopped after ten minutes); changed at the owner's word by the session of the entries above (Claude Opus 5.6).
+
+**Why it was slow.** It searched the whole die whatever `--region` said, and scanned the whole score map (18 ms) again for every candidate; a small master has tens of thousands. Now only the region's part of the map is made, with a margin of four masters round it, and the candidates are sorted once. `tla`'s search takes 6 s at 0.6 (4,559 hits: a warning on stderr now says to raise `--min` above 200 hits).
+**The hits are the same**, so nothing found with it needs a re-read: 14 searches, most of them from the notes, give the same places, turns and scores as the old tool (nine compared directly; five through a trial version that had been compared with it). Ten searches in a region took 4-111 s and take 0.1-2 s; over the whole die a large master takes as long as before. The margin: 60 random regions with three small masters, cropped against not cropped, 0 differ.
+
+**New: `--over X`**, for the comparison trap 24 and R105 ask for: each hit ends with the share of rows on which either chip's metal shot has metal at that place, and `open`, `covered` or `?`. It is `tools/tla_r105.py`'s measure (116 hits: the same figures on all), turned with the copy (tried in all eight orientations on a drawn line). A small master without it prints a reminder on stderr. Trap 24 has the command, and R61, R65 and R106 name it.
+It finds places to look at: a metal that certainly runs over scores little more than 50 %, so the figures count, not the word. R106 has a lead from the first use of it, not looked at in the photographs. No trace file changed.
