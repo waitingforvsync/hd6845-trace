@@ -7742,3 +7742,11 @@ and `PREFIX_*.txt` are PREFIX's; `inrow` and `inprot` are `pads`'s, `amrs` and `
 **Checked**: before and after, `nextwork.py` prints the same today; `openports.py` has the same verdict for every port, with other neighbour names, and four of `urch`'s ports now count as listed by their partner (`amr`); on the dashboard only the cost of `amr` and `pads` and the history of `pads` changed, and it builds from the Action's partial checkout.
 In local clones: with a contact of `inrow` taken out, the old 5c said "identical" and the new one names the transistor; with `pads` claimed, an item naming only `inrow` is no longer offered. **Not changed, for the owner**: 5c only warns (`CHECK_5C_FAIL` is off since 2026-12-20), so that broken clone still ended in PASS; and it is
 skipped when a run changes only another package's file, as the `bc4` runs that edit `trace/eof.txt` do.
+
+## 2027-01-01 16:28 UTC  Merge gate: check 5c fails now, it no longer only warns
+
+By the same session (Claude Opus 5.6), the owner's decision ("Test, then make strict"). A branch whose connections differ from those of the commit its last review round names does not pass any more (`CHECK_5C_FAIL = True`): it needs a review round or a fix check first.
+
+**Tested before**: the check replayed on all 118 merges since 2026-12-20 that left a handoff, each at its merged commit, with all of the package's trace files (as of today: `tools/packages.py`): no alarm. In 56 of them the package's own files had changed after the review, in 22 only other files of `trace/`, in 40 none. Control: the last merges of 14
+packages compared with the trace of 2026-12-05 instead gave 13 alarms. The whole gate in local clones, on `pads`: with a contact taken out of `inrow` it fails (5c, status 1), with the contact made 2 px narrower it passes.
+**Still open**: 5c is skipped when a run changes only another package's trace file (`trace/eof.txt` under `bc4`, for instance).

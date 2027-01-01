@@ -323,7 +323,7 @@ no former name is left, that `ports.d/PREFIX.txt` parses if there is one, that t
 "Round N (at <commit>):" line of the notes' Review section is a clean one ("... no findings.", or
 "... no findings that change a connection." with the words "connections identical" in
 the section: step 6), that the package's connections are still those of that commit (check
-5c: a warning for now, a failure later; issue #21), and lists the nets newly joined only through `?` items, each of which must
+5c: a failure since 2027-01-01, a warning before; issue #21), and lists the nets newly joined only through `?` items, each of which must
 be written up in your notes. Then hand off:
 
 ```

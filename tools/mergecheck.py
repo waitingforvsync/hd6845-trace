@@ -43,7 +43,7 @@ repository's main into the branch. It prints each check and ends with PASS or FA
     ancestor of HEAD, and the package's connections now are those at that commit
     (tools/sameconn.py with TRACE=its files, all of them), allowing for renames listed under "Former names" in
     notes/signals.md (the catch-up after a refresh). Anything else needs a review round or a fix
-    check. A warning until CHECK_5C_FAIL is set (issue #21, 2026-12-20);
+    check. A failure since 2027-01-01, a warning before (issue #21);
  5b. notes/blocks/PREFIX.md cites no script under cache/scratch/ (not in git, so nobody else
     can run it again): commit it as tools/PREFIX_*.py and cite that. A warning for now, a
     failure once the existing citations are gone (SCRATCH_FAIL; user, 2026-11-30);
@@ -121,9 +121,9 @@ SCRATCH_FAIL = False
 SCRATCH_RE = re.compile(r'cache/scratch/[A-Za-z0-9_./-]*\.py')
 
 # Check 5c (issue #21): the last verdict names the commit it reviewed, and the package's connections
-# have not changed since (renames listed in "Former names" allowed). False: a warning, as rolled out
-# on 2026-12-20; set it True once a few packages have merged with the new verdict form.
-CHECK_5C_FAIL = False
+# have not changed since (renames listed in "Former names" allowed). A warning from 2026-12-20, a failure
+# since 2027-01-01 (the owner's decision): replayed on the 118 merges between, it raised no false alarm.
+CHECK_5C_FAIL = True
 
 # A verdict line, with an optional parenthetical after the round number: "Round 7 (at 88bafbc): ...".
 # findall gives (parenthetical, verdict) pairs.
