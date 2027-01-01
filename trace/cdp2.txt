@@ -86,7 +86,10 @@ B 9495,6106:9524,6133
 # --- hold device: the band along the cell top is tied to the VSS rail and widens, under
 # the VCC rail, into a block over a diffusion strip that joins the feedback land (node a)
 # to the output land (q). Gate at VSS: only a depletion device makes sense (see notes).
-?D 9341,6113:9446,6128               # strip under the block, land to land
+# Run 7 (2027-01-01, R12): both ends of the strip read at the twelve copies (tools/cdp2_hold.py, as tools/rdp3_hold.py
+# at rdp3's 21): the output land's west outline is absent on the strip's rows in both metal shots, and between the
+# feedback land and the block there is one thin line, lighter than that land's own outline at every copy. Drawn D.
+D 9341,6113:9446,6128                # strip under the block, land to land
 P 9348,6083:9431,6142                # block
 A 9348,6113:9431,6128 kind=hold
 P 9172,6082:9431,6103                # band along the cell top
@@ -569,7 +572,7 @@ P 10750,7790:10850,7810
 
 # ================================================================ run of 2026-11-20: the logic left of rows B
 # ---- piece ga: an inverter at x 7900-8253, y 6985-7140
-#     tc1_ns3 = NOT tc2_sr_q        (through two uncertain buried contacts: the load's tie and the output's)
+#     tc1_ns3 = NOT tc2_sr_q        (its two buried contacts, the load's tie and the output's, were ?B until run 7)
 # Review round 1: the two boxes first drawn as metal contacts, (8112,7088) and (7990,7084), are buried
 # contacts with a thin metal passing over each (no widening of the metal, no ring, no hole in the clean
 # shot; trap 22). So db_b6's metal x 8107-8121 and the thin metal x 7978-8000 only pass over this gate.
@@ -588,7 +591,11 @@ C 7922,7040
 M 7922,6400 y7040 w=18
 # the output: the node's tab south-west and a buried contact under the east end of a poly row
 D 7975,7076:8020,7100
-?B 7972,7072:8002,7100
+# Run 7 (R96): firm. The box is the output box of rax's five inverters (trace/rax.txt, B 7879,5422:7906,5456 and its
+# copies: this gate's build, 87 px west and 1648-2277 px north, under tc1_ns3's thin metal as this one lies under
+# rst_b's), the same picture value for value along the poly's row and down the box's centre; drawn to the outer of
+# the two lines of its west ring (x 7964, 7972), as rax's is.
+B 7966,7070:8002,7100
 P 7662,7076:7998,7096                 # the row, west under the tracks to a pad (7662,7083)
 N P 7800,7086 tc1_ns3
 N P 7930,7040 tc2_sr_q
@@ -607,14 +614,19 @@ C 8222,7105
 P 8169,7012:8205,7110                 # the poly block (channel W about 73, L about 37)
 P 8112,7092:8172,7110                 # its tail west
 P 8100,7080:8134,7104                 #   and its end in the box
-?B 8098,7076:8136,7092
+# Run 7 (R12): firm, and drawn to the box's frame (y 7078-7102 down x 8118 in the clean shot). It is the load tie of
+# rax's inverters (trace/tc2.txt, tc2_rxl's B 8022,5430:8046,5453), read under the same kind of thin metal at its
+# three covered copies: neck, weak line, interior of diffusion's colour, south line, the poly row below.
+B 8100,7076:8136,7102
 # the thin metals that pass over the gate (a third, x 8154-8170, crosses the load's strip and tail: not drawn)
 M 8114,7000 y7395 w=14                 # db_b6's metal: on south to where row C's piece starts; on north (port)
 # a through line: from a pad (7987,6845) to a pad (7878,8315) in cdp3's ground. Over the node's box it is
-# dark for 19 px (y 7087-7105): drawn ?M there (tracing guide, trap 27); the names are gathered by alias.
+# dark for 19 px (y 7087-7105): drawn ?M there until run 7 (tracing guide, trap 27). Firm since: its two edge lines
+# (x 7978, 8000) run across the stretch in both metal shots (both on 26 and 24 of 33 rows, no row with neither),
+# where the clean shot and the same box with no metal over it (dbus_drv's) have them on 0-1: tools/eof_edgepair.py.
 M 7988,6845 y7089 w=14
 N M 7988,6950 rst_b
-?M 7988,7085 y7107 w=14
+M 7988,7085 y7107 w=14
 M 7988,7103 y7388 x7950 y8212 x7880 y8315 w=14
 N M 7988,7200 cdp2_w6845s
 @alias rst_b cdp2_w6845s
@@ -671,8 +683,10 @@ P 8500,7170:8518,7268                 #   north,
 P 8350,7160:8518,7181                 #   and west as row 2 of the gate above (piece gu)
 N P 8509,7220 cdp2_w7272
 # the two thin metals that cross the piece (no contact on either here)
-M 8336,7146 y7272 w=14                 # x 8328-8345: over the node's tab and the L it is dark for 58 px (y 7268-7326):
-?M 8336,7268 y7326 w=14                #   drawn ?M there (tracing guide, trap 27)
+M 8336,7146 y7272 w=14                 # x 8326-8348: over the node's tab and the L it is dim for 58 px (y 7268-7326):
+M 8336,7268 y7326 w=14                 #   drawn ?M there until run 7. No box lies under it: the L's east edge runs
+                                       #   lengthwise under its middle. Its east edge line is on every row in both
+                                       #   metal shots and not in the clean shot (tools/eof_edgepair.py 8325 8348)
 M 8336,7322 y7395 w=14
 M 8532,7155 y7395 w=14                 # x 8525-8540: over both rows, no pad
 
@@ -711,8 +725,8 @@ P 8468,7078:8498,7096                 # a poly cap on the buried contact (it goe
 P 8314,6936:8350,6972                 # pad (8332,6954): the thin metal x 8328-8345 starts on it; its poly row goes west (port)
 C 8332,6954
 P 8270,6942:8334,6962
-M 8336,6954 y7100 w=14                 # x 8328-8345: dark over the tab and the L for 55 px (y 7096-7150):
-?M 8336,7096 y7150 w=14                #   drawn ?M there (trap 27)
+M 8336,6954 y7100 w=14                 # x 8326-8348: dim over the tab and the L for 55 px (y 7096-7150):
+M 8336,7096 y7150 w=14                 #   drawn ?M there until run 7 (as the stretch in piece gl: the same reading)
 # Review round 4: the thin metal x 8525-8540 that lies on row 1's poly column (db_b5's, drawn in trace/rde.txt:
 # it turns west at y 6999 to x 8464 and north) does NOT reach the pad (8530,6955): 37 px of open poly
 # between its corner and the pad. The pad's metal is another one, x 8503-8517, from the north:
@@ -729,7 +743,7 @@ N P 8600,6324 cdp2_w7128
 # One diffusion x 8578-8745, y 7372-7420 between a contact to the wide VCC metal x 8594-8644 and the
 # contact on which cdp2_b_hl's metal x 8715-8735 ends; a poly plate x 8632-8692 across it between them.
 # Row 2 of piece gl is one poly with the plate. The plate's north-east corner lies on a small box at
-# the top of a tab of the line's diffusion: the tie of a depletion load (drawn ?B). So row 2 of gl,
+# the top of a tab of the line's diffusion: the tie of a depletion load (drawn ?B until run 7). So row 2 of gl,
 # cdp2_w7344, is cdp2_b_hl.
 M 8619,7230 y7440 w=50                 # the wide VCC metal x 8594-8644, down onto row C's
 N M 8619,7240 vcc
@@ -741,8 +755,14 @@ M 8706,7400 x8735 w=20                 # the foot of cdp2_b_hl's metal over its 
 P 8632,7352:8676,7432                 # plate (channel W about 37, L about 42; its east edge over the channel is x 8676)
 P 8632,7352:8692,7378                 #   its head runs on east into the box
 D 8695,7358:8715,7386                 # tab of the line's diffusion north
+D 8713,7375:8736,7386                 # the land's north edge under the line's metal is y 7374-7375 (run 7: chip 1's
+                                      #   metal shot down x 8720, 8725, 8731), in line with the first line of the box's south ring
 P 8690,7355:8712,7372                 # the plate's corner on it
-?B 8688,7352:8716,7376
+# Run 7 (R90, AMB-048): firm. A box with a ring on all four sides and a plain centre like the centres of the ties of
+# gl and gu in both metal shots; the head is the only poly that reaches it, by an entry band that reads like the firm
+# entries of ga's build (line, sliver, line; the sliver closed at both ends); the land's north edge runs into the
+# first line of its south ring. Not seen: the poly inside the band (trap 46). notes/blocks/cdp2.md, "Run 7".
+B 8688,7352:8716,7376
 @alias cdp2_b_hl cdp2_w7344            # the placeholder of the earlier merge (it occurs in the coordinator's files)
 
 # ---- piece wn: the two metals of pieces gu's nets on north to their ends (wiring)
