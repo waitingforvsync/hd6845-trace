@@ -386,7 +386,8 @@ x 7975-8105 with a source box and rail contact (8043,7008) (ring and bright cent
   between (review round 1: the clean shot's minimum red there is 115-140 against 85-93 on the neck's
   north edge): the load's tie, a buried contact, drawn `?B`. (2027-01-01, run 7: firm, `B 8100,7076:8136,7102`;
   piece `ga` of run 7.)
-- **The output.** The node's south-west tab (7975-8020, 7076-7100) holds a second such box, on which
+- **The output.** The node's south-west tab (7975-8020, 7076-7100; 2027-01-01, review round 16: its east outline is at
+  x 8008-8012, drawn to 8010) holds a second such box, on which
   the east end of a poly row y 7076-7096 lies (an orange row ending at the box in both chip-2 shots,
   `cache/scratch/cdp2/gA3.png`, 9x): the output's buried contact, drawn `?B` (2027-01-01, run 7: firm,
   `B 7966,7070:8002,7100`, and the thin metal over it is one line with no contact). The row runs west to a pad
@@ -1576,6 +1577,45 @@ gap at a through pad; an arm or second metal that one slice has alone.
   was checked for undrawn metal only along those cuts; `acid1` was not used.
 
 Round 15 (at 864c1d7a): no findings.
+
+Round 16 (full review of run 7's batch of four re-read pieces, R12, R90, R96: `hold`, `ga`, `x8336`, `gh`; one fresh Fable 5.2
+reviewer, started by the tracing session; 2027-01-01 23:40 +0000; 10 images, in `cache/scratch/cdp2/review-16/`). Told to
+suspect: in `gh` the poly's entry into the box (a 14 px band in which the poly is not seen; no copy of the build), whether
+the box lies on the diffusion (the new `D` strip), a metal contact instead; in `ga` the clean shot's green band under the
+thin metal at the output box (a hole or not), buried or metal contacts, the redrawn outlines; in `x8336` the west edge line
+missing on many rows, a hole at the foot of each L; in `hold` the west end, read mostly from chip 1's metal shot, at every
+copy, `r11_b0` and `r10_b5` in particular.
+
+- No finding in the four pieces: nothing that changes a connection, and no item to go back to `?`.
+- Two remarks outside the run's changes, both confirmed and fixed, geometry only. (a) `D 7975,7076:8020,7100`, the tab of
+  `ga`'s node, ran about 10 px past the tab's east outline: both metal shots have the outline at x 8008-8012 on rows 7082
+  and 7090 (56-78 against 126-161 at x 8014-8020, which is ground between the tab and the VSS rail's edge line at x
+  8026-8028; `tools/px.py row 7082 7996 8030 2 metal,metal1,acid1b --r 0`, and 7090). Now `D 7975,7076:8010,7100`. (b) A
+  comment called the thin metal x 8154-8170 over the gate "not drawn": it is `trace/cdp3.txt`'s `M 8161,6716 y7405`; the
+  comment says so now. `tools/t.sh cdp2 sameconn.py 5e43dfe6`: `connections identical`; `.venv/bin/python
+  tools/sameconn.py 5e43dfe6`: `connections identical`.
+- Checked and found as drawn (1-2 px maps of all five shots; 6x views). `gh`: not a metal contact (the line's metal
+  starts at x 8720 and the box's centre is plain); the head's north outline (y 7351-7354) runs straight into the box's
+  north ring with no notch at x 8686-8694, at 1 px in both metal shots and both stripped shots of chip 2 and chip 1's
+  fringed one, the south line (y 7374) likewise; the band's sliver (x 8689-8692) is closed at both ends; field to the north,
+  pink under the metal to the east; the land's edge under the metal is one bar at y 7372-7376 in four shots, so the new `D`
+  fits. `ga`: the green band (y 7086-7092) is no hole: it spans x 7978-8008, 8 px past the metal's edge, the clean shot's
+  green channel agrees with `rax`'s unit 4 within about 8 and only red is displaced, and chip 1's fringed shot is solid;
+  both boxes read as `rax`'s five do; `rst_b` and `db_b6` keep their width over the boxes; the edges 7966 and 7102 fit.
+  `x8336`: the east edge line at x 8347-8350 on every row of both stretches in both chips, pink and no line there in the
+  clean shot; no pad; the green at each L's foot is the same fringe of the red plane, chip 1's fringed shot solid. `hold`,
+  all twelve copies: east, the land's outline (28-52 at x 9438-9442 on y 6142-6152) is absent on the strip's rows (99-143)
+  and the clean shot has no green there, where the rows north and south of the strip do; west, one dip at x 9342-9345 (red
+  121-182), then the block. `r10_b5` and `r11_b0` read the same (`r10_b5`'s dip is the darkest and nearly matches its
+  land's weak north outline, 113; the land's south-east outline there is 30-50).
+- Could not check: `gh`, the poly inside the 14 px band in any shot (chip 1's clean shot is unusable at the box). `ga`, a
+  break of `rst_b` on y 7088-7096 by brightness (chip 2 dark right across, chip 1 half-bright only; the reading there is
+  the edge lines', piece `ga`); in the tie box chip 2's stripped shot has a dark teal patch (8119-8128, 7078-7085) that
+  `rax`'s copies lack, both chip-1 shots solid. `x8336`: `gl`'s y 7284-7290 and 7310-7316 and `gu`'s y 7110-7116 and
+  7138-7144, where the edge line merges with dark ground (these rest on the half-bright body and the pink strip). `hold`:
+  chip 2's stripped shot separates nothing, and the west end is chip 1 only.
+
+Round 16 (at 5e43dfe6): no findings that change a connection.
 
 ## Correction from the coordinating session (2026-11-15)
 

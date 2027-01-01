@@ -590,7 +590,7 @@ P 7905,7023:7940,7058                 # pad: tc2's metal of tc2_sr_q (M 7922,610
 C 7922,7040
 M 7922,6400 y7040 w=18
 # the output: the node's tab south-west and a buried contact under the east end of a poly row
-D 7975,7076:8020,7100
+D 7975,7076:8010,7100                 # east outline x 8008-8012 in both metal shots (rows 7082, 7090; review round 16: was drawn to 8020)
 # Run 7 (R96): firm. The box is the output box of rax's five inverters (trace/rax.txt, B 7879,5422:7906,5456 and its
 # copies: this gate's build, 87 px west and 1648-2277 px north, under tc1_ns3's thin metal as this one lies under
 # rst_b's), the same picture value for value along the poly's row and down the box's centre; drawn to the outer of
@@ -618,7 +618,8 @@ P 8100,7080:8134,7104                 #   and its end in the box
 # rax's inverters (trace/tc2.txt, tc2_rxl's B 8022,5430:8046,5453), read under the same kind of thin metal at its
 # three covered copies: neck, weak line, interior of diffusion's colour, south line, the poly row below.
 B 8100,7076:8136,7102
-# the thin metals that pass over the gate (a third, x 8154-8170, crosses the load's strip and tail: not drawn)
+# the thin metals that pass over the gate (a third, x 8154-8170, crosses the load's strip and tail: it is
+# trace/cdp3.txt's M 8161,6716 y7405, which has no contact here)
 M 8114,7000 y7395 w=14                 # db_b6's metal: on south to where row C's piece starts; on north (port)
 # a through line: from a pad (7987,6845) to a pad (7878,8315) in cdp3's ground. Over the node's box it is
 # dark for 19 px (y 7087-7105): drawn ?M there until run 7 (tracing guide, trap 27). Firm since: its two edge lines
