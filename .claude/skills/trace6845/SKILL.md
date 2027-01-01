@@ -321,8 +321,8 @@ image budget is what limits a review, so a group is not made larger than two hal
 > You are reviewing one package of a die trace of the HD6845S against the die photos.
 > Repository: `<absolute path of your worktree>`. Read `notes/tracing-guide.md` (all of
 > it, especially the traps in section 4) and `notes/layers.md` first. The package is
-> `PREFIX`, region `<region>`: its geometry is `trace/PREFIX.txt` and its notes
-> `notes/blocks/PREFIX.md`. Do not read the notes' "Review" section: it holds earlier
+> `PREFIX`, region `<region>`: its geometry is `trace/PREFIX.txt` `<and every other trace file the run
+> changed, with what it changed there>` and its notes `notes/blocks/PREFIX.md`. Do not read the notes' "Review" section: it holds earlier
 > reviewers' conclusions, and yours must be your own.
 >
 > What it claims (check each against the photos): `<the list: every join between named
@@ -372,7 +372,8 @@ the first sentence here too):
 > Repository: `<worktree>`. Read sections 2-4 of `notes/tracing-guide.md` and
 > `notes/layers.md`. Do not read the "Review" section of `notes/blocks/PREFIX.md`. The
 > geometry changed since commit `<commit before the previous round>`:
-> `git diff <commit> -- trace/PREFIX.txt` shows every changed line. The changes were made
+> `git diff <commit> -- <every trace file changed since, e.g. trace/PREFIX.txt trace/eof.txt>` shows every
+> changed line (leave out what came in with a merge of main: `<which, if any>`). The changes were made
 > to fix these findings: `<each finding in one line, with coordinates>`.
 >
 > For each change: is it right in the photos (4x or more, two shots, a measurement where the
@@ -446,7 +447,8 @@ section). `<commit>` is the commit the round reviewed: the branch tip you gave t
 After the last round, keep the package's connections as that commit has them. The merge gate's
 check 5c compares them whenever your branch changed one of its trace files (`tools/packages.py PREFIX`): geometry, comments and
 renames made with `tools/rename.py` pass; any other change, a join to another package's nets
-after merging main among them, needs a fix check (a short round of its own) before the merge.
+after merging main among them, needs a fix check (a short round of its own) before the merge. Check 5d
+does the same for every trace file you changed, `trace/eof.txt` for instance, main's own changes apart.
 
 Ship the notes. If round 3 still has a confirmed finding that changes a connection, the
 package is not ready: stop, push the branch, leave the claim, and report to the user. Do not

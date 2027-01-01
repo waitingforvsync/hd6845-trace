@@ -11,7 +11,8 @@ or in git is changed. AFTER, if given, is a second commit to compare with instea
 working tree. Compared:
 
   1. the nets' names: which names are on one net together (a join or a split of named
-     nets shows here);
+     nets shows here), and on how many separate nets each name is (a net cut in two whose halves
+     both carry its name shows here only; not for vss and vcc, whose pieces are joined by name);
   2. every transistor's terminals: the nets of its gate and of its two channel ends. An
      unnamed net is identified by what is connected to it, not by its number. Width,
      length and position are ignored, and so is how many transistors lie in parallel on
@@ -35,6 +36,7 @@ check whatever this prints. Unnamed nets are matched by their surroundings (colo
 tell apart two changes that swap one unnamed net for another with exactly the same
 connections. Named nets, which every port and gate output should be, are matched exactly.
 """
+import collections
 import hashlib
 import json
 import os
@@ -139,6 +141,11 @@ def renamed(x, mapping):
     return y
 
 
+def spread(x):
+    """{name: the number of separate nets that carry it}, without the supplies (netlist.GLOBAL_NETS)."""
+    return collections.Counter(n for names in x['nodes'].values() for n in set(names) if n not in ('vss', 'vcc'))
+
+
 def differences(before, after):
     """(differences, note): the lines main() prints between the counts and the verdict."""
     diffs, note = [], ''
@@ -148,6 +155,10 @@ def differences(before, after):
         diffs.append('names: on one net before, not after: %s' % ' '.join(sorted(s)))
     for s in sorted(pb - pa, key=sorted):
         diffs.append('names: on one net after, not before: %s' % ' '.join(sorted(s)))
+
+    na, nb = spread(before), spread(after)
+    for n in sorted(k for k in na.keys() & nb.keys() if na[k] != nb[k]):
+        diffs.append('names: %s is on %d separate net%s before, on %d after' % (n, na[n], '' if na[n] == 1 else 's', nb[n]))
 
     ca, ta = colours(before)
     cb, tb = colours(after)

@@ -7750,3 +7750,15 @@ By the same session (Claude Opus 5.6), the owner's decision ("Test, then make st
 **Tested before**: the check replayed on all 118 merges since 2026-12-20 that left a handoff, each at its merged commit, with all of the package's trace files (as of today: `tools/packages.py`): no alarm. In 56 of them the package's own files had changed after the review, in 22 only other files of `trace/`, in 40 none. Control: the last merges of 14
 packages compared with the trace of 2026-12-05 instead gave 13 alarms. The whole gate in local clones, on `pads`: with a contact taken out of `inrow` it fails (5c, status 1), with the contact made 2 px narrower it passes.
 **Still open**: 5c is skipped when a run changes only another package's trace file (`trace/eof.txt` under `bc4`, for instance).
+
+## 2027-01-01 17:21 UTC  Merge gate: check 5d, connections unchanged since the review in every trace file
+
+By the same session (Claude Opus 5.6), on a plan the owner approved ("Build it, strict"). Check 5c is skipped when a run changes only another package's file: 22 of the 118 merges since 2026-12-20, all of them in `trace/eof.txt`, and three more changed it beside their own. **None of the 25 had changed a connection after its review.**
+
+**Check 5d** (`tools/mergecheck.py`, a failure from the start) merges the reviewed commit with main in a temporary working tree and compares the full extraction of that with the branch's. What main brought is on both sides, so a difference is the branch's own. A conflict in `trace/` fails too, as nobody has reviewed what was put together by hand. A fix check clears either.
+It costs nothing when no trace file changed after the review, otherwise two extractions side by side.
+**`tools/sameconn.py`** reports a name that sits on another number of separate nets than before. It went by the sets of names alone, so a net cut in two whose halves both carry its name was "identical" (found with a planted fault: the contact (10656,2554) of `c4l_l3`). The extraction warns of such a name, so the gate's check 3 caught it; a proof made with `sameconn.py` alone did not.
+**Reviewers' briefs** (`/trace6845` step 6): both name every trace file the run changed, no longer `trace/PREFIX.txt` alone.
+
+**Tested**: 39 past merges (those 25, and 14 that took main in after their review), no false alarm; the 118 merges again with the new `sameconn.py`, none. In local clones, as `bc4`: a size changed after the review while main changed a connection of `eof.txt`, passes the whole gate; a contact taken out instead, fails on 5d alone, which names that contact's transistor and not main's;
+the same with main unchanged, and with no review in the run, fails; a conflict fails, and passes once a verdict names the merged commit; a rename on main followed by `rename.py --catch-up` passes. **Little tried by history**: only 2 of the 39 had trace changes coming in from main. A rename on main of a line right beside one the run changed gives a git conflict, so it asks for a fix check though only a name changed.

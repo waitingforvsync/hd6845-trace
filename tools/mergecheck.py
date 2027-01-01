@@ -44,6 +44,12 @@ repository's main into the branch. It prints each check and ends with PASS or FA
     (tools/sameconn.py with TRACE=its files, all of them), allowing for renames listed under "Former names" in
     notes/signals.md (the catch-up after a refresh). Anything else needs a review round or a fix
     check. A failure since 2027-01-01, a warning before (issue #21);
+ 5d. nothing in trace/, another package's files included, has other connections than what the last round
+    reviewed, main's changes apart: the commit named in the last verdict is merged with main in a
+    temporary working tree, and the full extraction of that is compared with the branch's. What main
+    brought is on both sides, so a difference is the branch's own doing after its review. Skipped when
+    the branch changes no trace file or changed none since. A conflict in trace/ fails: what was put
+    together by hand has not been reviewed. What clears it is a fix check (owner, 2027-01-01);
  5b. notes/blocks/PREFIX.md cites no script under cache/scratch/ (not in git, so nobody else
     can run it again): commit it as tools/PREFIX_*.py and cite that. A warning for now, a
     failure once the existing citations are gone (SCRATCH_FAIL; user, 2026-11-30);
@@ -58,6 +64,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import threading
 import json
 import datetime
 
@@ -219,6 +226,86 @@ def reviewed_connections(p, txt):
                    + '\n      '.join(diffs2[:12]) + ('\n      ... %d more' % (len(diffs2) - 12) if len(diffs2) > 12 else ''))
 
 
+
+def trace_texts(folder):
+    """{file name: text} of a trace folder's files, line ends aside."""
+    return {f: open(os.path.join(folder, f), encoding='utf-8').read()
+            for f in sorted(os.listdir(folder)) if f.endswith('.txt')}
+
+
+def reviewed_plus_main(commit, main_rev, wt):
+    """Put into the new working tree `wt` the reviewed commit merged with main. Returns (the trace files in
+    conflict, error text); both empty if trace/ there is what was reviewed plus what main brought."""
+    rc, _, err = git('worktree', 'add', '-q', '--detach', wt, commit)
+    if rc:
+        return [], err.strip() or 'git worktree add failed'
+    rc, out, err = git('-c', 'rerere.enabled=false', 'merge', '--no-commit', '--no-ff', main_rev, cwd=wt)
+    unmerged = git('diff', '--name-only', '--diff-filter=U', cwd=wt)[1].split()
+    if rc and not unmerged:
+        return [], (err or out).strip() or 'git merge failed'
+    return [f for f in unmerged if f.startswith('trace/')], ''
+
+
+def changed_since_review(txt, main_rev):
+    """(ok, why) for check 5d, in the working tree at HEAD."""
+    commit = last_verdict_commit(txt)
+    if not commit:
+        return False, 'the last verdict line names no commit: write it "Round N (at <commit>): ..."'
+    r = git('rev-parse', '--verify', '--quiet', commit + '^{commit}')
+    if r[0] != 0 or git('merge-base', '--is-ancestor', r[1].strip(), 'HEAD')[0] != 0:
+        return False, 'the commit named in the last verdict, %s, is not an ancestor of HEAD' % commit
+    import sameconn
+    old = os.environ.pop('TRACE', None)          # every trace file
+    with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'cache', 'scratch')) as d:
+        wt = os.path.join(d, 'reviewed')
+        try:
+            conflicts, err = reviewed_plus_main(commit, main_rev, wt)
+            if err:
+                return False, 'could not put %s and main together: %s' % (commit, err[:300])
+            if conflicts:
+                return False, ('%s and main conflict in %s: how that was put together has not been reviewed; it needs a '
+                               'fix check' % (commit, ' '.join(conflicts)))
+            was, now = (trace_texts(os.path.join(x, 'trace')) for x in (wt, ROOT))
+            files = sorted(f for f in set(was) | set(now) if was.get(f) != now.get(f))
+            if not files:
+                return True, 'no trace file changed after %s but by main' % commit
+            got = {}
+
+            def extract(key, folder):
+                try:
+                    got[key] = sameconn.extract(folder)
+                except SystemExit as e:          # how sameconn reports a failed extraction
+                    got[key] = str(e)
+            jobs = [threading.Thread(target=extract, args=(k, os.path.join(x, 'trace'))) for k, x in (('was', wt), ('now', ROOT))]
+            for j in jobs:
+                j.start()
+            for j in jobs:
+                j.join()
+        finally:
+            git('worktree', 'remove', '--force', wt)
+            if old is not None:
+                os.environ['TRACE'] = old
+    bad = [v for v in got.values() if isinstance(v, str)]
+    if bad or len(got) != 2:
+        return False, 'the extraction failed: %s' % ' '.join(bad)[:400]
+    return same_but_for_renames(got['was'], got['now'], commit, files)
+
+
+def same_but_for_renames(before, after, commit, files):
+    """(ok, why): the two extractions have the same connections, renames under "Former names" allowed."""
+    import sameconn
+    what = 'changed after %s, not by main: %s' % (commit, ' '.join('trace/' + f for f in files))
+    diffs, _ = sameconn.differences(before, after)
+    if diffs:
+        present = {n for names in after['nodes'].values() for n in names}
+        gone = {k: v for k, v in former_names().items() if k not in present}
+        diffs, _ = sameconn.differences(sameconn.renamed(before, gone), after)
+    if not diffs:
+        return True, what + '; connections identical'
+    return False, (what + '; connections differ, so this needs a review round or a fix check:\n      '
+                   + '\n      '.join(diffs[:12]) + ('\n      ... %d more' % (len(diffs) - 12) if len(diffs) > 12 else ''))
+
+
 def main():
     if len(sys.argv) == 3 and sys.argv[1] == '--review-test':
         ok, why = review_verdict(open(sys.argv[2]).read())
@@ -302,6 +389,12 @@ def main():
             check(ok, what, why)
         else:
             print('warn  %s\n      %s\n      (a warning for now: CHECK_5C_FAIL is off; issue #21)' % (what, why))
+    what = '5d. nothing in trace/ changed a connection after the last round, main\'s changes apart'
+    if not tfiles:
+        print('info  %s: skipped, the branch changes no trace file' % what)
+    else:
+        ok, why = changed_since_review(txt, main_rev)
+        check(ok, what, why)
     cited = sorted(set(SCRATCH_RE.findall(txt)))
     what = '5b. notes/blocks/%s.md cites no script under cache/scratch/' % p
     detail = ('cited, not in git: ' + ' '.join(cited) + '\n      commit each as tools/%s_*.py and cite that '
