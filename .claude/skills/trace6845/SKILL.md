@@ -44,6 +44,27 @@ about how to trace: this file and the guide say that. One run at a time in a che
 the owner has said otherwise: claims carry the checkout's GitHub login, so two runs there are
 one claimant. Wait for its report, then do the coordinator's follow-up for its handoff.
 
+**Where an agent you start has no Agent tool** (Claude Code cloud sessions, 2026-12-28), the run is
+still made by an agent, and whoever started it starts the reviewers for it. Say in its prompt that
+you will; without that, step 0 stops it. Nothing else about the review changes: every round is
+still a fresh agent on `model: "fable"`, never the tracer and never you.
+
+- **The tracer**, at each round of step 6: ship the state to be reviewed; write the brief, filled
+  in, to `cache/scratch/PREFIX/brief-N.md` (two files for two halves) with nothing in it but the brief;
+  and end the turn with a message that begins `REVIEW NEEDED` and gives the brief's absolute path,
+  the round number and the commit. Change nothing in the package until the report comes. Then check
+  your model again (step 0) and go on with step 6.
+- **Whoever started it**: start one fresh agent for each brief. Its prompt begins with the brief's own
+  first sentence (`tools/costs.py` knows a reviewer by it), names the file as its complete brief, to
+  be read first and followed exactly, and adds nothing about the package. Send its report to the
+  tracer as it stands, unedited and with no opinion of yours.
+- The notes' Review section says that the session that started the run started the reviewer.
+
+**Commits made by an agent say so.** End each message you give to `tools/ship.sh` with the attribution
+lines your instructions give; if they give none, with a blank line and
+`Co-Authored-By: Claude <noreply@anthropic.com>`. In a cloud session the commits carry the name of the
+person whose session it is (fifty-one of 2026-12-30 went in under a person's name with no such line).
+
 ## 0. Preconditions (stop if any fails)
 
 - **You are Claude Fable 5.2**: the "You are powered by" line of your instructions names it. If
@@ -52,8 +73,9 @@ one claimant. Wait for its report, then do the coordinator's follow-up for its h
   with `model: "fable"`. Read that line again whenever a reviewer agent's report arrives: a turn
   that a reviewer's notification starts can run on the checkout's default model (it did on
   2026-11-25), and one response for the package from another model fails the gate.
-- You have the Agent tool: step 6 starts the reviewer with it. An agent started too deep, or
-  without that tool, cannot review: stop here, before claiming, and report it. Never review
+- You have the Agent tool: step 6 starts the reviewer with it. Or your prompt says that whoever
+  started you will start the reviewers ("Who runs this"). An agent started too deep, or without
+  that tool, and not told so cannot get a review: stop here, before claiming, and report it. Never review
   your own tracing instead, and never merge without the review.
 - You are in the repository's main checkout, not a worktree, and `tools/claim.py list`
   runs. A remote points at `waitingforvsync/hd6845-trace` and you can push to it (write
@@ -275,7 +297,8 @@ group or the batch of small pieces, step 5), later rounds read only what changed
 rounds, and only findings that change a connection count against them (below).
 
 Every round is **one fresh agent** (Agent tool, general-purpose, `model: "fable"`), started for
-that round only, by you whether you are a session or an agent yourself. Wait for its report and
+that round only, by you whether you are a session or an agent yourself (without the Agent tool: by
+whoever started you, from the brief you write; "Who runs this"). Wait for its report and
 change nothing in the package meanwhile. Never reuse or continue an earlier reviewer, and never pass it your reasoning or
 an earlier reviewer's conclusions. Note the commit before each round (`git rev-parse HEAD`).
 Each round has its own image folder, `cache/scratch/PREFIX/review-N/`: N is the next number
@@ -463,7 +486,9 @@ tools/ship.sh "Cost report" costs/*.json
 ```
 
 `tools/costs.py` writes `costs/<your git name>.json` from this machine's Claude Code
-transcripts: token counts and API-equivalent dollars by package, model and day, no text. The
+transcripts: token counts and API-equivalent dollars by package, model and day, no text. In a cloud
+session it adds the session's part to your report on main; check first that `git config user.name`
+is the person's name there, not "Claude". The
 gate reads the models recorded for your package: tracing here is done with **Claude Fable 5.2**,
 and the gate fails if anything else did the package's work. Fix and re-run until it prints PASS. Then:
 
