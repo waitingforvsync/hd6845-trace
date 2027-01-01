@@ -7392,7 +7392,7 @@ P 8705,6157:8749,6193                  # the pad's poly box
 M 8705,6157:8749,6193                  # its metal
 C 8726,6176 s=20x20
 # --- a thin metal (edge lines x 8717 and x 8739) south over the channel's rows (rst_c's row y 6361-6379,
-#     slbus's five, three others: no pad, no hole) to a pad with a contact (8727,6717)
+#     slbus's five, two others: eight rows, not nine as this line said until 2027-01-01; no pad, no hole) to a pad with a contact (8727,6717)
 M 8727,6176 y6717 w=14
 P 8706,6694:8748,6739                  # the pad's poly box
 M 8706,6694:8748,6739
