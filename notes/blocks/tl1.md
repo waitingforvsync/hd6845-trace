@@ -1469,7 +1469,7 @@ Four pieces at the stacks on rail R1 (x 2600-2660, y 4170-4970 and the copies), 
 (`x X0 X1 Y0 Y1` a profile along a band of rows, `y Y0 Y1 X0 X1` down a band of columns, the band's mean colour at the
 master and at the copies -608 and +1345 side by side, in any shots). **Eleven lines of `trace/tl1.txt` changed, geometry
 only**: `tools/t.sh tl1 sameconn.py fbff7ce6` and `.venv/bin/python tools/sameconn.py fbff7ce6` both end `connections
-identical`. Views: `cache/scratch/tl1/r46/` (`m_up.png`, `m_lo.png`: the three copies in four shots; `nor_gap.png`;
+identical`. (One of them once more after review round 14, with the same two checks against `ecad9bf9`: Review.) Views: `cache/scratch/tl1/r46/` (`m_up.png`, `m_lo.png`: the three copies in four shots; `nor_gap.png`;
 overlays `ov_ua.png`, `ov_nor.png`, 4x).
 
 **What the lines are there.** The rail's metal is x 2604-2652 and its east edge line x 2656-2660, on every row, field
@@ -1515,7 +1515,7 @@ crosses** (its poly under W, x 2682-2690, is 223-236/151-169, duller than a chan
 
 **Piece B (R42): the rail-edge gates.** The inverter's vertical gate in `tl1_ua` (run 5: x 2651-2672) reads x 2651-2673
 with its end line at x 2674-2678 at all three copies, and its cap the same: as drawn. The third gate's west end is an end
-line at x 2592-2596 in both metal shots and the clean shot at all three copies, 11 px west of the diffusion's west edge
+line at x 2592-2596 in chip 2's metal shot and the clean shot at all three copies (chip 1's metal shot too at the master and at -608; at +1345 it has a blot over the row, x 2586-2670, y 5913-5927), 11 px west of the diffusion's west edge
 (the clean shot's line x 2606-2608; `tl1_r46.py x 2586 2612 4568 4582 --layers metal,acid1b`): drawn at x 2606, 4 px past
 the edge; now x 2596 (`busl` run 21 read 10-12 px on the copies l15 and l18).
 
@@ -1527,14 +1527,14 @@ good to about 3 px.
 | `tl1_ua`, the stack (gates 1, 2) | west edge line x 2568-2574 in the clean shot (`tl1_r46.py x 2562 2582 4476 4488 --layers metal,acid1b`: tan from x 2576), east x 2640-2646 (piece A) | `D 2578,4428:2650,4530` | `D 2573,4428:2644,4530`: 71/18 each (72/18), at all 17 placings |
 | `tl1_ua`, gate 3's west end | piece B | `P 2606,4565:...` | `P 2596,4565:2692,4585` |
 | `tl1_ua`, gate 3's arm to the plate's bar | the bar's west end line x 2670-2674; about 20 wide | `P 2680,4565:2693,4600` | `P 2674,4565:2693,4600` (on field) |
-| `tl1_ub`, the step of the first gate row | the row is y 4708-4730 at x 2586-2592, y 4702-4730 at x 2594-2600 and y 4700-4725 from x 2602, at all three copies (`tl1_r46.py y 4694 4736 2586 2592 --layers metal`, and `2594 2600`, `2602 2608`): the step lies at x 2593-2602 (`bc3` run 3: about 15 px east of the drawing) | `P 2540,4708:2590,4728`, `P 2582,4702:2670,4722` | `P 2540,4708:2600,4728`, `P 2594,4702:2670,4722` |
+| `tl1_ub`, the step of the first gate row | the row is y 4708-4730 at x 2586-2592, y 4702-4730 at x 2594-2600 and y 4700-4725 from x 2602, at all three copies (`tl1_r46.py y 4694 4736 2586 2592 --layers metal`, and `2594 2600`, `2602 2608`): the step lies at x 2593-2602 (`bc3` run 3: about 15 px east of the drawing) | `P 2540,4708:2590,4728`, `P 2582,4702:2670,4722` | `P 2540,4708:2608,4728`, `P 2594,4702:2670,4722` (the lower piece to x 2608 since review round 14: the south edge steps at x 2604-2614, a diagonal) |
 | `tl1_ub`, the stack's edges | west line x 2574-2576 (channel-bright from x 2578), east x 2652-2660 | x 2580-2657 | not changed (3-5 px) |
 | the rail boxes' contacts (2620,4420), (2628,4610) | on their pits at the master; `tl3`'s 13 px is its copy's | | not changed |
 | the column x 2552-2586, `rcs_x1`'s row end x 2598, the wide NOR's west edge x 2546-2550 | as drawn | | not changed |
 
 **Piece D (R32(b)): gate bands drawn as one poly across the gap.** Three in this file: the third gate of `tl1_ua` (three
 copies) and the wide NOR's two. Down the gap each is orange between two dark lines (`tl1_r46.py y 4550 4600 2666 2676`:
-lines y 4554-4564 and y 4586-4592, orange 150-167/108-122/50-59 between, at all three copies; `y 4836 4868 2664 2676 --dy
+lines y 4554-4564 and y 4586-4592, orange 150-167/108-122/50-59 between in chip 2 at all three copies, in chip 1 at two: its blot lies on the third; `y 4836 4868 2664 2676 --dy
 0` and `y 4916 4948 ...`: y 4848-4862 and y 4926-4942), and along each row no line crosses between the rail's edge line
 and W's (piece A). The other rows that enter the gap end in it (the rows of `tl1_ub` at x 2666-2670, the inverter's at
 x 2668-2672, gate 1 of `tl1_ua` as the inverter's vertical gate) and are drawn so.
@@ -2377,6 +2377,57 @@ Not checked by the reviewer: a break inside a 6 px edge line (excluded by width 
 shot but the clean one; the region away from the eleven ports; the wires more than about 120 px beyond each port.
 
 Round 13 (at ed4f2540): no findings.
+
+### Thirteenth round of work (run 13, Tom Seddon: re-read items R46, R42, R35(b), R32(b) for this file)
+
+Round 14 (full review of a batch of four re-read pieces, started 2027-01-02 08:29 +0000, a fresh agent on Claude Fable 5.2, at
+commit ecad9bf9; 18 images in `cache/scratch/tl1/review-14/`). Pieces: A, the stacks' bands in the gap between R1 and thin W
+(R46); B, the rail-edge gates (R42); C, the cell masters' sizes (R35(b)); D, the gate bands drawn as one poly across the
+gap (R32(b)). Told to suspect: the wide NOR's gap piece (whether the two gate rows in the gap lie over diffusion and the
+strips north and south of them are diffusion, and whether the piece touches the load's tail, `tl1_ub`'s VSS strip or the
+rows' ends under W); whether `tl1_ua`'s stack ends at x 2644 at all three copies and `tl1_ub`'s near x 2657; gate 3 of
+`tl1_ua` (its diffusion's east edge, a channel hidden in the gap); the step of `tl1_ub`'s first gate row; the corrected
+cells at dy -608 and +1345.
+
+It checked, with `tools/tl1_r46.py` at 1-2 px, `tools/textmap.py --acid` and views at 4-6x in the two metal shots, the
+clean shot and chip 2's stripped shot: **the wide NOR's gap piece** (`nor_m.png`, `nor_ov.png`, `nstrip.png`,
+`sstrip.png`): the strips y 4826-4835 and y 4952-4961 have the node's colour and not the field's in three shots (chip 2's
+stripped shot: red minus green 23-32 on the strips, 20-32 on the node, 0-14 on field); the clean shot under the rail's
+margin is tan to x 2662 on the strip rows with no line at x 2648, where the field rows have that line and pink beyond; the
+east line starts at x 2678 on strip and gate rows against x 2684 on field rows and on `tl1_ua`'s gate 3, in both metal
+shots; the lines between the gate rows and the strips or the node are single (6-8 px) against 12 px where `tl1_ua`'s node
+meets gate 3 over field: channels in the gap, 129 wide stands; the piece touches nothing else (field under W on the strip
+rows). `tl1_ua`'s stack: east line x 2640-2646 with pink beyond, west line x 2568-2574, three copies. `tl1_ub`'s stack ends
+at x 2654-2660, its rows at x 2666-2672 with field beyond; no line across the node and VSS crossings. Gate 3 of `tl1_ua`:
+diffusion edge x 2653-2657, poly end line x 2592-2596, one poly through the gap, no strip or edge under W on y 4560-4590,
+the arm's west edge x 2674-2676. The inverter's vertical gate: lines at x 2648-2650 and x 2674-2678, both chips, three
+copies. The inverter y 4215-4345 and the boxes as claimed. Overlays at -608 and +1345 (`copy_n608.png`,
+`copy_p1345.png`): the corrected cells fit. `tools/opendiff.py` and a scan down the gap y 4160-4800: nothing undrawn.
+
+Findings, none of which changes a connection:
+
+1. **The step of `tl1_ub`'s first gate row is a diagonal** (`step_acid1b.png`, `step_metal.png`, 5.5x): the north edge
+   steps at x 2593-2602 as drawn, the south edge later, at x 2604-2614 (chip 2: the south line at y 4734 on x 2594-2600,
+   y 4730 on x 2603-2609, y 4726 on x 2614-2622), at all three copies; the lower piece's south edge was about 8 px short.
+   **Confirmed** from the tracer's own profiles (`tl1_r46.py y 4692 4736 2608 2614 --dy 0`: the south line y 4724-4728
+   there, y 4730-4734 at x 2594-2600). Fixed: `P 2540,4708:2608,4728`. Geometry only: the two pieces overlap and cross
+   the whole stack before and after.
+2. `D 2600,6123:2652,6168` (the +1345 copy's VSS box) and `D 2600,4950:2652,5000` have the same east line x 2646-2651 as
+   the boxes moved to x 2648 and x 2650: 2-4 px off. **Confirmed and not changed** (under the 5 px this run corrects;
+   Logic, "Run 13", piece A).
+3. Wording: at +1345 chip 1's metal shot has a blot over gate 3 (x 2586-2670, y 5913-5927; `g3_metal1.png`), so "both
+   metal shots at all three copies" does not hold there; chip 2 and the clean shot carry it. Corrected in "Run 13",
+   pieces B and D.
+
+The connections are the same before and after the fix: `tools/t.sh tl1 sameconn.py ecad9bf9` ends `connections identical`
+(842 nets, 1589 transistors), and `.venv/bin/python tools/sameconn.py ecad9bf9` ends `connections identical` (2580 nets,
+5421 transistors, 0 errors, 0 warnings).
+
+Not checked by the reviewer: the cells' copies in other packages; `tools/unsure.py`; the poly's continuity inside the
+10 px dark band x 2677-2687 on the NOR's gate rows (inferred from the salmon poly under W, round 2 of the first round of
+work, not seen).
+
+Round 14 (at ecad9bf9): no findings that change a connection.
 
 ## Note (coordinator, from the handoffs of 2026-11-17/18)
 

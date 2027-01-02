@@ -185,7 +185,7 @@ P 2540,4668:2573,4688                 # east end of tl1_w4678's row, on the box
 # (2620,4810)).
 D 2580,4670:2657,4782
 D 2650,4670:2702,4698
-P 2540,4708:2600,4728                 # the lower part of the row runs to about x 2600: the step up of 6 px lies at x 2593-2602 (lines y 4704-4708 and 4732 at x 2586-2592, y 4700-4702 and 4732 at x 2594-2600, y 4698-4702 and 4728 from x 2602, at all three places of this file); drawn at x 2582-2590 until run 13 (R35(b))
+P 2540,4708:2608,4728                 # the step up of 6 px is a diagonal: the north edge steps at x 2593-2602 (line y 4704-4708 at x 2586-2592, y 4700-4702 at x 2594-2600, y 4698-4702 from x 2602), the south edge at x 2604-2614 (line y 4732-4734 to x 2600, y 4730 at x 2603-2609, y 4726 from x 2614), at all three places of this file (review round 14); drawn at x 2582-2590 until run 13 (R35(b))
 P 2594,4702:2670,4722                 # ends at x 2668-2671 (an end line, bare ground from x 2674 in both metal shots, here and at the copies: tools/tl1_rowend.py trace/tl1.txt:189; drawn to x 2680 until run 12, review round 12)
 # gate 2: from a pad with a contact (2555,4767) under the south end of the thin metal
 # x 2557-2573; its poly runs on east past the rail, under thin metal W (salmon there,
