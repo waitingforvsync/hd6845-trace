@@ -7,8 +7,8 @@ merged, or by `tools/claim.py release` if it is abandoned.
 |---|---|
 | Who | tom-seddon |
 | Claimed | 2027-01-02 06:59 +0000 |
-| Updated | 2027-01-02 08:50 +0000 |
+| Updated | 2027-01-02 09:48 +0000 |
 | Region | 1950-2840 x 2500-6350; 2260-2720 x 6350-18735 |
-| What | R39: poly stubs not followed, pass transistors on a ?B and boxes-with-tab at the other units of their build, then R32 (a)(d)(e) (rows onto pads across a gap, load polys beyond their tie boxes, NOR node boxes' edges) and R61 (the saddle ties by the flank test), for trace/tl1.txt, each at its own place |
+| What | R41: the force line's one ?M (2697, 7889-7945, over the tie of clk_tl's load; AMB-069) by trap 27's last paragraph, and R12: the nets each of trace/tl1.txt's seven ? items joins, each read in a second shot or recorded as an assumption |
 | Branch | tl1 |
 | Status | tracing (part merged f0392ec at 2027-01-02 09:46 +0000) |
