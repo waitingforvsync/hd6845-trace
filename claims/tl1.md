@@ -7,7 +7,8 @@ merged, or by `tools/claim.py release` if it is abandoned.
 |---|---|
 | Who | tom-seddon |
 | Claimed | 2027-01-02 06:59 +0000 |
+| Updated | 2027-01-02 08:01 +0000 |
 | Region | 1950-2840 x 2500-6350; 2260-2720 x 6350-18735 |
-| What | R20: kind (2) for trace/tl1.txt: every metal contact re-read at its own place (ring and bright centre in both metal shots, hole in the stripped shots, widened pad), against a pass-over as control; by tla run 17's method (tools/tla_r20.py, tiles by tools/r9c_r20.py) |
+| What | R42: the rail-edge gates of the latch units on R1 (far edge from the metal shots' edge lines), with R46 (the stacks' bands in the gap between R1 and thin W), then R39, R32 (a)(b)(d)(e) and R61 for trace/tl1.txt, each at its own place |
 | Branch | tl1 |
 | Status | tracing (part merged e39c209 at 2027-01-02 08:00 +0000) |
