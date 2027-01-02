@@ -7,8 +7,8 @@ merged, or by `tools/claim.py release` if it is abandoned.
 |---|---|
 | Who | tom-seddon |
 | Claimed | 2027-01-01 22:09 +0000 |
-| Updated | 2027-01-02 03:43 +0000 |
+| Updated | 2027-01-02 04:25 +0000 |
 | Region | 7600-10850 x 5700-8450 |
-| What | R68: the tracks of the slices west of x 8244 (and s2's) where they cross channel 2's rows, y 6340-6400; then the array re-reads that name this file: R73, R74, R66, R71 |
+| What | R81: this file's ties made firm on a band's width; R103: the end copies of rows A, C and B; then R66/R71's free ends outside the two cells |
 | Branch | cdp2 |
 | Status | tracing (part merged 80eb31e at 2027-01-02 04:24 +0000) |
