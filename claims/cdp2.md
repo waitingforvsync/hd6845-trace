@@ -7,8 +7,8 @@ merged, or by `tools/claim.py release` if it is abandoned.
 |---|---|
 | Who | tom-seddon |
 | Claimed | 2027-01-01 22:09 +0000 |
-| Updated | 2027-01-02 00:06 +0000 |
-| Region | 7800-8100 x 6800-8330; 7300-8700 x 6800-6900 |
-| What | R54, R55: piece ga's through line (the metal x 7988 south, the legs to the pad (7878,8315)) and the knot of channel 2 west of the slices, with every statement that joins the chain output to the west row |
+| Updated | 2027-01-02 03:43 +0000 |
+| Region | 7600-10850 x 5700-8450 |
+| What | R68: the tracks of the slices west of x 8244 (and s2's) where they cross channel 2's rows, y 6340-6400; then the array re-reads that name this file: R73, R74, R66, R71 |
 | Branch | cdp2 |
 | Status | tracing (part merged 7b259da at 2027-01-02 03:42 +0000) |
