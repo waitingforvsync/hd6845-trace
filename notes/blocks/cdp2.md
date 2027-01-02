@@ -1596,7 +1596,7 @@ copy, `r11_b0` and `r10_b5` in particular.
   tools/sameconn.py 5e43dfe6`: `connections identical`.
 - Checked and found as drawn (1-2 px maps of all five shots; 6x views). `gh`: not a metal contact (the line's metal
   starts at x 8720 and the box's centre is plain); the head's north outline (y 7351-7354) runs straight into the box's
-  north ring with no notch at x 8686-8694, at 1 px in both metal shots and both stripped shots of chip 2 and chip 1's
+  north ring with no notch at x 8686-8694, at 1 px in both metal shots, chip 2's stripped shot and chip 1's
   fringed one, the south line (y 7374) likewise; the band's sliver (x 8689-8692) is closed at both ends; field to the north,
   pink under the metal to the east; the land's edge under the metal is one bar at y 7372-7376 in four shots, so the new `D`
   fits. `ga`: the green band (y 7086-7092) is no hole: it spans x 7978-8008, 8 px past the metal's edge, the clean shot's
