@@ -11,4 +11,4 @@ merged, or by `tools/claim.py release` if it is abandoned.
 | Region | 7600-10850 x 2950-5700 |
 | What | R74: the poly rows of the channels where they pass under each supply rail (the big channel y 4544-5110, channel B/C, row A's foot, ra_eq_r9's and db_b6's rows), each read over the rail's width; then R66 and R71: the free ends of cdp1_reg, cdp1_xor and cdp1_nor |
 | Branch | cdp1 |
-| Status | tracing (part merged 3b88bd4 at 2027-01-02 11:35 +0000) |
+| Status | tracing (part merged 47f04d7 at 2027-01-02 12:25 +0000) |
