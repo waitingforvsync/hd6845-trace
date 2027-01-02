@@ -7,8 +7,8 @@ merged, or by `tools/claim.py release` if it is abandoned.
 |---|---|
 | Who | tom-seddon |
 | Claimed | 2027-01-02 10:42 +0000 |
-| Updated | 2027-01-02 11:37 +0000 |
+| Updated | 2027-01-02 12:26 +0000 |
 | Region | 7600-10850 x 2950-5700 |
-| What | R74: the poly rows of the channels where they pass under each supply rail (the big channel y 4544-5110, channel B/C, row A's foot, ra_eq_r9's and db_b6's rows), each read over the rail's width; then R66 and R71: the free ends of cdp1_reg, cdp1_xor and cdp1_nor |
+| What | R11: the 14 contacts of tools/padjoin.py --file cdp1 (trap 16), then R101: the pads of run 3's lines; then R81 (pieces p1, pt and the two load ties) and R28 (the places where wires cross into other blocks) |
 | Branch | cdp1 |
 | Status | tracing (part merged 47f04d7 at 2027-01-02 12:25 +0000) |
