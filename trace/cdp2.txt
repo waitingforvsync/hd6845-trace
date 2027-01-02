@@ -631,7 +631,8 @@ M 7988,7085 y7107 w=14
 # Run 8 (R54, 2027-01-02): the line re-read along its whole length: one metal from pad to pad, no arm, no contact on
 # the way, no pad but the two at its ends. The two horizontal legs stand at y 7381-7399 and y 8205-8224
 # (tools/px.py col 7968 7368 7406 2, col 7915 8194 8232 2: drawn 2 px south of where they were).
-M 7988,7103 y7390 x7950 y8214 x7880 y8321 w=14
+# (review round 17: the south leg's body is x 7940-7954 in both metal shots, tools/px.py row 7650 7932 7964 2: was drawn 3 px east)
+M 7988,7103 y7390 x7947 y8214 x7880 y8321 w=14
 N M 7988,7200 cdp2_w6845s
 @alias rst_b cdp2_w6845s
 P 7970,6828:8004,6862

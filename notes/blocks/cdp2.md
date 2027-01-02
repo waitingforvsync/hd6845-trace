@@ -1135,7 +1135,7 @@ chip 2's two shots and the clean shot), overlay `r8_pads_ov.png`.
 | Stretch | What was measured | Result |
 |---|---|---|
 | north leg, x 7981-7996, y 6862-7385 | `tools/t.sh cdp2 tl3_thin.py 7979 7997 6862 7385 --thr 176 --min 8` | dark in both chips only on bars of 8-10 px at y 6873, 6897 (the two edges of `rst_cnt`'s row y 6888), 6938, 6961 (`eof`'s row of `tc2_sr_s`), 7007 (the source's north edge), 7023, 7050 (the gate row), 7066, and 19 px at y 7087-7105 (the output box: run 7, piece `ga`); no stretch dark in one chip only |
-| south leg, x 7943-7957, y 7392-8205 | `tl3_thin.py 7941 7959 7392 8205 --thr 176 --min 8` | bars of 8-10 px only: y 7459, 7482, 7502, 7526 (the rows of `r10_b5_q`, `r10_b6_q`) and eight at y 7828-7990 (the four rows of channel 3); none longer |
+| south leg, x 7940-7954 (drawn 3 px east until review round 17), y 7392-8205 | `tl3_thin.py 7941 7959 7392 8205 --thr 176 --min 8` | bars of 8-10 px only: y 7459, 7482, 7502, 7526 (the rows of `r10_b5_q`, `r10_b6_q`) and eight at y 7828-7990 (the four rows of channel 3); none longer |
 | pad leg, x 7873-7890, y 8220-8298 | `tl3_thin.py 7871 7889 8220 8298` | no dark stretch |
 | the two horizontal legs | `tools/px.py col 7968 7368 7406 2 metal,metal1,acid1b`; `col 7915 8194 8232 2` | metal y 7381-7399 and y 8205-8224 between its edge lines, the clean shot pink (protected) on the same rows; views `r8_corner.png`, `r8_pads.png`: one metal round all four corners in both chips |
 | an arm leaving the line (trap 41) | `tools/eof_marm.py v 7988 6865 7385 --w 14`, `v 7950 7395 8205`, `v 7880 8222 8296`, `h 8212 7890 7942` | no flank without its edge line on any leg |
@@ -1146,7 +1146,8 @@ chip 2's two shots and the clean shot), overlay `r8_pads_ov.png`.
 
 Geometry corrected (an outline each; `sameconn.py` above): the south pad is drawn where its hole is, `C 7879,8321` in
 `P 7858,8305:7898,8335` (it stood 6 px north: bright centre y 8318-8326 in chip 2, 8321-8324 in chip 1, the clean shot's
-hole y 8315-8327, x 7874-7886); the two horizontal legs 2 px south (`M 7988,7103 y7390 x7950 y8214 x7880 y8321`). The
+hole y 8315-8327, x 7874-7886); the two horizontal legs 2 px south, and after the review the south leg 3 px west
+(`M 7988,7103 y7390 x7947 y8214 x7880 y8321`). The
 notes and `ports.d/cdp2.txt` go on calling the pad "(7878,8315)"; the port's line gives its extent.
 
 **Piece `knot`: the rows at x 7780-8110, y 6780-6910** (R54's row, R55). As `busl` run 19 corrected it
@@ -1701,6 +1702,43 @@ copy, `r11_b0` and `r10_b5` in particular.
   chip 2's stripped shot separates nothing, and the west end is chip 1 only.
 
 Round 16 (at 5e43dfe6): no findings that change a connection.
+
+Round 17 (full review of run 8's batch of three re-read pieces, R54 and R55: `thru`, `knot`, `chainw`; one fresh Fable 5.2
+reviewer, started by the tracing session; 2027-01-02 03:20 +0000; 16 images, in `cache/scratch/cdp2/review-17/`). Told to
+suspect: in `thru` the south leg (read from text tests, its middle only at 1.6x), the corner at (7950,8214) and the gap to
+`cdp3`'s pad on the same track, the dark stretch over the box, a second poly at either end pad, a contact on the rows
+y 6888 and y 6943-6962, the three shapes moved in the run; in `knot` the field on y 6845 under `eofw`'s metal, the turn
+column in a 32 px gap between two thin metals, the west row (read at 2.35x under nine metals and two rails), the U's
+east column; in `chainw` the stretch under the rail x 8595-8645 and the dark ring at (8404,6898).
+
+- No finding that changes a connection.
+- One geometry note, confirmed and fixed: the south leg was drawn x 7943-7957 and its body is x 7940-7954 in both metal
+  shots (`tools/px.py row 7650 7932 7964 2 metal,metal1,acid1b`, and `row 8100`: bright at x 7942-7952, the edge lines at
+  x 7936-7938 and x 7956-7958). Now `M 7988,7103 y7390 x7947 y8214 x7880 y8321 w=14`. `tools/t.sh cdp2 sameconn.py
+  2d1100bb`: `connections identical`; `.venv/bin/python tools/sameconn.py 2d1100bb`: `connections identical`.
+- Checked and found as drawn. `thru`: one metal from pad to pad (`tools/tl5_tracks.py` on all five legs: row-edge bars and
+  the box's stretch only; the whole length at 3-5x in both metal shots and the clean shot); an edge line on both flanks
+  of every leg (`tools/eof_marm.py`), both corners plain with bare ground beyond in both chips; bare ground y 8228-8278
+  between the corner and `cdp3`'s pad; the rows at y 6888, 6952, 7039, 7472, 7517 and the four at y 7839-7980 solid poly
+  through the centre in all three stripped shots, with the end pad's hole as the control, the metal keeping its width;
+  the box y 7066-7106 the same picture, value for value, as `rax`'s master box under `tc1_ns3`'s metal (`tools/px.py col
+  7902 5274 5338`); at both end pads the metal from one side only and the poly leaving west only; the moved shapes on
+  their features (legs y 7384-7396 and y 8208-8223, hole y 8316-8327). `knot`: field on y 6845 at x 7834-7850 four ways
+  (the clean shot pink 198/119/122 like the field row y 6822, against cream on y 6802 and y 6888; chip 1's fringed shot
+  green over red; chip 2's stripped shot blue 85-96 like field; both metal shots bright down x 7838 from y 6818 to 6872
+  with no edge line at y 6836 or 6858); the turn column x 7811-7825 poly without a break from y 6848 to 6892; the west
+  row at 4.8x straight, without a pad, solid under both wide metals, and without a branch (`tools/eof_tee.py`); the U's
+  east column and the pad (7335,6845) as claimed; 10 px of ground on y 6802 at x 7880-7888 and between the rows at
+  x 7862. `chainw`: no poly on y 6888 from x 8090 to 8672 (under the rail x 8595-8645 no edge line at y 6876-6900 in
+  either metal shot, the clean shot grey-khaki where the row y 6845 is cream; ground at x 8653-8668, the row from
+  x 8678). The rings at (8404,6898) and the spot at (7605,6830) are on chip 2 only. The extraction has `rst_b` and
+  `rst_cnt` as separate nets.
+- Could not check: the metal across the box's north outline bar (y 7066-7075), where no shot shows the metal's own
+  lines (the east line on y 7070-7092 is in the clean shot too, so it is the box's own; continuity there rests on
+  `rax`'s copies and on the margin lines of the two fringed shots); the south leg y 7540-7820 was viewed at 3.5x, not
+  4x; `tools/unsure.py` was not run.
+
+Round 17 (at 2d1100bb): no findings that change a connection.
 
 ## Correction from the coordinating session (2026-11-15)
 
