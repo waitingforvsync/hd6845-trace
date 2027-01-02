@@ -2,7 +2,7 @@
 """cdp1, re-read item R74: the big channel's six stepped lines, which tools/rdp3_r74.py leaves out (text).
 
 usage: cdp1_r74.py segs                    the twelve straight stretches, each through tools/rdp3_r74.py --row
-       cdp1_r74.py stair [X0 X1 STEP]      the staircase x 9412-9580 cut down every STEP px (default 9396 9612 6)
+       cdp1_r74.py stair [X0 X1 STEP]      the staircase x 9423-9580 cut down every STEP px (default 9396 9612 6)
        cdp1_r74.py cut X Y0 Y1             one such cut anywhere: the poly rows found down column X
 
 tools/rdp3_r74.py takes a row from the bounds of its trace item, so a line drawn as one path with a
@@ -39,8 +39,8 @@ SEGS = [
     ('db_b4 (slice 1)', (4893, 8857, 9512), (4937, 9555, 10850)),
     ('db_b5 (slice 0, row A)', (4937, 8509, 9487), (4981, 9530, 10850)),
     ('hsw_eq_r3', (4981, 8340, 9462), (5024, 9505, 10850)),
-    ('db_b6', (5024, 8340, 9437), (5068, 9480, 10850)),
-    ('db_b7 (slice 2, row A)', (5068, 9290, 9412), (5110, 9455, 10850)),
+    ('db_b6', (5024, 8340, 9444), (5068, 9487, 10850)),
+    ('db_b7 (slice 2, row A)', (5068, 9290, 9423), (5110, 9466, 10850)),
 ]
 
 

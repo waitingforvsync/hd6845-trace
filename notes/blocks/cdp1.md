@@ -805,7 +805,11 @@ y 3579-3582 (`px.py col 9207 3528 3590 3 acid1b`). The edge is in the dark band 
 lies there too): drawn x 9214. **Slice 1 differs**: down x 8813, under its rail's margin, the clean shot has tan, the
 gate channel-bright (241-250 / 152-185 / 117-130) and tan, and down x 8800 neither poly nor a diffusion on the gate's
 rows (`px.py col 8813|8800 3528 3590 3 acid1b`; `row 3556 8806 8850 2 acid1b,metal`: channel-bright from x 8808). Its
-poly ends at about x 8806 and its channel begins there: drawn `D 8810,3523:8962,3606`, the arm from x 8804; 152/23. The
+poly ends at about x 8806 and its channel begins there: drawn `D 8810,3523:8962,3606`, the arm from x 8804; 152/23.
+(**Corrected 2027-01-02, run 6, review round 6**: the line at x 8800-8806 is the active area's edge, not the poly's end.
+The arm runs on over field to its own end line at x 8788-8792: `px.py row 3556 8772 8824 2 acid1b,metal,metal1` has
+poly over field at x 8794-8798, salmon 195-205 / 130-149 / 90-96 and bright in both metal shots between the two lines.
+Drawn from x 8790 again; the channel and 152/23 are unchanged.) The
 reviewer placed slice 1's edge only by the other slices (x 8820-8826): the 14 px further west are the tracer's reading.
 
 The load in slice 1: `tools/t.sh cdp1 wl_edges.py col 9095 3535 3660`: y 3568 and y 3637 (drawn y 3570-3638);
@@ -859,9 +863,10 @@ What joins the cell in this file (the stubs of x, the row-long line, the input p
 
 ## Run 6 (2027-01-02): re-read items R74, R66, R71 and R103
 
-Re-reading only: three pieces. **No connection changed.** Three shapes did, none on a new net and none making a
-transistor: two poly stubs added and one rail's end moved (`tools/t.sh cdp1 sameconn.py ba2bfa94` and `.venv/bin/python
-tools/sameconn.py ba2bfa94`: `connections identical`; 341 transistors and 256 nets in the file as before, the full
+Re-reading only: three pieces. **No connection changed.** Six shapes did, none on a new net and none making a
+transistor: two poly stubs added and one rail's end moved, and from review round 6 two diagonals of the staircase
+moved 7-10 px east and slice 1's NOR gate arm drawn to its own end (`tools/t.sh cdp1 sameconn.py ba2bfa94` and `.venv/bin/python
+tools/sameconn.py ba2bfa94`: `connections identical`, before the round; after it, against 5887e198: Review; 341 transistors and 256 nets in the file as before, the full
 extraction 0 errors, 0 warnings). One tool is new, `tools/cdp1_r74.py`. Views in `cache/scratch/cdp1/r6run/` (not in git).
 
 ### Piece `r74` (R74): the poly rows under the rails. None steps a track; the layers are as drawn
@@ -895,15 +900,15 @@ The channels of this block were drawn in the first session from `tools/cdp1_unde
 - **The six stepped lines**, which `rdp3_r74.py` leaves out (it takes a row from its item's bounds, and these are paths
   with a diagonal): `.venv/bin/python tools/cdp1_r74.py segs` gives it each straight stretch as a row: twelve stretches,
   65 crossings, no STEP, largest offset 4 px.
-- **The staircase** (x 9412-9580, between the VCC rail x 9375-9425 and the VSS rail x 9551-9603): `.venv/bin/python
+- **The staircase** (x 9423-9580, between the VCC rail x 9375-9425 and the VSS rail x 9551-9603): `.venv/bin/python
   tools/cdp1_r74.py stair 9390 9624 6` finds the poly rows down a column every 6 px (in the open by chip 2's metal shot's
   colour, under the rails by the clean shot's). Six rows at every column that is not a rail's edge line, each moving
   down one track without a break:
 
   | Line | From track | To track | Its diagonal, by the cuts |
   |---|---|---|---|
-  | `db_b7` (slice 2, row A) | 5068 | 5111 | x 9414 (5067, under the VCC rail's edge) to x 9468 |
-  | `db_b6` | 5025 | 5068 | x 9444 to x 9492 |
+  | `db_b7` (slice 2, row A) | 5068 | 5111 | x 9423 to x 9466 (5067 at x 9414, 5083 at 9438, 5101 at 9456, 5111 at 9468): it begins at the VCC rail's east edge, not under it. Drawn x 9412-9455 until review round 6 |
+  | `db_b6` | 5025 | 5068 | x 9444 to x 9487 (5033 at x 9450, 5044 at 9462, 5060 at 9480). Drawn x 9437-9480 until review round 6 |
   | `hsw_eq_r3` | 4981 | 5024 | x 9468 to x 9510 |
   | `db_b5` (slice 0) | 4938 | 4981 | x 9492 to x 9534 |
   | `db_b4` (slice 1) | 4895 | 4937 | x 9510 to x 9558 |
@@ -1147,6 +1152,45 @@ g2's gate, the load's side piece, two comments; no label added): `tools/t.sh cdp
 `connections identical`, and `.venv/bin/python tools/sameconn.py 235fc53c` ends `connections identical`.
 
 Round 5 (at 235fc53c): no findings that change a connection.
+
+**Round 6 (full review of run 6's batch of three re-read pieces, R74, R66, R71 and R103: `r74`, `ends`, `r103`), 2027-01-02
+12:19 +0000**, one fresh agent on Claude Fable 5.2, started by the tracing session; 24 images in
+`cache/scratch/cdp1/review-6/`. Told to suspect: the two ends of the staircase under the rails (`db_b3` landing on track
+4893, track 4850 empty under the VSS rail, where `db_b7`'s diagonal begins); rows placed by a tool at seven columns a
+rail; slice 0's rails, which step themselves; the line y 5177 under the rail x 9162-9212; the rail's new north end; the
+feedback diffusion's ends, read on one row and one column; the NOR line's west end; whether the two stubs are the write
+line's poly and end where drawn; the row ends read from 2.2x mosaics; the ground contact at the west ends.
+
+- **What it checked**: the rows by a scan of its own, the clean shot every 2 px across all eleven rails and slice 0's
+  two (big channel, channel B/C, row A's foot, y 4372, 4459, 4505), and their open stretches in chip 2: none steps. The
+  staircase at 4x in the clean shot and chip 2's metal shot: six in, six out, in order; `db_b3` lands on 4893 under the
+  VSS rail, track 4850 is empty there and in the gap to the pad (9637,4850). The line y 5177: diffusion under the rail
+  x 9162-9212 (20 px wide, plain in the open on both sides). The rail's north end: half-bright metal from y 3400 in
+  both chips across x 8428-8464, one metal, no contact. `ra_eq_r9`'s line closed at x 8776 and x 10766; the XOR's A gate
+  free at five copies; the feedback diffusion at eleven copies and at row C's slice 2. Both stubs: one poly with the
+  leg, closed at x 8386 and x 8778, field west, no contact (4.3x, three shots). Rings at the ground and grounded-poly
+  contacts of both west ends. The east ends of rows A and C, rows B and rows D/E at both ends (3-3.5x, two shots).
+  `sameconn.py ba2bfa94`: identical.
+- **Finding 1, geometry only, confirmed and fixed**: `db_b7`'s diagonal was drawn about 10 px west of the poly
+  ((9412,5068) to (9455,5110)), and `db_b6`'s 6-8 px west. The tracer's own cuts say the same (`tools/cdp1_r74.py
+  stair`: 5083 at x 9438, 5101 at 9456, 5111 at 9468; 5044 at x 9462, 5060 at 9480, 5068 at 9492), and the tracer had
+  read them as agreeing with the drawing. Drawn x 9423-9466 and x 9444-9487. The other four diagonals are within 3-5 px
+  by the same cuts and stay.
+- **Finding 2, geometry only, confirmed and fixed**: slice 1's NOR gate arm (`P 8804,3545:8998,3568`, run 5's shape)
+  runs on west to its end line at x 8788-8792 as poly over field; the line at x 8800-8806, which run 5 took for its
+  end, is the active area's edge. `tools/t.sh cdp1 px.py row 3556 8772 8824 2 acid1b,metal,metal1`: pink and grey field
+  to x 8788, the end line, salmon poly over field at x 8794-8798 (bright in both metal shots), the edge line, channel
+  from x 8808. Drawn from x 8790; the transistor is 152/23 as before. Run 5's text is corrected where it stands.
+- **Not checked by the reviewer**: free ends of the three cells beyond the named ones and the tool's list; the interior
+  of `cdp2_cmp` at the end copies beyond the four named items; the XOR's A end and the row-end views were below 4x
+  (3.3-3.5x); the rows' placement under the rails rests on colour in the clean shot and chip 2, the edge-line placement
+  in chip 1's metal shot was not repeated.
+
+After the fixes (`git diff 5887e198 -- trace/cdp1.txt`: the two diagonals, the arm's west end, one comment; no label
+added): `tools/t.sh cdp1 sameconn.py 5887e198` ends `connections identical`, and `.venv/bin/python tools/sameconn.py
+5887e198` ends `connections identical`.
+
+Round 6 (at 5887e198): no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
 
