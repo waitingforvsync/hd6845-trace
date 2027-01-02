@@ -11,4 +11,4 @@ merged, or by `tools/claim.py release` if it is abandoned.
 | Region | 7600-10850 x 5700-8450 |
 | What | R68: the tracks of the slices west of x 8244 (and s2's) where they cross channel 2's rows, y 6340-6400; then the array re-reads that name this file: R73, R74, R66, R71 |
 | Branch | cdp2 |
-| Status | tracing (part merged 7b259da at 2027-01-02 03:42 +0000) |
+| Status | tracing (part merged 80eb31e at 2027-01-02 04:24 +0000) |
