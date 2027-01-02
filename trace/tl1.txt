@@ -51,8 +51,8 @@ C 2803,3643
 # (2535-2790 x 3170-3290) recurs here at 0,+1041 with score 0.93; geometry is that unit's,
 # moved, checked on b2.png.
 #   tl1_w4243 = NOT tl1_w4287
-D 2598,4248:2655,4299                 # node under R1 (y 4248-4275), gate, down to the VSS box
-D 2598,4295:2652,4345                 # rail box below, VSS contact
+D 2598,4248:2648,4299                 # node under R1 (y 4248-4275), gate, down to the VSS box. East edge: a line at x 2646-2650 under the rail on the gate's row, 8 px inside the rail's own edge line (x 2656-2660), in both metal shots and the clean shot; drawn to x 2655 until run 13 (R42)
+D 2598,4295:2648,4345                 # rail box below, VSS contact (east edge as the node's, run 13)
 C 2622,4318
 D 2540,4231:2602,4268                 # node, part west of the rail
 B 2538,4229:2582,4265
@@ -69,7 +69,7 @@ P 2352,4271:2390,4303
 C 2370,4287
 N P 2450,4284 tl1_w4287
 # load
-D 2650,4246:2725,4269
+D 2644,4246:2725,4269                 # the load's strip, from the node east through the gap (two 7 px edge lines with plain ground between, y 4250-4266 there)
 D 2720,4241:2792,4266                 # onto tla's VCC box (2785-2842, 4190-4262; contact (2806,4205))
 D 2785,4255:2842,4338                 # that box is one diffusion about y 4188-4338 with three contact rings (review round 1, 3.7x in metal, metal1, acid1b, review-1/invvcc.png; confirmed by the tracer): the lower part and its two contacts
 C 2805,4265
@@ -94,7 +94,7 @@ B 2712,4291:2748,4318
 # gate 1), u8b.png (load), b3.png.
 D 2550,4822:2600,4972                 # part west of the rail
 D 2596,4840:2664,4962                 # part under the rail
-D 2600,4778:2662,4845                 # rail box above, VSS contact (elongated ring in the metal)
+D 2600,4778:2650,4845                 # rail box above, VSS contact (elongated ring in the metal); its east edge is a line at x 2646-2650 inside the rail on the rows y 4804-4813 (drawn to x 2662 until run 13)
 C 2620,4810 s=24x36
 D 2600,4950:2652,5000                 # rail box below, VSS contact
 C 2620,4982
@@ -146,7 +146,7 @@ M 2500,4882 y5232
 # of the inverter's tie above and of tla's inverter tie; between it and the tail's tongue a bar x 2730-2735.
 # Band / 10 px of dark / centre is the row pattern of the inverter's tie. Not seen: poly through that dark top
 # band (as at every buried contact). Nothing else leaves the box: field east (x 2760-2774) and south of it.
-D 2660,4866:2678,4922                 # the node between the two gate rows runs on east of R1 at full height through the gap to about x 2678 (review round 10: no edge line at y 4880 or y 4908 at x 2673 in either metal shot, plain from the one row's edge line to the other's); it necks down to the strip before thin W
+D 2645,4824:2679,4964                 # the whole active area runs on east of R1 through the gap to about x 2679, from y 4824 to y 4964 (run 13, R46): a ladder of five cells between the rail's edge line and a straight line at x 2678-2682, 4-6 px inside thin W's own edge line: a strip north of gate 1 (y 4824-4837, diffusion's colour against the field north of the line y 4817-4823), gate 1, the node (review round 10: no edge line at y 4880 or y 4908 at x 2673, plain from the one row's edge line to the other's), gate 2, a strip south of it (y 4950-4963; field south of the line y 4964-4970). No line crosses either gate row between the rail and x 2678, and the rail's edge line has no second line beside it on these rows. So both pull-downs are 129 wide (drawn 114 until run 13: only the node's part of the gap was drawn). The node necks down to the strip before thin W
 D 2660,4880:2712,4908                 # the node's strip, under thin metal W
 D 2706,4847:2785,4913                 # the load's diffusion, full height, from W's east edge under the plate to the VCC box
 D 2780,4845:2832,4916
@@ -185,8 +185,8 @@ P 2540,4668:2573,4688                 # east end of tl1_w4678's row, on the box
 # (2620,4810)).
 D 2580,4670:2657,4782
 D 2650,4670:2702,4698
-P 2540,4708:2590,4728
-P 2582,4702:2670,4722                 # ends at x 2668-2671 (an end line, bare ground from x 2674 in both metal shots, here and at the copies: tools/tl1_rowend.py trace/tl1.txt:189; drawn to x 2680 until run 12, review round 12)
+P 2540,4708:2600,4728                 # the lower part of the row runs to about x 2600: the step up of 6 px lies at x 2593-2602 (lines y 4704-4708 and 4732 at x 2586-2592, y 4700-4702 and 4732 at x 2594-2600, y 4698-4702 and 4728 from x 2602, at all three places of this file); drawn at x 2582-2590 until run 13 (R35(b))
+P 2594,4702:2670,4722                 # ends at x 2668-2671 (an end line, bare ground from x 2674 in both metal shots, here and at the copies: tools/tl1_rowend.py trace/tl1.txt:189; drawn to x 2680 until run 12, review round 12)
 # gate 2: from a pad with a contact (2555,4767) under the south end of the thin metal
 # x 2557-2573; its poly runs on east past the rail, under thin metal W (salmon there,
 # y 4745-4763) and further (seen to about x 2762: not drawn beyond x 2715)
@@ -244,7 +244,7 @@ N P 2620,4362 tl1_w4360
 #   tl1_w4070 = NOT( rcs_x1  OR  tl1_w3636 AND tl1_w3752  OR  tl1_w4287 )
 # Its own VSS box below the stack (y 4170-4215), where the master has the NOR's.
 @inst tl1_ub 0,-608
-D 2600,4170:2655,4215
+D 2600,4170:2648,4215                 # east edge about x 2646 (the clean shot's tan ends there; run 13)
 C 2622,4188
 # the copy's VCC box (x 2778-2838, y 3948-4042) is not tla's: its contact, an elongated ring
 # (2790-2822, 3932-4022) in both metal shots, specks in the clean shot from y 3940 to y 4015 (g7_cvcc.png, 4x;
@@ -288,7 +288,7 @@ D 2778,4410:2834,4480
 C 2803,4447 s=22x40
 # The stack under R1 and in the gap west of it: VSS box, gate 1 (the row y 4452-4470), gate 2
 # (the row y 4492-4510), the node (y 4520-4562).
-D 2578,4428:2650,4530
+D 2573,4428:2644,4530                 # between its two edge lines (run 13, R35(b), R46): west x 2568-2574 in the clean shot under the thin metal's margin, east x 2640-2646 inside the rail in both metal shots and the clean shot on the rows of gate 1, gate 2 and the band between, at all three places of this file (tan west of it, pink field east of it); drawn x 2578-2650 until then
 P 2540,4452:2668,4470
 P 2540,4492:2658,4510
 # the node: under R1, a part west of the rail with a buried contact (heavy box 2552-2575,
@@ -313,8 +313,8 @@ P 2683,4486:2724,4499
 # (orange-brown in both metal shots, unlike the plain ground east of gate 2 of tl1_ub) and
 # turns south under thin W (x 2680-2693) into the top bar of the plate of the unit below
 D 2610,4555:2652,4595
-P 2606,4565:2692,4585
-P 2680,4565:2693,4600
+P 2596,4565:2692,4585                 # west end: an end line at x 2592-2596 in both metal shots, 11 px west of the diffusion's west edge (x 2606-2608 in the clean shot); drawn to x 2606 until run 13 (R35(b))
+P 2674,4565:2693,4600                 # the row and the west part of the bar below are one poly about 20 px wide (the bar's west end line x 2670-2674); drawn 13 wide until run 13 (R35(b)). It lies on field
 @end
 @inst tl1_ua 0,-608
 # In the copy the node has the row of tl1_w4287 on its west box (the inverter's input) and

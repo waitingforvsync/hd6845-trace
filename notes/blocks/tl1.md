@@ -7,24 +7,23 @@ Package `tl1` (part 1 of 6 of the top-left logic). Trace: `trace/tl1.txt`. Views
 
 ## Status
 
-2027-01-02 07:25 +0000, **run 12** (Tom Seddon, on Claude Fable 5.2; six re-read pieces in two batches: R20 kind (2) and its
-converse, R11, R94, R33; then R28; all for this file). **The strip is traced, as run 10 left it; run 12 changed one poly row's length in the cell `tl1_ub` and no
-connection** (`P 2582,4702:2670,4722`, drawn 10 px too far east; from review round 12; run 11 changed one contact's length). Full extraction 2,580 nets, 5,421 transistors, 0 errors, 0 warnings; `trace/tl1.txt`
-holds 7 `?` items (thin metal W's, `tla`'s since its run 10; the cells' ties for other packages' copies: Not done).
+2027-01-02 08:26 +0000, **run 13** (Tom Seddon, on Claude Fable 5.2; four re-read pieces in one batch: R46, R42, R35(b), R32(b),
+all for this file). **The strip is traced, as run 10 left it; run 13 changed widths and edges at the stacks on rail R1 and no
+connection** (`tools/sameconn.py`: identical, both ways). Full extraction 2,580 nets, 5,421 transistors, 0 errors, 0 warnings;
+`trace/tl1.txt` holds 7 `?` items (thin metal W's, `tla`'s since its run 10; the cells' ties for other packages' copies: Not done).
 
-- **R20 is done for this file** (Logic, "Run 12"): all 75 contacts are contacts, each looked at in four shots (54 on poly:
-  a square ring round one bright centre, a cream box with a green hole, a pitted box; 21 on diffusion under R1 and R2); none
-  lies on a box and none was accepted from a bright centre alone. The file's one free thin-metal end, the force line's at
-  (2699,18731), stands as run 8 read it: a stub over the last copy's poly row, no pad, no hole. No contact at the fourteen dark
-  stretches looked at again (the eleven in the strip, the three with nothing drawn beneath); the force line's other 75 are
-  run 7's four kinds.
-- **R11, R94, R33 are done for this file** (Logic, "Run 12"): the two contacts `tools/padjoin.py` lists lie on a rail drawn
-  in two pieces; the strip has no free poly end of trap 47's kind (one blunt stub over field beside a thin metal, one
-  corner); the stacks under R1 that the notes took from `tools/railprof.py` are as drawn at all three copies (the tool
-  calls the field between two boxes, y 4637-4672 in the master, diffusion: the drawing has the gap).
-- **R28 is done for this file** (Logic, "Run 12", piece F): its eleven crossings into `tl2` and `tla` (four metals, seven
-  poly rows) are each one wire for 100 px on both sides of the port.
-- R19 is done for the top-left strips and R87 (AMB-024) for the wide NOR: run 11 (Logic, "Run 11").
+- **R46 is done for this file** (Logic, "Run 13"): the gap between R1 and thin metal W is field between the gate rows of
+  the latch stacks at all three copies (each stack ends under the rail, at a line of its own inside the rail's edge line),
+  and **the wide NOR's whole active area runs through the gap to x 2679**: its two pull-downs are 129 wide, not 114. No
+  second strip lies under W on a stack's rows.
+- **R42 and R32(b) are done for this file**: the rail-edge gates and the three gate rows drawn as one poly across the gap
+  (the third gate of `tl1_ua`, the wide NOR's two) are as drawn, each orange between two dark lines in the gap's column
+  and with no line across it between the metals.
+- **R35(b) is done at the masters**: in `tl1_ua` the stack lies 5-6 px further west (x 2573-2644; its two gates 71/18 at
+  all 17 placings), the third gate's west end 10 px further west, its arm 19 wide; in `tl1_ub` the first gate row's step
+  lies 12 px further east. Left as drawn, within 3-5 px: `tl1_ub`'s stack edges, the rail boxes' contacts.
+- Done for this file before: R20, R11, R94, R33, R28 (run 12: all 75 contacts are contacts; the eleven crossings into `tl2`
+  and `tla` are one wire each); R19 and R87 (run 11).
 - What the strip holds (runs 1-10, below): the three latch copies and their loads' ties (firm), the wide NOR that drives
   `rcs_e4` (firm; its load 66/40), the force line of the MA output stages to its south end (`rst_ma`).
 
@@ -261,8 +260,9 @@ rcs_e4 = NOR(tl1_w4678, tl3_e3550)
   R1 (to x 2664), between two VSS boxes of the rail: above (y 4778-4845, elongated contact
   ring (2620,4810); `u8c.png`, 4.2x: tan without a break from the contact down to the gate) and
   below (y 4950-5000, contact (2620,4982)).
-- Two poly lines cross all of it: y 4843-4862 and y 4926-4946 (W/L about 114/20 each: the
-  widest pull-downs of the column, which fits a line with 17,000 px of wire). The part
+- Two poly lines cross all of it: y 4843-4862 and y 4926-4946 (W/L 129/19 and 129/20: the
+  widest pull-downs of the column, which fits a line with 17,000 px of wire; **2027-01-02, run 13**: the active area
+  runs on through the gap east of R1 to x 2679 under both rows, "Run 13", piece A; 114 until then). The part
   between them is the node. That the part west of the rail and the part under it are one
   diffusion rests on the outlines running across the rail's edge, as in `tla`'s units (the
   etch line sits on x 2600); if they were two, both gates would still be on the node.
@@ -1463,6 +1463,86 @@ the port. **None is a false join.**
 | 8, 9 | `rcs_x1`, row y 5372; `tl3_e3550`, row y 5460; ports x 2817 | `r28_p89.png` (3x, x 2712-2922): orange in the open on both sides of R2, salmon under it | one poly each |
 | 10, 11 | `tl1_w6022`, row y 6195; `tl1_w5936`, row y 6237; ports x 2817 | `r28_p1011.png` (4.5x, x 2712-2922): the same under R2 and the two thin metals east of it | one poly each |
 
+### Run 13 (2027-01-02): re-read items R46, R42, R35(b), R32(b) for this file; widths and edges changed, no connection
+
+Four pieces at the stacks on rail R1 (x 2600-2660, y 4170-4970 and the copies), read with one tool, `tools/tl1_r46.py`
+(`x X0 X1 Y0 Y1` a profile along a band of rows, `y Y0 Y1 X0 X1` down a band of columns, the band's mean colour at the
+master and at the copies -608 and +1345 side by side, in any shots). **Eleven lines of `trace/tl1.txt` changed, geometry
+only**: `tools/t.sh tl1 sameconn.py fbff7ce6` and `.venv/bin/python tools/sameconn.py fbff7ce6` both end `connections
+identical`. Views: `cache/scratch/tl1/r46/` (`m_up.png`, `m_lo.png`: the three copies in four shots; `nor_gap.png`;
+overlays `ov_ua.png`, `ov_nor.png`, 4x).
+
+**What the lines are there.** The rail's metal is x 2604-2652 and its east edge line x 2656-2660, on every row, field
+included; thin W's west edge line is x 2684-2688. Down the gap's middle (`tl1_r46.py y 4380 4800 2666 2676 --step 3`, four
+shots): field is 155-165/136-147/80-88 in chip 2's metal shot and 130-140/107-120 in chip 1's (y 4473-4518, 4647-4662,
+4728-4737); a diffusion that crosses (the nodes y 4533-4548 and y 4677-4686, the VSS strip y 4785-4788) is 167-175/130-139
+and 140-160/105-115 between two 7 px edge lines; a poly row is orange (blue under 66) between two dark lines. The tool's
+letters `d` and `f` are not to be trusted near that threshold (a column that touches the fringe at x 2664 reads `d` on
+field): the numbers and the lines decide.
+
+**Piece A (R46): the stacks' bands in the gap.**
+
+| Place | Rows | What the profiles show | Drawn |
+|---|---|---|---|
+| `tl1_ua`, gate 1, the band between, gate 2 | y 4456-4466, 4476-4488, 4496-4506 | **a second line at x 2640-2646 inside the rail**, 12 px west of the rail's edge line, in both metal shots and the clean shot (tan to x 2636, line x 2642-2646, pink from x 2650), at all three copies (`tl1_r46.py x 2632 2664 4476 4488 --layers metal,acid1b`); the gap beyond is field (y 4473-4518 above) | the stack ends at x 2644 (was 2650) |
+| `tl1_ua`, the node | y 4532-4548 | no second line: the node crosses the gap to W (trap 38's control) | as drawn |
+| `tl1_ua`, gate 3 | y 4568-4582 | one dark line x 2650-2660 (the diffusion's edge and the rail's, merged; the clean shot's line x 2654-2656), then orange without a line to W's edge line | diffusion to x 2652: as drawn; the poly one piece |
+| `tl1_ub`, gate 1, the band, gate 2 | y 4706-4718, 4728-4738, 4754-4766 | one dark line x 2650-2660 (clean shot x 2654-2660); the rows end at x 2666-2670; field between them in the gap | the stack ends at x 2657: as drawn |
+| `tl1_ub`, node and VSS strip | y 4674-4689, y 4782-4791 | diffusion through the gap between its own two edge lines | as drawn |
+| the inverter (y 4248-4299; not a cell) | gate row y 4278-4290 | lines at x 2646-2648 and x 2656-2660, the row's end line x 2668-2672 (`tl1_r46.py x 2636 2680 4278 4290 --dy 0 --layers metal,metal1,acid1b`); field in the gap but for the load's strip y 4250-4266 | node and rail box end at x 2648 (were 2655, 2652); the strip begins at x 2644 |
+| the copies' own VSS boxes | y 4170-4215; y 4778-4845 (the wide NOR's upper box) | east edge line x 2646-2650 (the NOR's on rows y 4804-4813, where the gap is field to W's own line) | x 2648 (was 2655) and x 2650 (was 2662) |
+
+**The wide NOR is different: its active area is a ladder of five cells in the gap** (`tl1_r46.py x 2636 2694 Y0 Y1 --dy 0
+--layers metal,metal1,acid1b` on each, and `y 4790 5010 2666 2678 --dy 0 --step 3` down the gap):
+
+| Rows | Between the rail and W | East end |
+|---|---|---|
+| y 4804-4813 (above) | field 163-166/138-153 (chip 2), 143-149/119-139 (chip 1); the box's own line at x 2646-2650 | W's line only, x 2684-2686 |
+| y 4826-4835, bounded north by a line y 4817-4823 | 165-168/128-139/88, 149-150/108-118/62: red minus green 30-40 against 12-25 on the row above; **no line at x 2646-2650** | **dark from x 2678** (to x 2686: a line of the diffusion's own, merged with W's) |
+| gate 1, y 4848-4860 | orange, 167-172/129-138/58 and 159-161/91-95/46 (gate 3 of `tl1_ua` over field in the same gap: 151-162/112-122, 121-142/64-83); no line between x 2662 and x 2676 | dark from x 2678 |
+| the node, y 4880-4906 | 168-170/128-142/87 | **plain to x 2680**, W's line x 2684-2686: the node goes on under W (review round 10) |
+| gate 2, y 4928-4938 | as gate 1 | dark from x 2678 |
+| y 4952-4961, bounded south by a line y 4964-4970 | as the strip y 4826-4835 | dark from x 2678 |
+
+So the diffusion runs from the rail through the gap to about x 2679 from y 4824 to y 4964, under both gate rows, and only
+the node goes on east. Until this run the gap held the node's piece alone (`D 2660,4866:2678,4922`, review round 10), so
+that the channels ended at the rail's edge: now `D 2645,4824:2679,4964`, **both pull-downs 129/19 and 129/20** (were 114).
+The strips north of gate 1 and south of gate 2 are the two VSS boxes' own diffusion carried east: the same nets. Gate 3 of
+`tl1_ub`'s copies and the tie boxes under W are not touched by it: down W's centre (`tl1_r46.py y 4540 4630 2693 2699 --step
+3 --layers acid1b`, three copies) the clean shot is tan to y 4549 (the upper node's strip), a line, pink-brown field and
+poly to y 4588, the plate's top bar y 4591-4606, and the tie box from y 4612: **no second strip under W that gate 3's row
+crosses** (its poly under W, x 2682-2690, is 223-236/151-169, duller than a channel).
+
+**Piece B (R42): the rail-edge gates.** The inverter's vertical gate in `tl1_ua` (run 5: x 2651-2672) reads x 2651-2673
+with its end line at x 2674-2678 at all three copies, and its cap the same: as drawn. The third gate's west end is an end
+line at x 2592-2596 in both metal shots and the clean shot at all three copies, 11 px west of the diffusion's west edge
+(the clean shot's line x 2606-2608; `tl1_r46.py x 2586 2612 4568 4582 --layers metal,acid1b`): drawn at x 2606, 4 px past
+the edge; now x 2596 (`busl` run 21 read 10-12 px on the copies l15 and l18).
+
+**Piece C (R35(b)): the masters' sizes.** Corrected where the reading is 5 px or more off at all three copies; edges are
+good to about 3 px.
+
+| Item | Read | Was | Now |
+|---|---|---|---|
+| `tl1_ua`, the stack (gates 1, 2) | west edge line x 2568-2574 in the clean shot (`tl1_r46.py x 2562 2582 4476 4488 --layers metal,acid1b`: tan from x 2576), east x 2640-2646 (piece A) | `D 2578,4428:2650,4530` | `D 2573,4428:2644,4530`: 71/18 each (72/18), at all 17 placings |
+| `tl1_ua`, gate 3's west end | piece B | `P 2606,4565:...` | `P 2596,4565:2692,4585` |
+| `tl1_ua`, gate 3's arm to the plate's bar | the bar's west end line x 2670-2674; about 20 wide | `P 2680,4565:2693,4600` | `P 2674,4565:2693,4600` (on field) |
+| `tl1_ub`, the step of the first gate row | the row is y 4708-4730 at x 2586-2592, y 4702-4730 at x 2594-2600 and y 4700-4725 from x 2602, at all three copies (`tl1_r46.py y 4694 4736 2586 2592 --layers metal`, and `2594 2600`, `2602 2608`): the step lies at x 2593-2602 (`bc3` run 3: about 15 px east of the drawing) | `P 2540,4708:2590,4728`, `P 2582,4702:2670,4722` | `P 2540,4708:2600,4728`, `P 2594,4702:2670,4722` |
+| `tl1_ub`, the stack's edges | west line x 2574-2576 (channel-bright from x 2578), east x 2652-2660 | x 2580-2657 | not changed (3-5 px) |
+| the rail boxes' contacts (2620,4420), (2628,4610) | on their pits at the master; `tl3`'s 13 px is its copy's | | not changed |
+| the column x 2552-2586, `rcs_x1`'s row end x 2598, the wide NOR's west edge x 2546-2550 | as drawn | | not changed |
+
+**Piece D (R32(b)): gate bands drawn as one poly across the gap.** Three in this file: the third gate of `tl1_ua` (three
+copies) and the wide NOR's two. Down the gap each is orange between two dark lines (`tl1_r46.py y 4550 4600 2666 2676`:
+lines y 4554-4564 and y 4586-4592, orange 150-167/108-122/50-59 between, at all three copies; `y 4836 4868 2664 2676 --dy
+0` and `y 4916 4948 ...`: y 4848-4862 and y 4926-4942), and along each row no line crosses between the rail's edge line
+and W's (piece A). The other rows that enter the gap end in it (the rows of `tl1_ub` at x 2666-2670, the inverter's at
+x 2668-2672, gate 1 of `tl1_ua` as the inverter's vertical gate) and are drawn so.
+
+Sizes that changed in the extraction: the two stacked gates of `tl1_ua` 71/18 (72/18) at every placing (`tl1` 3, and the
+copies of `tl3`, `tl4`, `tl5`, `lc1`, `lc2`, `bc2`, `eof`); the wide NOR's pull-downs 129/19 and 129/20 (114); the
+inverter's pull-down 50/18 (57/18). Nothing else.
+
 ## Ports
 
 | Name | Layer | Where it crosses | Direction | What |
@@ -1639,22 +1719,22 @@ the way; the row y 2812 ends on a pad (2830,2811) (`n10.png`).
 
 ## Not done
 
-**As it stands after run 12 (2027-01-02): nothing in the strip is undrawn, and nothing of it is left that these photos
-are known to settle.** Re-read items done for this file: R19 and R87 (run 11); R20, R11, R94, R33, R28 (run 12). Re-read items
-that still name `tl1`, none begun, for the next run of this package (`tools/brief.py tl1` prints each with its method):
+**As it stands after run 13 (2027-01-02): nothing in the strip is undrawn, and nothing of it is left that these photos
+are known to settle.** Re-read items done for this file: R19 and R87 (run 11); R20, R11, R94, R33, R28 (run 12); R46, R42,
+R35(b) and R32(b) (run 13). Re-read items that still name `tl1`, none begun, for the next run of this package
+(`tools/brief.py tl1` prints each with its method; `tools/tl1_r46.py` prints any band of rows or columns at the three
+latch copies side by side):
 
-- **R42** and **R46**: the rail-edge gates of the latch units on R1 (x 2600-2650), and the stacks' bands in the gap between
-  R1 and thin W (x 2689-2703). A start, from run 12's piece E: on the rows of gates 1 and 2 (y 4460, 4503) the clean shot
-  has the stack's east edge as a line at x 2642-2647, inside the rail; **on gate 3's row (y 4565-4585) the only lines
-  between x 2612 and W are the rail's own east edge line (x 2653-2659) and W's west edge line (x 2686)** (`tools/px.py row
-  4575 2650 2690 3 metal,metal1`: orange without a line from x 2662 to x 2680), so whether that channel's diffusion ends at
-  the rail's edge (drawn x 2652) or runs on through the gap is R46's question there (a width, and what lies south of the
-  row in the gap, beside the lower unit's tie box).
-- **R39**: poly stubs drawn "not followed" that end under or beside a rail, and each box-with-tab at the other units.
-- **R32** (a), (b), (d), (e) and **R61**: rows drawn onto pads across a gap, gate bands across the gap beside a rail, loads'
-  gate polys beyond their tie boxes, NOR node boxes' unread edges; the ties made firm on a "saddle" argument (run 9:
-  `tl1_ua`'s box south side, `tl1_ub`'s east side; run 10: the wide NOR's).
-- **R35(b)**: the cell masters' sizes (below).
+- **R39**: poly stubs drawn "not followed" or "seen going on" that end under or beside a rail, the pass transistors whose
+  far side rests on a `?B`, and each box-with-tab at the other units of its build. A start: `grep -n -i 'not followed\|not
+  drawn beyond\|goes on' trace/tl1.txt` gives eleven comments; those of a stub are line 192 (gate 2 of `tl1_ub` "seen to
+  about x 2762", which the line below it already calls another poly), line 493 (the vertical at x 2110 under MA1's metal),
+  line 508 (the top pad's poly east under R1). Not looked at in run 13.
+- **R32** (a), (d), (e): rows drawn onto pads across a gap between two metals (the nine tracks west of x 2540 and their
+  pads), the loads' gate polys 50 px beyond their tie boxes, the NOR node boxes' edges not looked at for a strip to another
+  pull-down (the wide NOR's box y 4874-4914; its east side is read: run 13).
+- **R61**: the ties made firm on a "saddle" argument (run 9: `tl1_ua`'s box south side, `tl1_ub`'s east side; run 10: the
+  wide NOR's): the flank test at each, all three copies.
 
 The list below is kept for its record; of its items only these are open, and none is a piece of tracing in this strip:
 
@@ -1662,9 +1742,8 @@ The list below is kept for its record; of its items only these are open, and non
   from the top unit to the pad (2697,6413), `sl_l3`, with uncertain stretches over the boxes; re-read item R41). The
   entry on W below is this package's earlier record of it.
 - The cells `tl1_ua` and `tl1_ub` keep their uncertain ties for the copies in `tl3`, `tl4`, `lc1`, `lc2`, `bc2`,
-  each to be read at its own place (run 9); and the cell masters' measured offsets (re-read item R35(b): the stack
-  5-7 px west, the third gate's arm 20 px wide where 13 is drawn) are not changed in the cells: sizes and edges,
-  no transistor.
+  each to be read at its own place (run 9). (The masters' measured offsets, re-read item R35(b), are corrected in
+  the cells since run 13.)
 - `rcs_e4`'s equation is marked only through `tl3`'s thin metal x 3948-3962 (trap 27; `tl3`'s).
 
 - The four `?` ties of the latch gates' loads: **done, run 9** (Logic): read at all three places each and drawn
@@ -1752,7 +1831,8 @@ The list below is kept for its record; of its items only these are open, and non
 - (Done since: the "second vertical poly x 2137-2147" and `tl1_w5936`'s poly north of its corner
   are the wire of run 5; the VCC box under R2 at (2785-2835, 6065-6130) is drawn by `tl2`, as the
   box of its lower inverter's load, contact (2803,6092).)
-- **Cell masters, re-read item R35(b)**, beyond the inverter's gate (done, run 5): the stack of
+- **Cell masters, re-read item R35(b): done, run 13** (2027-01-02; Logic, "Run 13", piece C: the stack now x 2573-2644,
+  the third gate's west end and arm and `tl1_ub`'s row step corrected). The record before it, beyond the inverter's gate (done, run 5): the stack of
   `tl1_ua` (gates 1 and 2) measures x 2573-2643 between its edge lines against 2578-2650 drawn
   (`tools/tl1_band.py x 2566 2604 4474 4488 2` and `x 2638 2662 4474 4488 2`: edge lines at
   x 2570-2572 and x 2642-2644 in the clean shot): the width is right (70 against 72; `bc2` read
