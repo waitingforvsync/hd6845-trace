@@ -1327,7 +1327,7 @@ digit of red per pixel; views `cache/scratch/tl1/r87/v1.png`, `v2.png`, 2.8x, al
 
 So AMB-024's reading stands with evidence of its own: the output's box, both gates and the load are on one node.
 
-### Run 12 (2027-01-02): re-read items R20 (kind 2), R11, R94, R33 for this file; one row's length changed
+### Run 12 (2027-01-02): re-read items R20 (kind 2), R11, R94, R33, R28 for this file; one row's length changed
 
 Five pieces, each a re-read at the places themselves with the tools earlier runs of these items left; **none of them
 changed anything in `trace/tl1.txt`**; the review of them found one row of the cell `tl1_ub` drawn 10 px too long (end of
@@ -1457,7 +1457,7 @@ the port. **None is a false join.**
 | # | Net, layer, port | Read | Result |
 |---|---|---|---|
 | 1-3 | `tl4_w4068`, `tl1_w2637`, `ck_out`; metal east from the pads (2826,2553), (2827,2637), (2830,2811); ports x 2852, 2852, 2856 | `tools/t.sh tl1 tl5_tracks.py h Y 2800 2966` for y 2553, 2637, 2811: no stretch without metal east of x 2856 (2863 in chip 2 at y 2811), to x 2966. Between the pad's centre and that metal, `tools/px.py row Y 2828 2864 2 metal,metal1,acid1b`: the ring (x 2834-2838, 6 px), a yellow stretch of metal (x 2840-2844: chip 1 131-180/117-173/52-82, green near red, not poly's orange), one more line of 6 px (x 2846-2850) and metal from x 2852. That second line is the east outline of the pad's poly box under the metal: the clean shot has the box (cream) to x 2842, its outline at x 2844-2848 and protected pink from x 2850 on | one metal from each pad east (trap 16: the dark is two 6 px lines with metal between, not 20 px of ground) |
-| 4 | `rcs_e4`, metal x 2494-2506 south onto `tla`'s pad (2497,5238); port y 5232 | `tools/t.sh tl1 tl5_tracks.py v 2500 5120 5236`: bars of 8-11 px at the two poly rows' edges underneath (y 5137-5212) and the pad's ring (y 5218-5235); chip 2 fails on y 5205-5235, chip 1 nowhere. `r28_p4.png` (4x, both metal shots and the clean shot, every trace outlined): chip 1 has the metal bright down to the ring, and the clean shot's protected pink strip under it runs to the pad's box; `tla`'s metal leaves the pad south and its poly east, as drawn | one metal onto the pad |
+| 4 | `rcs_e4`, metal x 2494-2506 south onto `tla`'s pad (2497,5238); port y 5232 | `tools/t.sh tl1 tl5_tracks.py v 2500 5120 5236`: bars of 8-11 px at the two poly rows' edges underneath (y 5137-5212) and the pad's ring (y 5218-5235); chip 2 fails on y 5205-5235 on the centre line, chip 1 nowhere (review round 13: chip 2 too is bright to y 5218 on the metal's west 6 px, x 2494-2498; both chips are dark on y 5220-5234, the ring, as on the pad's south side, y 5248-5260). `r28_p4.png` (4x, both metal shots and the clean shot, every trace outlined): chip 1 has the metal bright down to the ring, and the clean shot's protected pink strip under it runs to the pad's box; `tla`'s metal leaves the pad south and its poly east, as drawn | one metal onto the pad |
 | 5 | `sl_eq_r5_n`, poly row y 2591; port x 2817 | `r28_p5.png` (5x; metal, chip 2's stripped shot, clean shot; x 2712-2922): salmon under the wide metal x 2735-2785, orange between its two edge lines in the open in both chip-2 shots, into the pad (2867,2593) with its contact | one poly from the strip to `tl2`'s pad |
 | 6, 7 | `rcs_mn3852`, row y 2857; `rst_ck`, row y 2899; ports x 2817 | `r28_p67.png` (4.5x, the same three shots, x 2712-2922): both rows run through; y 2899 lies under the north edge of the wide VSS metal's east arm from x 2790, salmon in the clean shot and orange in chip 2's stripped shot all the way | one poly each |
 | 8, 9 | `rcs_x1`, row y 5372; `tl3_e3550`, row y 5460; ports x 2817 | `r28_p89.png` (3x, x 2712-2922): orange in the open on both sides of R2, salmon under it | one poly each |
@@ -2264,6 +2264,39 @@ The fix changed one row's length, a comment and the notes (commit before it 1c6b
     .venv/bin/python tools/sameconn.py 1c6b1211      ->  connections identical
 
 Round 12 (at 1c6b1211): no findings that change a connection.
+
+Round 13 (full review of run 12's second batch, one re-read piece, started 2027-01-02 07:37 +0000, a fresh agent on
+Claude Fable 5.2, at commit ed4f2540; 15 images in `cache/scratch/tl1/review-13/`). Piece F: R28, the eleven places where
+a wire of this file crosses into `tl2` or `tla`. Told to suspect: at places 1-3 the stretch between each pad's centre and
+the metal going east, read from one row profile each (traps 16, 30), and whether that metal ends or turns within 110 px;
+at place 4 chip 2's 30 px without bright metal north of `tla`'s pad, and which sides the pad's metal leaves by; at places
+6-11 a break of about 12 px under a metal's margin or in a knot, a row stepping one track under R2, a row that is
+diffusion under the rail, and place 7 under the wide metal's edge; at place 5 the open stretch x 2790-2850.
+
+What it checked. Places 1-3 at 6x in four shots with `tools/textmap.py` and `tools/px.py row`: the same pattern across
+the whole metal width in both chips (ring x 2834-2838, a bright crescent x 2840-2844, one 6 px line x 2846-2850, metal
+from x 2852); the line lies on the poly box's east outline in the clean shot (x 2844-2848) with protected pink from
+x 2850, and two metal edges with a gap do not fit in 6 px; the crescent is dim and orange-ish in chip 2 at place 2
+(122-131/97-106) and yellow in chip 1 (151-173/129-146); nothing else leaves the pads; `tools/follow.py --gap 12` runs
+160 px east from each pad, and `tools/tl5_tracks.py h` shows no break to x 2980. Place 4 at 4x: both chips bright to
+y 5218 (chip 2 on its west 6 px), both dark on y 5220-5234 like the south side where `tla`'s metal leaves; the clean shot
+has the box's outline at y 5224-5226 and an unbroken protected strip x 2492-2512 into the box; the metal runs through
+north to south and the poly leaves east. Place 5 at 5x: poly's hue in both metal shots from x 2794 to the pad's ring,
+against ground on three columns; the clean shot's bar at x 2794-2798 lies only on the row's own rows. Places 6-11 at 4x
+in four shots with overlays: every open stretch from x 2706 to x 2936 has poly's hue in both chips (chip 1 green over
+red 0.4-0.65 against 0.78-0.93 on field); under R2, the thin metals and the wide metals the clean shot is uniform salmon
+(red minus green 45-60, blue 105-127) with no break and no channel brightening, field beside the rows pink and grey; the
+rows' edge lines cross R2 at the same y as outside it (no track step); the margin bars at the metals' edges and the rings
+in the gaps on rows 10 and 11 are absent from both chip-2 shots; row 7 under the VSS metal's edge is salmon without a
+hole from x 2772 to x 2928, and orange in chip 2's stripped shot on y 2902-2905.
+
+Findings: **none**, neither one that changes a connection nor a geometry error. One remark on the notes, taken in where
+it stands (piece F, place 4): chip 2's stretch without metal north of the pad is shorter than the centre-line test says.
+
+Not checked by the reviewer: a break inside a 6 px edge line (excluded by width only); the rows' bodies under R2 in any
+shot but the clean one; the region away from the eleven ports; the wires more than about 120 px beyond each port.
+
+Round 13 (at ed4f2540): no findings.
 
 ## Note (coordinator, from the handoffs of 2026-11-17/18)
 
