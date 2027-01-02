@@ -1,22 +1,22 @@
 {
  "who": "Tom Seddon",
- "generated": "2027-01-02T05:48:32+00:00",
+ "generated": "2027-01-02T06:52:47+00:00",
  "price_source": "Claude API list prices per million tokens, as of 2026-11-03",
  "unpriced_models": [
   "<synthetic>",
   "claude-opus-5-6"
  ],
- "responses": 45389,
+ "responses": 45577,
  "first": "2026-11-17T14:22:35.769000+00:00",
- "last": "2027-01-02T05:47:50.043000+00:00",
- "total_cost": 6408.12,
- "review_cost": 2399.56,
+ "last": "2027-01-02T06:52:01.152000+00:00",
+ "total_cost": 6431.05,
+ "review_cost": 2407.08,
  "tokens": {
-  "input": 91952,
-  "output": 57018340,
-  "cache_write_5m": 80112196,
-  "cache_write_1h": 102263121,
-  "cache_read": 9165660998
+  "input": 92328,
+  "output": 57195450,
+  "cache_write_5m": 80356323,
+  "cache_write_1h": 102626669,
+  "cache_read": 9203591000
  },
  "by_model": {
   "claude-opus-5-5": {
@@ -24,8 +24,8 @@
    "responses": 1818
   },
   "claude-fable-5-2": {
-   "cost": 6159.25,
-   "responses": 42885
+   "cost": 6182.18,
+   "responses": 43073
   },
   "<synthetic>": {
    "cost": 0.0,
@@ -46,12 +46,12 @@
    }
   },
   "(coordination)": {
-   "cost": 1114.25,
+   "cost": 1124.26,
    "review_cost": 22.89,
-   "responses": 8857,
+   "responses": 8931,
    "models": {
     "claude-opus-5-5": 1818,
-    "claude-fable-5-2": 6355,
+    "claude-fable-5-2": 6429,
     "<synthetic>": 4,
     "claude-opus-5-6": 680
    }
@@ -266,6 +266,14 @@
     "claude-fable-5-2": 285
    }
   },
+  "regs": {
+   "cost": 39.71,
+   "review_cost": 19.7,
+   "responses": 351,
+   "models": {
+    "claude-fable-5-2": 351
+   }
+  },
   "dlat": {
    "cost": 38.63,
    "review_cost": 19.07,
@@ -320,14 +328,6 @@
    "responses": 175,
    "models": {
     "claude-fable-5-2": 175
-   }
-  },
-  "regs": {
-   "cost": 26.79,
-   "review_cost": 12.18,
-   "responses": 237,
-   "models": {
-    "claude-fable-5-2": 237
    }
   },
   "tl6": {
@@ -565,6 +565,6 @@
   "2026-12-26": 481.81,
   "2026-12-27": 506.82,
   "2027-01-01": 73.54,
-  "2027-01-02": 87.62
+  "2027-01-02": 110.55
  }
 }
