@@ -1574,9 +1574,10 @@ in one metal shot or the other between two edge lines, empty ground is plain.
   - the row y 4533-4550 is **y 4540-4556**: orange y 4542-4554 between edge lines y 4534-4538 and y 4556-4560 in both
     metal shots at x 2222, 2270, 2300 (`tl1_r32.py cut x 2222 4522 4562 --w 5`);
   - the column x 2134-2150 (y 4995-5795, in the gap between the metals x 2110-2119 and x 2152-2161) is **x 2127-2143**:
-    orange x 2128-2140 in both metal shots and salmon x 2131-2143 in the clean shot between lines x 2122-2125 and
-    x 2143-2149 at y 5100, 5400, 5700 (`tl1_r32.py cut y 5100 2104 2176 --w 5`); on the new centre chip 1's metal shot
-    has open poly for all 810 px;
+    orange x 2128-2140 in chip 1's metal shot (about 138/74/38; chip 2's is duller there, red over green by 5-45:
+    review round 15) and salmon x 2131-2143 in the clean shot between lines x 2122-2125 and x 2143-2149 at y 5100,
+    5400, 5700 (`tl1_r32.py cut y 5100 2104 2176 --w 5`); on the new centre chip 1's metal shot has open poly for all
+    810 px, and the clean shot salmon;
   - the column x 2317-2333 (y 4540-4988) under `tla`'s metal x 2322-2332 is **x 2325-2338**, half under the metal and
     half beside it: in the clean shot salmon x 2326-2336 with pink field x 2316-2324 at y 4580, 4650, 4750, 4850, 4950,
     and salmon down x 2331 from y 4541 to y 4986 without a break; the two rows at its ends run to x 2338 with it.
@@ -1657,8 +1658,11 @@ control for "heavy". Clean shot's red unless said; master / 608 north / 1,345 so
   with the box (one bottom line y 4956-4958 under both, 30-57). `tools/bc4_flank.py h 2702 2762 4944 4953 4920 4930
   4961 4967 --layers metal,acid,metal1,acid1b`: the tail's east edge line (x 2724-2726) reads 50-58 in chip 2's metal
   shot and 78 in its stripped shot on the rows above the box, and 100-115 and 132-141 (no dip: brighter than the tail)
-  on the box's rows; the box's ring on that side (the bar x 2730-2735, 70-93 in both) lies 6-9 px inside the tail's
-  edge. Field-facing sides in chip 2's metal shot: east 57-72, bottom 30-79. Chip 1's two shots are black or dark over
+  on the box's rows; the box's ring on that side (the bar x 2730-2735, 69-93 in both) lies 6-9 px inside the tail's
+  edge. Field-facing sides in chip 2's metal shot: east 57-72, bottom 30-79. **What is lighter on the box's rows is the
+  tail's edge line only. The bar is not lighter than the box's east side** (69-93 against 57-72 in the metal shot, 71-87
+  against 83-99 in the stripped shot; review round 15): it is the ring, one line of 5 px with the tongue's cell on one
+  side and the centre on the other and no room for field. Chip 1's two shots are black or dark over
   the tail's end and do not decide (as run 10 found). **Passes in chip 2's two shots, on its one flank.**
 - **Seen at `tl1_ua`'s tie, all three places** (believed, not used for the result): a second light line under W across
   the node's strip 12-14 px south of the first (y 4534-4537: clean shot 144-160, chip 2's stripped shot 85-105), as
@@ -2546,6 +2550,51 @@ Not checked by the reviewer: the cells' copies in other packages; `tools/unsure.
 work, not seen).
 
 Round 14 (at ecad9bf9): no findings that change a connection.
+
+### Fourteenth round of work (run 14, Tom Seddon: re-read items R39, R32 (a), (d), (e) and R61 for this file)
+
+Round 15 (full review of a batch of five re-read pieces, started 2027-01-02 09:12 +0000, a fresh agent on Claude Fable 5.2, at
+commit f6816033; 19 images and `rows.txt` in `cache/scratch/tl1/review-15/`). Pieces: A, the rows onto the pads and the
+three moved pieces of `tl4_w4068` (R32(a)); B, stubs, pass transistors, boxes with a tab, undrawn units along the rails
+(R39); C, each load's gate poly beyond its tie box (R32(d)); D, the node boxes' edges (R32(e)); E, the seven ties that
+stood on a saddle (R61). Told to suspect: the column of `tl4_w4068` under the metal x 2322-2332, placed from the clean
+shot alone; its column x 2127-2143 in a gap between metals (a branch, a join to `tl1_w5936`); the row tool's letters
+(`tools/tl1_r32.py rows`: a break it cannot see under a metal); the 13 px of ground between the inverter's gate row and
+its cap; the 10 px between the two in-line polys of `tl1_ub` (gate 2 and the third pull-down's gate); the sweeps along
+the rails, made at 2x; ground under W read from the clean shot only; the ties that pass on one flank only; chip 1 at the
+wide NOR's tie.
+
+It checked, with `tools/tl1_r32.py`, `tools/px.py`, `tools/textmap.py`, `tools/bc4_flank.py` and views at 4x or more in
+the two metal shots, the clean shot and chip 2's stripped shot: **piece A**: the column under the metal is one poly from
+y 4540 to y 4986 with no hole, ring or widening, its corners as drawn (`a_cn.png`, `a_cs.png`); the column x 2127-2143
+has no branch and no join to `tl1_w5936` (`a_col.png`); all 38 rows onto pads run from pad to end (`rows.txt`).
+**Piece B**: field between the inverter's gate row and its cap at all three places (`b_cap_metal.png`,
+`b_cap_metal1.png`, `b_cap_acid1b.png`); the two in-line polys of `tl1_ub` are apart at all three (`b_wedge.png`); the
+stubs are free ends; no pass transistor; nothing undrawn under R1, W or R2 (`sw_a.png`, `sw_b.png`, `sw_c.png`); the
+boxes agree with the other units of each build. **Piece C**: ground beyond every tie box (`c_inv.png`, `c_nor.png`,
+`c_wnor.png`). **Piece D**: each node is closed but for the drawn rows (`d_inv.png`, `d_nor.png`, `d_wnor.png`,
+`d_uab_metal.png`). **Piece E** (`e_ties_metal.png`, `e_ties_acid1b.png`): `tl1_ua`'s saddle 132-149 against sides
+42-92, `tl1_ub`'s 103-144 against 32-58. Its own `tools/t.sh tl1 sameconn.py 8e1cc12c`: `connections identical`.
+
+Findings, none of which changes a connection; both are wording in the notes and a comment:
+
+1. **At the wide NOR's tie the bar x 2730-2735 is not lighter than the box's field-facing east side** (69-81 against
+   57-72 in chip 2's metal shot, 71-78 against 83-99 in its stripped shot); "lighter" holds for the tail's edge line
+   only. The tie stands on the ring lying inside the tail's edge. **Confirmed** from the tracer's own matrices (bar 69-93
+   and 71-87, east side 57-72 and 83-99). Corrected in "Run 14", piece E.
+2. **"Orange in both metal shots" overstates chip 2 at the column x 2127-2143** (about 135/112/49 there; chip 1
+   138/74/38 and the clean shot's salmon carry the reading). **Confirmed** (chip 2: red over green by 5-45 on the three
+   cuts). Corrected in "Run 14", piece A, and in the comment of `P 2127,4995:2143,5795` in `trace/tl1.txt`.
+
+No geometry changed after the review. The connections are the same before and after the corrections:
+`tools/t.sh tl1 sameconn.py f6816033` ends `connections identical` (842 nets, 1589 transistors), and
+`.venv/bin/python tools/sameconn.py f6816033` ends `connections identical` (2580 nets, 5421 transistors, 0 errors,
+0 warnings).
+
+Not checked by the reviewer: the poly through any tie box's dark band; chip 1 at the wide NOR's tie; the pads one by one
+at 4x; the open gaps between the rails above 2x; the third latch copy by a full overlay at 4x.
+
+Round 15 (at f6816033): no findings that change a connection.
 
 ## Note (coordinator, from the handoffs of 2026-11-17/18)
 

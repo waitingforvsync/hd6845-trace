@@ -533,7 +533,7 @@ P 2170,4540:2338,4556                 # the row's body lies between edge lines a
 P 2325,4540:2338,4988                 # under the metal x 2322-2332, half beside it: salmon x 2326-2336 in the clean shot (pink field x 2316-2324) at y 4580, 4650, 4750, 4850, 4950, from y 4541 to y 4986 without a break down x 2331; drawn x 2317-2333 until run 14 (R32(a))
 P 2127,4972:2338,4988
 P 2127,4972:2143,5000
-P 2127,4995:2143,5795                 # the column's body lies between edge lines at x 2122-2125 and x 2143-2149, in the gap between the metals x 2110-2119 and x 2152-2161 (orange x 2128-2140 in both metal shots, salmon x 2131-2143 in the clean shot, at y 5100, 5400, 5700: tools/tl1_r32.py cut y); drawn x 2134-2150 until run 14 (R32(a))
+P 2127,4995:2143,5795                 # the column's body lies between edge lines at x 2122-2125 and x 2143-2149, in the gap between the metals x 2110-2119 and x 2152-2161 (orange x 2128-2140 in chip 1's metal shot, duller in chip 2's, salmon x 2131-2143 in the clean shot, at y 5100, 5400, 5700: tools/tl1_r32.py cut y; review round 15); drawn x 2134-2150 until run 14 (R32(a))
 P 2127,5790:2143,5810
 P 2127,5793:2545,5810
 
