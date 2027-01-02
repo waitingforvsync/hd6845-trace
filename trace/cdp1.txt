@@ -204,15 +204,20 @@ N P 9010,4505 wr_r9
 # a 5-input NOR. Each pull-down's gate ("ne") comes from the lower half of its slice,
 # which is not traced yet, through a buried contact under the bit-line metal.
 # Master of the pull-down: slice 2.
+# Run 5 (2027-01-02, R22): in slices 2-5 the gate is an L. Its leg down the east side lies over the active area, with
+# the VSS band against its west edge and the line's stub against its east edge, so the channel runs round the band's
+# east end (W/L 164/23 before). Slice 1's leg, beside the load's VCC land, lies over field as drawn (the control).
 @cell cdp1_nor tag=b2
-D 9230,3523:9432,3542                  # the line, middle part
-D 9228,3523:9392,3606                  # line | channel | VSS band
-D 9165,3575:9392,3606                  # VSS band
+D 9230,3523:9451,3542                  # the line, middle part, on east past the arm's end to the stub
+D 9228,3523:9436,3606                  # line | channel | VSS band; east of x 9412 it lies under the leg (run 5, R22)
+D 9165,3575:9412,3606                  # VSS band, to the leg's west edge
 D 9165,3580:9215,3642                  # VSS contact land under the rail
 C 9183,3608 s=26x40
-P 9205,3545:9420,3568                  # gate arm
-P 9397,3545:9420,3632                  # ... down the right side
-P 9238,3612:9420,3632                  # ... back left over field
+D 9434,3512:9451,3606                  # the stub east of the leg: the drain of the leg's part of the channel
+P 9205,3545:9436,3568                  # gate arm
+P 9412,3545:9436,3632                  # ... down the right side: a gate too as far as y 3606 (the VSS band west of it,
+                                       #     the stub east of it; an edge line crosses it at y 3608-3614), then over field
+P 9238,3612:9436,3632                  # ... back left over field
 P 9238,3612:9262,3668                  # ... down to the lower half
 B 9234,3652:9266,3682                  # joined to the lower half's diffusion (node ne)
 D 9238,3658:9262,3700                  # top of that diffusion (rest not traced)
@@ -224,16 +229,12 @@ N P 9300,3622 cdp1_{}_ne
 # the line between the pull-downs: under each VSS rail, then a link with a dead-end stub
 # (where slice 1 has its load), then on to the next slice
 D 9150,3505:9240,3540
-D 9428,3510:9450,3610
 D 9428,3510:9560,3528
 D 9540,3505:9630,3540
-D 9818,3510:9840,3610
 D 9818,3510:9950,3528
 D 9930,3505:10020,3540
-D 10208,3510:10230,3610
 D 10208,3510:10340,3528
 D 10320,3505:10410,3540
-D 10598,3510:10620,3610
 D 10598,3510:10765,3530                # right end, closed, under the last VSS rail
 # slice 1: narrower pull-down (the load takes the room on its right)
 D 8778,3512:8850,3540                  # left end of the line, closed, under the VSS rail
