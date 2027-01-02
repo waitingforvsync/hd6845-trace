@@ -410,6 +410,12 @@ have to be followed east.
   for the other files (39 places in 15 files by that tool).
 - **Floating metals**: m3 and m6 of the register cell in all eleven copies (Ambiguities 1), and the three pieces
   on track b of slices s3-s5 in rows D and E (`cdp1_s3_mfloat`..`cdp1_s5_mfloat`). None would change the logic.
+- **What to take next** (as of run 5, 2027-01-02): the open Re-read items that name this file and that no run has
+  begun for it (`tools/brief.py cdp1` prints each with its status): **R74** first (the channel rows under the rails,
+  above; `cdp2` run 9 did its own with `tools/rdp3_r74.py --file cdp2 --byrow`), then R66 and R71 (the free ends of
+  `cdp1_reg`, `cdp1_xor`, `cdp1_nor`: `cdp2` runs 9-10, `tools/cdp2_ends.py`, `tools/cdp2_cols.py`), R103 (the end
+  copies of each row of cells), R11 (`tools/padjoin.py --file cdp1`: 14 contacts), R101 (the pads of run 3's lines),
+  R81 (the pieces `p1`, `pt` and the two load ties) and R28 (`tools/r28_sheets.py --prefix cdp1`).
 - The wires `r8_b0_q_n` and `tc1_w1` go on in `tc1`; their use is in its notes.
 
 ## Method notes for whoever continues
