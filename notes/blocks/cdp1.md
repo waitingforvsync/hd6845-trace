@@ -23,11 +23,13 @@ is drawn as nothing is a diffusion, with one exception found by the scan, which 
 land of `cdp1_reg`'s write pass transistor runs on east of the bit line metal in the open, so its gate is 61 wide,
 not 36** (one `D` added to the cell, eleven copies; connections identical). The cell's other five transistors are
 within about 6 px of their edge lines. **Run 5 (2027-01-02), re-read item R22 for rows B, D and E** ("Run 5"): every
-pull-down was cut along its gate at every copy. **One size changed: in slices 2-5 the pull-down of `ra_eq_r9` is
-245/23, not 164/23**: the leg of its gate, drawn since the first session as poly over field, lies over the active area
-between the VSS band and the line's "dead-end" stub, which is its drain (slice 1's leg, beside the load's VCC land, is
-over field as drawn). The XOR cell, `cdp2_cmp`'s five copies in rows D and E and the two slice-0 gates lie on their
-lines as drawn. No connection changed. Other blocks' drawings inside the region: `shm` (slice 0, y 3770-4280), `eof`
+pull-down was cut along its gate at every copy. **One transistor's size changed much: in slices 2-5 the pull-down of
+`ra_eq_r9` is 259/23, not 164/23**: the leg of its gate, drawn since the first session as poly over field, lies over
+the active area between the VSS band and the line's "dead-end" stub, which is its drain (slice 1's leg, beside the
+load's VCC land, is over field as drawn), and the arm's channel begins 14 px further west than drawn (slice 1: 28 px;
+152/23, not 124/23; from review round 5). The XOR cell, `cdp2_cmp`'s five copies in rows D and E and the two slice-0
+gates lie on their lines; two shapes that lay 1 px under a gate's edge are drawn clear of it (g2's upper gate 38/22,
+the NOR's load 68/43). No connection changed. Other blocks' drawings inside the region: `shm` (slice 0, y 3770-4280), `eof`
 (slice 0, y 4700-4880), `cdp2`, `rde` and `wrs` (the wires through rows D and E and down the east edge).
 
 ## Inventory
@@ -125,9 +127,9 @@ the diffusion under m6 at 9104-9130.
 ### Row B upper half (traced): `ra_eq_r9 = NOR(cdp1_b1_ne .. cdp1_b5_ne)`
 
 - The output is a diffusion line along the row, closed at both ends (x 8778 and
-  x 10765). One pull-down per slice (W/L 245/23 in slices 2-5, where the gate is an L round the east end of the
-  VSS band: corrected 2027-01-02, "Run 5", piece `nor`; it read 164/23; slice 1: 124/23), one depletion load
-  in slice 1 (65/35, VCC contact 9012,3605, gate tied to the line by the buried contact
+  x 10765). One pull-down per slice (W/L 259/23 in slices 2-5, where the gate is an L round the east end of the
+  VSS band: corrected 2027-01-02, "Run 5", piece `nor`; it read 164/23; slice 1: 152/23, it read 124/23), one depletion load
+  in slice 1 (68/43, VCC contact 9012,3605, gate tied to the line by the buried contact
   at 9070-9112 x 3505-3546).
 - It leaves through a buried contact in slice 1 (8928-8962 x 3476-3510) into a poly
   line y 3424-3450 going left under slice 1's VSS rail to a pad at 8725,3437, and from
@@ -396,13 +398,16 @@ have to be followed east.
 - **R19 is done for this block** ("Run 4"): x 8340-10850, y 2950-5750 with every file loaded; the part west of x 8340 was
   `r9m`'s (run 2). **R22 is done for this file**: `cdp1_reg` (run 4, piece `pass`) and the pull-downs of rows B, D
   and E and of the slice-0 gates (run 5: `tools/cdp1_r22.py`). Sizes run 5 read and left, each within 8 px: slice 1's
-  NOR pull-down ends at the line x 8967-8969 (drawn to x 8962); the west end of every NOR pull-down is drawn at the
-  clean shot's line x 9228-9230, which may be the bit line's margin line (chip 2 has no line between the poly's end,
-  x 9211-9215, and the bit line's edge, x 9236); the XOR's B pull-down is drawn 2 px outside each of its lines (x 9270,
-  9316). Not read: the loads of `cdp2_cmp` (as in `cdp2`), load 1's strip of `cdp1_reg`.
+  NOR pull-down ends at the line x 8967-8969 (drawn to x 8962); the west end of the NOR pull-downs of slices 2-5 lies
+  somewhere in the dark band x 9208-9218 (drawn x 9214); the XOR's B pull-down is drawn 2 px outside each of its lines
+  (x 9270, 9316); in `cdp2_cmp` (its master is `cdp2`'s) the `c` and `q` gates of net y are drawn 41 and 43 wide where
+  their lines give 37-38. Not read: the loads of `cdp2_cmp` (as in `cdp2`), load 1's strip of `cdp1_reg`, gate lengths.
 - **A gate's leg drawn "over field" beside the end of a source band was a gate** (run 5, piece `nor`). This file's
-  other poly legs of that kind were not searched one by one: the XOR cell's and the register cell's were read only
-  where a cut of run 4 or run 5 crosses them. The handoff of run 5 proposes a Re-read item for the first-session arrays.
+  other poly legs of that kind: `tools/cdp1_legs.py trace/cdp1.txt` lists three poly rectangles drawn between two
+  diffusions with no channel (the register cell's write-line leg, which run 4's review saw with a field sliver on its
+  west flank; slice 1's NOR leg, the control; the tab of `ne`'s load gate, between two pieces of `ne` itself), and the
+  reviewer of round 5 found field on the flanks of the XOR cell's legs. The handoff of run 5 proposes a Re-read item
+  for the other files (39 places in 15 files by that tool).
 - **Floating metals**: m3 and m6 of the register cell in all eleven copies (Ambiguities 1), and the three pieces
   on track b of slices s3-s5 in rows D and E (`cdp1_s3_mfloat`..`cdp1_s5_mfloat`). None would change the logic.
 - The wires `r8_b0_q_n` and `tc1_w1` go on in `tc1`; their use is in its notes.
@@ -732,16 +737,17 @@ transistors W/L 61/28 (36/23 before). `tools/cdp1_r19at.py X0 Y0 X1 Y1` (new) li
 
 ## Run 5 (2027-01-02): re-read item R22, the pull-downs of rows B, D and E
 
-2027-01-02 11:00 +0000, on Claude Fable 5.2. Four re-read pieces, one method (that of `cdp2` run 5): every pull-down
+2027-01-02 10:56 +0000, on Claude Fable 5.2. Four re-read pieces, one method (that of `cdp2` run 5): every pull-down
 is cut along its gate, out past both drawn ends of the channel, and the dark lines along the cut in the four shots are
 read against the drawn diffusion, at every copy. `tools/t.sh cdp1 cdp1_r22.py xor|nor|de|g0` (new) prints the lines of
 every cut at every copy in the master's coordinates (`-v`: with the colours between, as `tools/wl_edges.py` prints
-them); `cdp1_r22.py leg` the clean shot down the NOR's leg. **One size changed (piece `nor`), no connection**:
+them); `cdp1_r22.py leg` the clean shot down the NOR's leg. **Sizes changed (piece `nor`; after the review also
+g2's upper gate and the NOR's load), no connection**:
 `tools/t.sh cdp1 sameconn.py 69b38a9d` and `.venv/bin/python tools/sameconn.py 69b38a9d` (the branch before the run)
 both end `connections identical`. Views in `cache/scratch/cdp1/` (not in git): `r22_nor2.png`, `r22_leg2.png`,
 `r22_leg2e.png`, `r22_leg1.png`, `r22_nor2_after.png`, `r22_nor5_after.png`, `r22_xw.png`.
 
-### Piece `nor`: the pull-down of `ra_eq_r9` is an L in slices 2-5 (245/23, not 164/23; a size, no connection)
+### Piece `nor`: the pull-down of `ra_eq_r9` is an L in slices 2-5 (259/23, not 164/23; a size, no connection)
 
 The cell `cdp1_nor` (master slice 2) drew the gate as an arm y 3545-3568 over the channel x 9228-9392, a leg "down the
 right side" x 9397-9420 and an arm "back left over field" y 3612-3632 to the tie on `ne`; east of the leg the row's
@@ -767,17 +773,29 @@ stripped shots, and on slice 1, where neither is so.
 Drawn, in the cell (slices 2-5): the arm `P 9205,3545:9436,3568`, the leg `P 9412,3545:9436,3632` (15 px east of where
 it was drawn: its west edge line is x 9409-9412, its east one x 9436-9438), the lower arm to x 9436; the active area
 `D 9228,3523:9436,3606`, the VSS band to x 9412, the line on east to x 9451, and the stub `D 9434,3512:9451,3606`,
-moved into the cell (the four `D` lines outside it are gone). The extraction gives the four transistors **245/23**
-(one channel each, arm and leg). Slice 1's own drawing is unchanged (124/23; its channel ends at the line x 8967-8969
-where x 8962 is drawn).
+moved into the cell (the four `D` lines outside it are gone). The extraction gave the four transistors 245/23 (one
+channel each, arm and leg), and **259/23** with the arm's west end as below. Slice 1's leg and east end are unchanged
+(its channel ends at the line x 8967-8969 where x 8962 is drawn).
 
-The arm's west end (all five slices): the poly ends at x 9211-9215; chip 2's shots have no line across the open poly
-between there and the bit line's edge line, x 9234-9238; the clean shot has a line at x 9228-9230 and the channel-bright
-band from x 9232 (233 / 163 / 116 under the bit line). Drawn x 9228, unchanged: the edge lies between x 9228 and
-x 9232 if that line is the diffusion's, and no further east than x 9232 if it is the bit line's margin line.
+**The arm's west end** (corrected after review round 5, whose finding 1 it is; the run had left it at x 9228, the clean
+shot's line there). In slices 2-5 the open poly between the rail and the bit line is channel: down x 9224 both chip-2
+shots have the line's diffusion and the VSS band plain right up to the gate, with one edge line of 7-8 px on each side
+(y 3542-3546 and y 3570-3574), the same as down x 9290 over the certain channel, where a real field gap between a poly
+and a diffusion is 14 px of dark with a lighter middle (`tools/t.sh cdp1 px.py col 9224 3532 3584 2 metal,acid`,
+`col 9290` the same; the control `col 9290 3816 3840 2`, `n2`'s poly against the VSS tab). The clean shot's line at
+x 9226-9230 stands on the rows y 3532 and y 3590 as well, where one diffusion runs through: it is the bit line's margin
+line (`px.py row 3532|3590 9196 9240 2 acid1b`). Under the rail's margin the clean shot has the overhang: down x 9207
+the line's edge at y 3534-3537, pink field, the poly at 206-212 in red (over field), pink field, the band's edge at
+y 3579-3582 (`px.py col 9207 3528 3590 3 acid1b`). The edge is in the dark band x 9208-9218 (the rail's edge line
+lies there too): drawn x 9214. **Slice 1 differs**: down x 8813, under its rail's margin, the clean shot has tan, the
+gate channel-bright (241-250 / 152-185 / 117-130) and tan, and down x 8800 neither poly nor a diffusion on the gate's
+rows (`px.py col 8813|8800 3528 3590 3 acid1b`; `row 3556 8806 8850 2 acid1b,metal`: channel-bright from x 8808). Its
+poly ends at about x 8806 and its channel begins there: drawn `D 8810,3523:8962,3606`, the arm from x 8804; 152/23. The
+reviewer placed slice 1's edge only by the other slices (x 8820-8826): the 14 px further west are the tracer's reading.
 
-The load in slice 1 (82/36): `tools/t.sh cdp1 wl_edges.py col 9095 3535 3660`: y 3568 and y 3637 (drawn y 3570-3638);
-`row 3604 9025 9150`: the bar's edges x 9074 and x 9118 (drawn x 9074-9117).
+The load in slice 1: `tools/t.sh cdp1 wl_edges.py col 9095 3535 3660`: y 3568 and y 3637 (drawn y 3570-3638);
+`row 3604 9025 9150`: the bar's edges x 9074 and x 9118 (drawn x 9074-9117). It extracted 82/36 because
+`D 9116,3503:9140,3640` lay 1 px under the bar's east edge (review round 5, finding 3): drawn from x 9119, 68/43.
 
 ### Piece `xor`: the cell `cdp1_xor`, five copies, as drawn
 
@@ -821,7 +839,7 @@ What joins the cell in this file (the stubs of x, the row-long line, the input p
 | Transistor | Cut | Lines | Drawn |
 |---|---|---|---|
 | g1's pull-down (gate `r8_b0_q`), under the VSS rail | `row 3527 8380 8500` | x 8412-8417 and x 8460-8463 (the clean shot, which has no rail: 8413, 8462); the rail's own east edge x 8471-8477, the poly's end x 8483-8484 | column x 8415-8463 |
-| g2's upper and lower gate | `row 3656`, `row 3743 8340 8440` | x 8366-8368 and x 8402-8404 on both (chip 2's stripped shot lacks the east line on the lower) | column x 8367-8405 |
+| g2's upper and lower gate | `row 3656`, `row 3743 8340 8440` | x 8366-8368 and x 8402-8404 on both (chip 2's stripped shot lacks the east line on the lower) | column x 8367-8405. The upper gate extracted 47/18: the VSS box and its link reached 1 px under the gate (review round 5, finding 2); both end at y 3643 now, 38/22 |
 | g1's load, g2's load | `col 8560 3530 3600`, `col 8560 3670 3780` | y 3545 and y 3575; y 3692-3694 and y 3720-3723 | bands y 3546-3576, y 3692-3722 |
 
 ## Review
@@ -925,6 +943,53 @@ the three strips beside a metal, (10480-10503, 5132-5143), cluster 20, and a sec
   the 15 px gap between the two metals over it (a dark bar there, as over the gate).
 
 Round 4 (at f65ab1a4): no findings.
+
+**Round 5 (full review of run 5's batch of four re-read pieces, R22: `nor`, `xor`, `de`, `g0`), 2027-01-02 11:24 +0000**, one
+fresh Fable 5.2 reviewer, started by the tracing session, on commit 235fc53c; 71 tool calls, 23 images in
+`cache/scratch/cdp1/review-5/` (`n_west.png` among them). Told to suspect: in `nor`, that the leg is a gate at all (the small
+colour margin; the line across the leg being a poly edge or a gap between two polys; the sliver between the VSS band and the
+leg in the two fringed shots), the stub's side (field between leg and stub, whether x 9430-9435 is poly, whether the stub is
+diffusion and joined to the line), the moved outlines at all four copies and beside slice 5's metal, the corner, whether
+slice 1 differs, the arm's west end; in `xor`, that every "fits" came from one-dimensional cuts, the `ne` column's east edge
+read from the clean shot only, the B column in the open, poly legs that might be gates like the NOR's; `de` read from text
+cuts only; g1's column drawn to the rail's width.
+
+- **Finding 1, geometry only, confirmed and fixed: the arm's channel begins further west.** The trace had x 9228 (slice 1:
+  x 8838). The reviewer: at x 9220-9232 (slice 1: 8826-8842) the line and the VSS band lie against the arm with the same
+  single edge lines as over the certain channel (7-8 px in chip 2's metal shot, 6-7 in its stripped shot, all four copies
+  and slice 1; a real 7 px field gap gives 14 px: `n2`'s poly against the VSS tab); the clean shot's line at x 9228 is also
+  on rows 3532 and 3590, so it is the bit line's margin line; under the rail pink field west of x ~9203; the edge lies in
+  the dark band x 9208-9218, W about 253-260 (slice 1 about 136-142). Checked by the tracer with the commands now in "Run
+  5", piece `nor`: so. Drawn x 9214 (259/23). In slice 1 the tracer's own cut under the rail's margin has the channel
+  further west than the reviewer's estimate (x 8808): drawn x 8810, 152/23; that part was not seen by the reviewer.
+- **Finding 2, geometry only, confirmed and fixed**: g2's upper gate extracted 47/18, not 38/22: `D 8367,3622:8415,3646` and
+  `D 8412,3598:8465,3646` reached 1 px under the gate (poly from y 3645); the lines across the gate are at x 8366-8368 and
+  8403-8404. Both end at y 3643 now; 38/22.
+- **Finding 3, geometry only, confirmed and fixed**: slice 1's load extracted 82/36: `D 9116,3503:9140,3640` lay 1 px under
+  the bar's east edge. Drawn from x 9119; 68/43.
+- **Finding 4, nits**: the comment "dead-end stub" outside the cell (rewritten); in `de` the `c` and `q` gates of net y
+  extract 41 and 43 wide where their lines (y 7329-7330 and 7367-7369, five copies) give 37-38: `cdp2`'s master, which
+  `cdp2` run 5 read the same way and left; not changed here (Not done).
+- **Checked and found as drawn.** The leg is a gate in slices 2-5: band against leg one line (5-6 px in chip 2's metal shot,
+  4-5 in the clean shot, as arm against band; slice 1 has 14-21 px there); the line across the leg at y 3610 is single
+  (6-8 px) with poly on both sides, in the open part too (x 9431, three copies), like a certain diffusion edge under open
+  poly (col 9487, y 3768), where along the lower arm the band is 10-13 px; slice 1 has no line; the sliver at x 9400-9408
+  moves between copies (its west line at x 9399, 9395, 9388, 9391 in chip 2's stripped shot) and is absent at b4 in chip
+  1's fringed shot: interference; leg against stub one line at x 9437 in both metal shots, four copies; the stub is
+  diffusion (chip 2's stripped shot red minus green 12 against 3 on field) and plain into the line from y 3519; overlays
+  fit at all four copies, no contact to the metal x 10624-10644; both `sameconn.py 69b38a9d` runs identical, 245/23
+  extracted. `xor`: the flanks listed are field; the `ne` column's east edge is at x 9242-9243; the five copies agree.
+  `de`: overlays of all five copies at 1.5x and of s4 at 2.3-2.7x fit; the cuts agree. `g0`: g1's channel is x 8413-8462,
+  with field slivers between gate and band at x 8400 and x 8474.
+- **Not checked by the reviewer**: the arm-leg corner under the rail beyond the clean shot's uniform colour; slice 5's stub
+  in the clean shot (it lies in a gap between two metals); `de`'s copies other than s4 above 1.5x; gate lengths. And, made
+  after the round: slice 1's channel between x 8810 and x 8824.
+
+After the fixes (`git diff 235fc53c -- trace/cdp1.txt`: the two channels' west ends, slice 1's arm end, the two boxes above
+g2's gate, the load's side piece, two comments; no label added): `tools/t.sh cdp1 sameconn.py 235fc53c` ends
+`connections identical`, and `.venv/bin/python tools/sameconn.py 235fc53c` ends `connections identical`.
+
+Round 5 (at 235fc53c): no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
 

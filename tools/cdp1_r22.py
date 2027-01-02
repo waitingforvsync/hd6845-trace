@@ -40,12 +40,12 @@ XOR = [
     ('load of n2', 'row', 3819, 9380, 9445, 'strip x 9400-9427'),
 ]
 NOR = [
-    ('arm, west end', 'row', 3556, 9195, 9275, 'channel from x 9228'),
+    ('arm, west end', 'row', 3556, 9195, 9275, 'channel from x 9214'),
     ('band, leg, stub', 'row', 3590, 9380, 9466, 'band to x 9412, leg x 9412-9436, stub x 9436-9451'),
     ('arm, east end (open part)', 'row', 3556, 9420, 9466, 'poly to x 9436, stub beyond'),
 ]
 NOR1 = [
-    ('slice 1: arm', 'row', 3556, 8800, 9010, 'channel x 8838-8962'),
+    ('slice 1: arm', 'row', 3556, 8800, 9010, 'channel x 8810-8962'),
     ('slice 1: band, leg, VCC land', 'row', 3590, 8940, 9012, 'band to x 8962, leg x 8975-8998 over field'),
 ]
 DE = [
