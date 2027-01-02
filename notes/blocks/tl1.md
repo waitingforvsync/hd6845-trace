@@ -7,8 +7,8 @@ Package `tl1` (part 1 of 6 of the top-left logic). Trace: `trace/tl1.txt`. Views
 
 ## Status
 
-2027-01-02 07:25 +0000, **run 12** (Tom Seddon, on Claude Fable 5.2; five re-read pieces: R20 kind (2) and its converse, R11,
-R94, R33, for this file). **The strip is traced, as run 10 left it; run 12 changed one poly row's length in the cell `tl1_ub` and no
+2027-01-02 07:25 +0000, **run 12** (Tom Seddon, on Claude Fable 5.2; six re-read pieces in two batches: R20 kind (2) and its
+converse, R11, R94, R33; then R28; all for this file). **The strip is traced, as run 10 left it; run 12 changed one poly row's length in the cell `tl1_ub` and no
 connection** (`P 2582,4702:2670,4722`, drawn 10 px too far east; from review round 12; run 11 changed one contact's length). Full extraction 2,580 nets, 5,421 transistors, 0 errors, 0 warnings; `trace/tl1.txt`
 holds 7 `?` items (thin metal W's, `tla`'s since its run 10; the cells' ties for other packages' copies: Not done).
 
@@ -22,6 +22,8 @@ holds 7 `?` items (thin metal W's, `tla`'s since its run 10; the cells' ties for
   in two pieces; the strip has no free poly end of trap 47's kind (one blunt stub over field beside a thin metal, one
   corner); the stacks under R1 that the notes took from `tools/railprof.py` are as drawn at all three copies (the tool
   calls the field between two boxes, y 4637-4672 in the master, diffusion: the drawing has the gap).
+- **R28 is done for this file** (Logic, "Run 12", piece F): its eleven crossings into `tl2` and `tla` (four metals, seven
+  poly rows) are each one wire for 100 px on both sides of the port.
 - R19 is done for the top-left strips and R87 (AMB-024) for the wide NOR: run 11 (Logic, "Run 11").
 - What the strip holds (runs 1-10, below): the three latch copies and their loads' ties (firm), the wide NOR that drives
   `rcs_e4` (firm; its load 66/40), the force line of the MA output stages to its south end (`rst_ma`).
@@ -1447,6 +1449,20 @@ Also from that round, nothing changed: the copy's VCC contact (2803,3839) (`s=22
 y about 3822-3898, whose south part `tla` draws as `C 2805,3887`; both on the same VCC box under R2 (`r20_d1.png`, and
 the reviewer's `review-12/a_r2copy.png`, 4.4x, four shots).
 
+**Piece F (second batch): the places where a wire of this file crosses into another block (R28, trap 25).**
+`.venv/bin/python tools/r28_sheets.py --prefix tl1 --out cache/scratch/tl1/r28` lists eleven (sheet `r28/tl1-1.png`, 1.4x,
+after the control sheet `r28/control-1.png`); the question at each is whether it is one wire for 100 px on both sides of
+the port. **None is a false join.**
+
+| # | Net, layer, port | Read | Result |
+|---|---|---|---|
+| 1-3 | `tl4_w4068`, `tl1_w2637`, `ck_out`; metal east from the pads (2826,2553), (2827,2637), (2830,2811); ports x 2852, 2852, 2856 | `tools/t.sh tl1 tl5_tracks.py h Y 2800 2966` for y 2553, 2637, 2811: no stretch without metal east of x 2856 (2863 in chip 2 at y 2811), to x 2966. Between the pad's centre and that metal, `tools/px.py row Y 2828 2864 2 metal,metal1,acid1b`: the ring (x 2834-2838, 6 px), a yellow stretch of metal (x 2840-2844: chip 1 131-180/117-173/52-82, green near red, not poly's orange), one more line of 6 px (x 2846-2850) and metal from x 2852. That second line is the east outline of the pad's poly box under the metal: the clean shot has the box (cream) to x 2842, its outline at x 2844-2848 and protected pink from x 2850 on | one metal from each pad east (trap 16: the dark is two 6 px lines with metal between, not 20 px of ground) |
+| 4 | `rcs_e4`, metal x 2494-2506 south onto `tla`'s pad (2497,5238); port y 5232 | `tools/t.sh tl1 tl5_tracks.py v 2500 5120 5236`: bars of 8-11 px at the two poly rows' edges underneath (y 5137-5212) and the pad's ring (y 5218-5235); chip 2 fails on y 5205-5235, chip 1 nowhere. `r28_p4.png` (4x, both metal shots and the clean shot, every trace outlined): chip 1 has the metal bright down to the ring, and the clean shot's protected pink strip under it runs to the pad's box; `tla`'s metal leaves the pad south and its poly east, as drawn | one metal onto the pad |
+| 5 | `sl_eq_r5_n`, poly row y 2591; port x 2817 | `r28_p5.png` (5x; metal, chip 2's stripped shot, clean shot; x 2712-2922): salmon under the wide metal x 2735-2785, orange between its two edge lines in the open in both chip-2 shots, into the pad (2867,2593) with its contact | one poly from the strip to `tl2`'s pad |
+| 6, 7 | `rcs_mn3852`, row y 2857; `rst_ck`, row y 2899; ports x 2817 | `r28_p67.png` (4.5x, the same three shots, x 2712-2922): both rows run through; y 2899 lies under the north edge of the wide VSS metal's east arm from x 2790, salmon in the clean shot and orange in chip 2's stripped shot all the way | one poly each |
+| 8, 9 | `rcs_x1`, row y 5372; `tl3_e3550`, row y 5460; ports x 2817 | `r28_p89.png` (3x, x 2712-2922): orange in the open on both sides of R2, salmon under it | one poly each |
+| 10, 11 | `tl1_w6022`, row y 6195; `tl1_w5936`, row y 6237; ports x 2817 | `r28_p1011.png` (4.5x, x 2712-2922): the same under R2 and the two thin metals east of it | one poly each |
+
 ## Ports
 
 | Name | Layer | Where it crosses | Direction | What |
@@ -1624,12 +1640,16 @@ the way; the row y 2812 ends on a pad (2830,2811) (`n10.png`).
 ## Not done
 
 **As it stands after run 12 (2027-01-02): nothing in the strip is undrawn, and nothing of it is left that these photos
-are known to settle.** Re-read items done for this file: R19 and R87 (run 11); R20, R11, R94, R33 (run 12). Re-read items
+are known to settle.** Re-read items done for this file: R19 and R87 (run 11); R20, R11, R94, R33, R28 (run 12). Re-read items
 that still name `tl1`, none begun, for the next run of this package (`tools/brief.py tl1` prints each with its method):
 
-- **R28**: the places where a wire of this file crosses into another block (`tools/r28_sheets.py --prefix tl1`).
 - **R42** and **R46**: the rail-edge gates of the latch units on R1 (x 2600-2650), and the stacks' bands in the gap between
-  R1 and thin W; the numbers of run 12's piece E (the stacks' east edge line at x 2642-2659 under the rail) are a start.
+  R1 and thin W (x 2689-2703). A start, from run 12's piece E: on the rows of gates 1 and 2 (y 4460, 4503) the clean shot
+  has the stack's east edge as a line at x 2642-2647, inside the rail; **on gate 3's row (y 4565-4585) the only lines
+  between x 2612 and W are the rail's own east edge line (x 2653-2659) and W's west edge line (x 2686)** (`tools/px.py row
+  4575 2650 2690 3 metal,metal1`: orange without a line from x 2662 to x 2680), so whether that channel's diffusion ends at
+  the rail's edge (drawn x 2652) or runs on through the gap is R46's question there (a width, and what lies south of the
+  row in the gap, beside the lower unit's tie box).
 - **R39**: poly stubs drawn "not followed" that end under or beside a rail, and each box-with-tab at the other units.
 - **R32** (a), (b), (d), (e) and **R61**: rows drawn onto pads across a gap, gate bands across the gap beside a rail, loads'
   gate polys beyond their tie boxes, NOR node boxes' unread edges; the ties made firm on a "saddle" argument (run 9:
