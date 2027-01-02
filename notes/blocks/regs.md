@@ -4,9 +4,10 @@ Trace: `trace/regs.txt`. Scratch: `cache/scratch/regs/` (`survey.md`). Started 2
 
 ## Status
 
-As of 2026-12-19 18:26 +0000 (run 7, hd6845-runner; Claude Fable 5.2). **The package is finished: every wire it was
+As of 2027-01-02 06:40 +0000 (run 8, hd6845-runner; Claude Fable 5.2). **The package is finished: every wire it was
 given is drawn end to end, with no uncertain item, and nothing is undrawn in its region** (14100-15850 x
-16550-18600, surveyed against every trace file in run 7).
+16550-18600, surveyed against every trace file in run 7; no undrawn open diffusion there or along the bottom bus,
+x 7600-14100, y 17000-18600: run 8, R19).
 
 - **The write strobes** `wr_r12`, `wr_r13`, `wr_r14`, `wr_r15` from `bd3` to their rows: R12 is `cdp3`'s row C,
   R13 its row H, R14 the line into row A's six cells, R15 `cdp4`'s row R1 lower half. All four firm:
@@ -17,8 +18,10 @@ given is drawn end to end, with no uncertain item, and nothing is undrawn in its
   the track x 10485: firm; re-read in run 7 (R56: thirteen pads, every metal, every poly link; nothing changed).
 - **`rd_b7`** (bus N column 0) to the inverter `d7_out_n` = NOT `rd_b7` (2 transistors, firm), whose output
   reaches D7's pad driver (`dpad`).
-- 17 nets and 2 transistors in `trace/regs.txt` alone; 27 ports (`ports.d/regs.txt`), none an open end. Re-read
-  items R52 and R72 are worked off for this file, R56 for its piece `w8450` ("Run 7").
+- 17 nets and 2 transistors in `trace/regs.txt` alone; 27 ports (`ports.d/regs.txt`), none an open end.
+- **Re-read items**: R52, R72 and (for piece `w8450`) R56 in run 7; **R19, R33, R11 and R28 in run 8, nothing
+  changed** ("Run 8": the candidates and the six crossings in tables). No open Re-read item names a part of this
+  file that has not been re-read.
 
 ## Inventory
 
@@ -357,6 +360,135 @@ land): 140 contacts, none on a lone box of 40 px or less. 138 are on a poly pad 
 column of the same wire, 2 are the inverter's supply contacts on its diffusion lands (`tools/busl_cland.py
 regs`). The two contacts of the shape R72 describes were the ones `mra` run 8 removed. `tools/padjoin.py`: no
 contact reached by two metal items.
+
+## Run 8 (2027-01-02): re-reads R19, R33, R11 and R28 for this file; nothing changed in the trace
+
+hd6845-runner, Claude Fable 5.2. One batch of four re-reads, no geometry changed. Two new tools:
+`tools/regs_r19.py`, `tools/regs_r28.py`. Every trace file was loaded for all of it (no `TRACE`).
+
+### R19: no undrawn open diffusion in 14100-15850 x 16550-18600, nor along the bottom bus (7600-14100 x 17000-18600)
+
+**Which test works here.** `.venv/bin/python tools/clock_r19.py 14100 16550 15850 18600 --cal`: red minus green,
+medians, on the drawn open diffusion (42,398 px) against undrawn ground (596,587 px): chip 2's metal shot 38
+against 26, chip 2's stripped shot 18 against 2, chip 1's clean shot 11 against 13, chip 1's metal shot 25 against
+28. So the two chip-1 shots do not separate the two here, the four-shot vote is weak (three votes or more on 55 %
+of the drawn diffusion, 10 % of the ground), and the clean shot's green is no test (it lies under the wide rails,
+below). The two chip-2 shots do. The west strip calibrates the same (`--cal` on its three parts: metal shot 33-36
+against 25-26, stripped shot 15-19 against 4-5).
+
+**Controls** (what the rule finds of the diffusion that is drawn):
+
+| Command | Main region | West strip |
+|---|---|---|
+| `tools/r9m_sens.py X0 Y0 X1 Y1` (`tools/wl_open.py`'s rule) | 78 % of the pixels; 56 of 58 pieces of 150 px2 or more | 74 %; 80 of 80 pieces |
+| `tools/regs_r19.py X0 Y0 X1 Y1` (new: metal shot 31 or more and stripped shot 9 or more; a 7 x 7 square) | 76 %; 51 of 58 pieces; 5.4 % of the ground passes | 67-74 %; 63 of 81 pieces; 5-9 % of the ground |
+
+The two pieces that `wl_open.py`'s rule misses in the main region are not failures of the rule: they are drawn
+diffusion that both chip-2 shots show as field, in `inrow`'s cell `ingrp` (below, "Seen in other packages"). The
+pieces `regs_r19.py` misses are strips of 15-16 px (7-8 px after its 4 px margin); the slivers are covered by
+`--widths`, below.
+
+**Candidates**, main region:
+
+- `tools/regs_r19.py 14100 16550 15850 18600`: 2 groups, both in `inrow`'s row (y 18274-18366 and 18528-18561; 8-11
+  px wide; that row's R19 is `pads` run 5's). None north of y 18258.
+- `tools/r9m_r19.py 14100 16550 15850 18600` (`opendiff.py` and `wl_open.py`): 208 groups, 59 of them 13 px or more
+  both ways. `tools/regs_r19.py --groups` on its list: **52 of the 59 lie wholly under a drawn metal or within 9 px
+  of one**: the middle of the supply rail x 15795-15890 and of the band y 18128-18241, where the clean shot is
+  green over field (`tools/px.py row 16800 15740 15915 7 metal,metal1,acid1b,acid`: metal x 15806-15885 in both
+  chips, clean shot pink at x 15803-15810 and 15880-15894, green 115-136/147-167/93-104 between, no line). Not open
+  ground, so not this item's subject. The other seven, and the seven narrow ones `tools/r9m_slivers.py` leaves (7
+  of 149 further than 15 px from a metal), and the four groups of `tools/pads_r19.py --sweep` north of y 18258:
+
+| Group | What it is | Evidence |
+|---|---|---|
+| x 14442-14516, y 17056-17072; 14456-14527, 17138-17159; 14462-14515, 17320-17333; 14463-14512, 17840-17853; 14486-14509, 17671-17679 | the 23-25 px gaps between the strobe and select rows' metals where they end on the west pads of the hop under `trunks`' X | `regs_r19.py --groups`: red minus green in chip 2's metal shot +14 to +30 (ground), stripped shot +23 to +38 (the ghost of two metals' margins, trap 40), clean shot green (trap 3); 2x in three shots (`sheets/sheet01`, `02`, `05`, `csheets/gsheet02`): plain ground between the rows' own edge lines |
+| x 14671-14711, y 17796-17809; 14666-14693, 17889-17895; 14660-14699, 17976-17983 | the same at the east pads | the same numbers (+15 to +27; +20 to +23); 2x (`sheets/sheet05`) |
+| x 14260-14573, y 16966-16978 (two groups); 14562-14574, 17012-17021 | the 34 px gap between the wide rail (south edge y 16954) and `trunks`' line X (y 16997), closed at x 14251 by `bd3`'s poly column | the same gap west of the column is the control: `regs_r19.py --groups` gives +27 / +12 / +2 / +28 (four shots) for x 14270-14560 and +22 / +11 / -2 / +25 for x 14050-14180; `clock_r19.py --cut v 14400 16940 17012 2` and `... v 14130 ...` read alike; 2.1x in four shots (`gapA.png`): one olive strip with a dark outline right along the gap (`notes/layers.md`, traps) |
+| x 14260-14289, y 16839-16896 | the ground between two poly pads of `bd3` (at x about 14239 and 14297) | +24 / +10 / +10 / +24; drawn open diffusion 100 px east +37 to +41 / +23 to +28 (`tools/tl1_r19.py`); 2.5x (`csheets/gsheet01`) |
+| x 15537-15583, y 17190-17324 (`wl_open.py`, 4,379 px2) | field west of the poly loop | +29 / +0; the loop's own diffusions +33 to +38 / +12 to +19; 2x (`sheets/sheet02`) |
+| x 15599-15645, y 17407-17411; 15603-15614, 17500-17630 | the shoulder of an edge line (5 and 12 px) along the inverter's gate row and along `d7_out_n`'s column | +36 / +8 and +32 / +3; the rectangles beside them: x 15620-15700, y 17510-17630 +28 / +1; x 15600-15700, y 17690-17740 +28 / +3; x 15560-15650, y 17340-17400 +29 / +0 (the inverter's drain +42 to +46 / +20 to +22); 2.5x (`csheets/gsheet02`) |
+| x 15319-15342, y 17014-17034 | a pad | 86 % under its metal |
+
+West strip, `tools/r9m_r19.py` and `tools/r9m_slivers.py` on its three parts (x 7600-9800, 9800-12000, 12000-14100):
+670 groups; 247 boxes go on (the 213 that are 13 px or more both ways, the 30 narrow ones further than 15 px from a
+metal, the scan's four); `regs_r19.py --groups`: 140 have no open undrawn ground, 13 under 30 px2. The 94 left are of the kinds above: gaps between two bus metals at the hop
+fields (clean shot green, stripped shot +22 to +48, metal shot +9 to +28), field pockets (stripped shot +0 to +5),
+and slivers. `tools/regs_r19.py` on the three parts lists four groups, all strips of 7-10 px. Looked at, 2.5x in three
+shots with the nearest drawn open diffusion beside each (`tools/tl1_r19.py cache/scratch/regs/r19/wcand.txt --sheets`;
+`wsheets/gsheet01`-`04`): sixteen, among them every group that is wide by either test.
+
+| Group | What it is | Evidence |
+|---|---|---|
+| x 11501-11999, y 17279-17286 (the scan's; 500 px long) | the gap between two bus rows' metals | `regs_r19.py --groups` on the five gaps of the bundle (y 17236, 17279, 17322, 17366, 17409): +28 to +32 / +27 to +31 in all five; `clock_r19.py --cut v 11750 17262 17300 2`: 8 px of ground between the two metals' edge lines, greenish north flank, reddish south (trap 38) |
+| x 9745-9755, 10508-10515, 10608-10622, y 17971-18020 | shoulders along the west side of three field pockets | the pockets: x 9760-9795 +28 / +2; x 10515-10540 +27 / +0; x 10625-10690 +28 / +3 |
+| x 9030-9067, y 17369-17501; 9117-9152, 17664-17762; 12762-12791, 17711-17760; 10608-10633, 17260-17319; 9572-9614, 17330-17399 | field pockets | stripped shot +2 to +5, clean shot khaki (+7 to +17); the drawn diffusions beside them +13 to +23 in the stripped shot; the pocket x 10600-10700, y 17250-17320 ends on the edge line of the drawn diffusion below it |
+| x 7600-7622, y 17562-17591 (runs of 41-53 px on `--widths`) | field at the strip's west edge | `clock_r19.py --cut v 7600 17380 17600 10`: +23 to +29 / +4 to +14 on y 17510-17590, against +39 to +45 / +12 to +29 on `bc3`'s drawn diffusion at y 17420-17460 of the same column; the high values of the row y 17576 west of x 7585 are the north edge line of the poly below (`w7600.png`) |
+| x 10069-10109, y 17194-17286 (a run of 25 px) | the arm of a metal staircase (`trace/eof.txt:7687`), reddish in chip 2 (196-222 / 112-171 / 70-90) and drawn 14 px wide where the arm is about 25 | `clock_r19.py --cut h 17263 10076 10120 3`: metal in chip 1, protected pink in the clean shot; 4x (`stair.png`): the drawn staircase lies on its metals |
+| x 7988-8023, y 17793-17807; 9471-9543, 17628-17632; 13240-13248, 17748-17798; 10668-10679, 17576-17585; 10265-10285, 18246-18269; 13545-13553, 17000-17021 | gaps between two metals, and shoulders of 5-14 px between an edge line and field | `wsheets/gsheet02`-`04`; the oval ring at (13275,17735) is in the clean shot only |
+
+**Slivers.** `tools/regs_r19.py --widths` on the four parts (every `D-not-drawn` group of `wl_open.py` cut across
+its narrow side at three places, 1 px): 494 groups, 487 with no run of diffusion colour of 12 px or more, 7 with
+one: two in `inrow`'s row (`clock_r19.py --cut h 18299 15384 15424 3`: a slope from +35 / +16 at the edge line to
++25 / +7 fifteen px on, field), and five of the table above.
+
+**Not covered**: ground under a metal or within 9 px of one; a diffusion strip narrower than about 16 px with no
+colour of its own (trap 4).
+
+### R33: the two readings of `tools/railprof.py` in these notes
+
+| Where the notes cite it | What was read | Re-read |
+|---|---|---|
+| Review round 5: the ground rail x 15665-15715, "field under it from y 17476 (`railprof.py` calls y 17490-17513 diffusion)" | field | `tools/t.sh regs px.py col 15688 17440 17535 5 acid1b,metal,metal1`: tan 189-201/177-181/123-138 at y 17445-17460, the box's south line at y 17470, then 121-144/134-156/94-111 to y 17505 and pink 168-179/125-133/120-121 at y 17515-17525, the rail's end at y 17530. `px.py row 17500 15650 15730 5 acid1b,metal`: pink at x 15670-15680 and 15710-15715, grey-green between (trap 1), against tan right across at y 17462. Field, as drawn (`D 15662,17372:15708,17474`) |
+| Logic, piece `w8450`, link C: under the rail x 6008-6055 `railprof.py 6008 6048 16500 17100` calls the band y 16789-16814 "poly over field"; the notes believed a gate and drew nothing | a gate (`bl1`'s pull-down of `bl1_w16670` = NOT `eof_w16213`, drawn since) | `px.py col 6030 16745 16880 5 acid1b,metal1`: tan diffusion at y 16765-16785 and y 16820-16870 against the band's two edge lines (y 16787, 16813 in chip 1's metal shot), no field between. `px.py row 16800 5975 6075 5 acid1b,metal,metal1`: the band is channel-bright at x 6015-6025 (193-218/141-170/68-88) where the same poly over field west of the rail is 126-172/73-120/52-86; from x 6030 a dark mark lies on it in the clean shot (what `railprof.py`'s colour test read). 3.6x in three shots (`r33_band.png`). `tools/railprof.py` gives the same lines today |
+
+Nothing of `trace/regs.txt` rests on either.
+
+### R11: the one contact `tools/padjoin.py --file regs` lists
+
+`C 15679,17391` (the inverter's ground contact): `regs`' piece of the ground rail (`M 15690,17370 y17527 w=50`)
+covers it, and `bd3`'s piece (`M 15690,17100 y17380 w=55`) reaches 4 px into it. The question of trap 16 is whether
+these are one metal. `.venv/bin/python tools/lc3_r11.py col X 17330 17440` for X = 15675, 15700, 15708: both metal
+shots have metal on both sides of one dark line of 5-7 px at y 17369-17376 (chip 1: metal to y 17367 and from y
+17377-17379 at x 15675 and 15700; chip 2: metal to y 17366 at x 15675 and to y 17370 at x 15708, at x 15700 to y
+17357 with a reddish dim stretch, 187/120/87, down to the line, and metal again from y 17378; the contact's ring
+begins at y 17379 at x 15675), and that line is the north outline of the pull-down's box (`D 15662,17372:...`):
+the clean shot is protected tan from y 17374 on. Two metals
+would be parted by 20 px or more (edge line, ground, edge line). One rail; as drawn.
+
+### R28: the six places where this file's wires cross into another block
+
+`tools/r28_sheets.py --control` and `--prefix regs` (`cache/scratch/regs/r28/`): all six are poly rows that run
+west under the vertical metals of the bus field into `cdp3`'s and `cdp4`'s rows. `tools/regs_r28.py X,Y ...` (new)
+reads each row in every gap between two metals, 110 px either side of the port, in both metal shots, against the
+ground 21 px north and south in the same gap; strip views at 4.4-5x in three shots (`p1.png`, `p2.png`, `p34.png`,
+`p5.png`, `p6.png`).
+
+| Place | Net | Gaps of 9 px or more | On the row, chip 2 / chip 1 | Beside it | Result |
+|---|---|---|---|---|---|
+| (10835,8818) | `wr_r14` | x 10773-10793, 10823-10835, 10868-10876 | 145-154/108-116/51-57; 141-155/68-85/34-47 | 149-165/125-136/77-80 | one row to its pad (10893,8819) |
+| (10835,9533) | `wr_r12` | x 10775-10792, 10824-10836, 10867-10880, 10911-10919 | 139-151/100-105/45-53; 115-140/71-78/33-41 | 141-159/116-136/73-82 | one row to its pad (10935,9532) |
+| (10840,10664) | `rd_b7` | x 10758-10767, 10774-10794, 10823-10837, 10867-10880, 10911-10923 | 147-155/107-125/50-55; 137-153/69-118/34-53 | 149-162/128-138/72-82 (the first gap has metal north and south of the row) | one row |
+| (10835,10709) | `wr_r13` | x 10775-10794, 10824-10836, 10867-10879, 10911-10923 | 148-153/107-115/48-58; 137-150/83-89/46-53 | 140-159/121-133/70-84 | one row |
+| (10590,11835) | `wr_r15` | x 10480-10490, 10521-10540, 10601-10663 | 157-169/110-126/55-66; 149-154/77-94/39-45 | 149-168/110-145/54-85 | one row; open for 62 px east of the port |
+| (10840,13333) | `rd_b7` | x 10730-10794, 10826-10837, 10868-10881, 10911-10925 | 144-155/103-112/48-56; 130-149/69-79/42-48 | 144-163/122-141/72-81 | one row |
+
+Open poly is orange in every gap (chip 2: blue 45-66, red over green by 28 or more; chip 1: green under 100, but
+118 in one short gap of `rd_b7`), the ground beside it plain (blue 70-85 where no metal or other row lies there); under each metal (20-25 px) the clean
+shot has the row protected, cream or salmon (204-228/148-174/97-124), and in each gap the dark ring of trap 2. The
+tool's lines marked `GROUND?` are samples of 4-8 px on a metal's dim edge (green 123-169), the centre of the pad
+(10893,8819), and the ground east of that pad. No false end.
+
+### Seen in other packages (for the handoff; nothing changed here)
+
+- `trace/inrow.txt:188`, cell `ingrp`, inverter d: `D 15105,18326:15197,18350` is drawn about 19 px too far west.
+  `clock_r19.py --cut h 18338 15092 15160 2`: the box's west edge line is at x 15120-15128, with field west of it
+  (chip 2's metal shot +19 to +26, stripped shot -13 to +2) and diffusion east (+34 to +47; +5 to +25); 3.5x in
+  three shots (`dfield.png`). The copy at +628 reads the same in both controls (x 15737-15748). Geometry only: the
+  end lies on nothing. `tools/wl_open.py 14100 16550 15850 18600` lists four more `D-on-field` strips in that row
+  (x 14137-14163 and 14210-14213, y 18333-18371; x 14160-14164 and 15738-15741, y 18442-18470), not looked at.
+- `tools/pads_r19.py X0 Y0 X1 Y1` reads no group west of x 10000: its pattern wants `x 15734-15771` and
+  `tools/wl_open.py` prints `x  9696- 9699`. It prints nothing and exits 0 there.
 
 ## Ports
 
@@ -733,12 +865,17 @@ Round 8: no findings that change a connection.
 
 ## Not done
 
-Nothing in the package's region or on its wires. `trace/regs.txt` has no uncertain item. Left to others:
+Nothing in the package's region or on its wires. `trace/regs.txt` has no uncertain item, and the Re-read items that
+name it are worked off for it (R11, R19, R28, R33, R52, R72; R56 for its piece). Left to others:
 
 1. R56's other stretches of latch B's data line: through `lc3` (two box crossings), `busl` (the diagonal from the
    pad (5540,10165), the row y 10706, the track x 4822) and `bl0`'s row. `regs`' piece is re-read ("Run 7").
-2. Geometry only, seen in run 7 and not changed (other packages' items): `cdp4`'s bus row y 17988-18000
-   (`trace/cdp4.txt:857`) is drawn 12 px wide on a metal whose body is y 17989-18001.
+2. Geometry only, seen and not changed (other packages' items): `cdp4`'s bus row y 17988-18000
+   (`trace/cdp4.txt:857`) is drawn 12 px wide on a metal whose body is y 17989-18001 (run 7); `inrow`'s cell
+   `ingrp`, inverter d, has its output node drawn about 19 px too far west over field (`trace/inrow.txt:188`; run
+   8, "Seen in other packages").
+3. What R19's tests do not see (run 8): ground under a metal or within 9 px of one, and a diffusion strip under
+   about 16 px wide that has no colour of its own.
 
 ## Record: the Status paragraphs of runs 1-6
 
