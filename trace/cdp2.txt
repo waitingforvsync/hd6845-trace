@@ -858,8 +858,9 @@ N M 8620,5000 vcc
 P 8330,5316:8358,5336
 B 8335,5315:8366,5345
 D 8343,5321:8410,5410
-P 8245,5359:8427,5381                  # ral_stb's row (tc2 draws it to x 8250)
-P 8412,5359:8427,5388                  #   its foot
+P 8245,5359:8423,5381                  # ral_stb's row (tc2 draws it to x 8250); its east end is a cap that ends at
+#   y 5381 and x 8423, with field south and east of it (green in chip 1's fringed shot, col 8418, y 5383-5387;
+#   a dark band y 5380-5383 in both metal shots). Drawn with a foot to y 5388 until run 10 (review round 19).
 D 8343,5395:8450,5410                  # node a: round the gate's end
 D 8433,5330:8450,5410                  #   and up to a buried contact (under the rail, no metal contact)
 B 8427,5316:8452,5345

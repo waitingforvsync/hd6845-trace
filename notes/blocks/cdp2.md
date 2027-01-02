@@ -83,7 +83,7 @@ left in the file**).
   seen inside the box on the south): both joins stand. The end copies of rows A, C and B are as the middle ones except
   the VSS lands of the latch rows: a smaller land with a square hole at a row's west end (cells `cdp2_lat_vss`,
   `cdp2_lat_vssw`), a land 21 px shorter with a round hole east of s7. The five free ends left outside the cells are
-  free. No connection changed.
+  free (the pass gate's row in `s0l` ends 7 px short of the foot that was drawn: taken out). No connection changed.
 - What it does (believed; the equations are the extraction's, the reading of `cdp2_w7128` is not traced):
   `cdp2_w7272` is high while RA >= R10; `cdp2_w7128`, the line of the comparator of R11 in `cdp1`'s rows D
   and E, is high while RA <= R11; `cdp2_w7092` = their NAND is latched by `ral_stb` (the RA latches' strobe), and
@@ -1394,8 +1394,11 @@ on the width of the dark band, which trap 46 says decides nothing. Read again in
   control 2 and on its open east end, the south one on the plate seen inside the box. Not seen: poly inside line 1
   (4 px); a `_p1` that lay flush against the box along 24 px and round its north-east corner without entering it would
   look the same, and no cell of the chip is built so.
-- The chip-1 fringed shot (`--layer acid1`, trap 46's other test) was not used: its planes' lags fitted by `--align`
-  differ between the R10 copies (0) and the R11 copies (-1.75 to -2.5).
+- Chip 1's fringed shot (`--layer acid1`, trap 46's other test) was left out by the tracer (its planes' lags fitted
+  by `--align` differ between the R10 copies, 0, and the R11 copies, -1.75 to -2.5) and read by the review (round 19):
+  green over red is 0.77-0.93 in the sliver at the ten copies, 1.13-1.22 on field at the same column, and 1.09-1.21 in
+  a certain field gap of the cell (row 7205, x 9157-9166; five copies of six). **That is the firmer test**: the
+  clean shot does not show that certain gap pink either.
 
 **Piece `r103` (R103): the first and last copy of each row of cells.** Mosaics of the end copy beside a middle one
 (`r103_latW_*.png`, `r103_latE_*.png`, `r103_cmpW_*.png`, `r103_cmpE_*.png`), then cuts.
@@ -1425,11 +1428,11 @@ on the width of the dark band, which trap 46 says decides nothing. Read again in
 
 **Piece `ends` (R66, R71): the five free ends outside the two cells that run 9 left.** All free, as drawn.
 
-- *The pass gate's foot in `s0l`* (`P 8412,5359:8427,5388`): an end cap with its own outline in all four shots
-  (`r71_foot.png`, 6x). Row 5370 in the clean shot: the cap's core x 8414-8420, dark x 8421-8433, node a's column from
-  x 8434; col 8420: the cap bright to y 5387, one line y 5390-5393 (85/86/52), node a's diffusion from y 5396. One
-  line, so field between is not shown (control 1 above), but there is no box round the end in any shot, and without a
-  buried contact an overlap would only be the gate it already is.
+- *The east end of the pass gate's row in `s0l`* (drawn with a foot `P 8412,5359:8427,5388` until this run): an end
+  cap with its own outline in all four shots (`r71_foot.png`, 6x), and **it ends at y 5381 and x 8423, 7 px short of
+  the foot** (review round 19): chip 1's fringed shot has field (green, 105/148-154/47-61) at y 5384-5386 on col 8418
+  between the cap and the line y 5388-5392 of node a's diffusion, and east of the cap; both metal shots have a dark
+  band y 5380-5383. No box round the end. The foot's line is taken out (`sameconn.py 0fe46512`: `connections identical`).
 - *The pad* `P 8499,5467:8541,5505` *beside node n's strip*: field between, seen (control 2 above).
 - *The load plates against their VCC boxes.* (8608,5401), the box's south end in `s0l`: one line y 5399-5404 and open
   green field (122/170/100) from y 5408. (8187,7110), the plate's south end in `ga`: its end line at y 7108-7110 in the
@@ -1558,8 +1561,7 @@ Nothing is undrawn in x 7600-10850, y 5700-8040 (`tools/undrawn.py`, 2026-12-17)
 - **Done for this file**: R6 (run 3), R22 (runs 4 and 5), R11 and R101 (run 6; R11 with `eof`'s two contacts in this
   region), R12, R90 and R96 (run 7), R54 and R55 (run 8), R68, R73, R74 and the cells of R66 and R71 (run 9), R81, R103
   and the free ends outside the cells of R66 and R71 (run 10).
-- Not read for R103: the end copies of `cdp2_cmp` in rows D and E (`trace/cdp1.txt` places them; `cdp1`'s). Not used
-  for R81: the fringed shot's test (its planes' lags differ between copies here).
+- Not read for R103: the end copies of `cdp2_cmp` in rows D and E (`trace/cdp1.txt` places them; `cdp1`'s).
 - Sizes R22 did not read: the comparator's and the left logic's loads; the hold devices; the north edge of the land under
   the two pull-downs of net y in `cdp2_cmp` (drawn y 7322-7324, the lines across the two gates stand at y 7329-7331: 41 and
   43 drawn, 37 and 40 between the lines). The cell draws its pieces of tracks b and c 6-10 px past their south ends
@@ -2028,6 +2030,43 @@ row y 5489's west end against the strip, the 6 px between the land (8705,6955) a
   `tools/cdp2_ends.py` lists; `r73`'s copies other than the master above 2x.
 
 Round 18 (at ffac531f): no findings that change a connection.
+
+Round 19 (full review of run 10's batch of three re-read pieces, R81, R103 and the rest of R66 and R71: `r81`, `r103`,
+`ends`; 2027-01-02 05:12 +0000; one fresh agent on Claude Fable 5.2, started by the tracing session; at 0fe46512;
+images in `cache/scratch/cdp2/review-19/`, 24).
+
+- Told to suspect: whether the sliver in the north band of the box of `cdp2_cmp` is field, and whether any copy
+  differs; the west-end land's south edge, its missing corner, T2's source on it and the square hole; the two stubs'
+  ends and what they touch; the east lands' top edge; whether the land's new edge x 9170 cuts it off anything; the
+  foot's single line; the olive strip south of the plate (8187,7110).
+- **Finding, geometry only, confirmed**: the foot `P 8412,5359:8427,5388` of `ral_stb`'s gate row in `s0l` was drawn
+  about 7 px too long: the poly ends at y 5381 and x 8422, and y 5381-5388 is field (chip 1's fringed shot at 7x: a
+  green J down the foot's east side and under its end, row 5386, x 8418-8423, 101-114/151-189, where the body is
+  176/137/60; a dark band y 5380-5383 across the foot in both metal shots). Checked here: `cdp2_r81.py col 8418 5364
+  5400 --layer acid1`: body to y 5378, green (105/148-154/47-61) at y 5384-5386, the line at y 5388-5392; `--layer
+  metal`: bright to y 5380, dark from y 5382. The foot's line is taken out and the row ends at x 8423 (its cap). It
+  makes the free end firmer: field is seen south and east of it. `tools/t.sh cdp2 sameconn.py 0fe46512`:
+  `connections identical`; `.venv/bin/python tools/sameconn.py 0fe46512`: `connections identical`.
+- **Note on `r81`, no change**: the join stands at all ten copies, but the clean shot's tint alone is weak: a certain
+  field gap in the same cell (the x box against the upper VSS land, row 7205, x 9157-9166) does not read pink in the
+  clean shot either. Chip 1's fringed shot separates them by green over red: the north sliver on col 9292 0.77-0.93 at
+  the ten copies, field on the same column 1.13-1.22, the certain gap on row 7205 1.09-1.21 at five copies of six (s7:
+  0.92). The north band mirrors the south one (red line, strip, greenish line toward the box's centre); no copy
+  differs (`r81_mos_r10.png`, `r81_mos_r11.png`). This is the stronger evidence for the piece, and a ratio of two
+  planes on one pixel row does not need the planes' lags that kept the tracer from that shot.
+- Checked and found correct (4x and more at the junctions; the end copies against middle ones by mosaics at 1.3-1.5x):
+  the west-end lands (south line y 6202-6207 and field below at both, no lower corner, T2's source on the land as in
+  the middle copies, square holes); the stubs (ends x 8776 and x 7995, field beyond, no contact: uniform salmon where
+  the rail's real poly contact (8792,6096) shows a patch and a ring); the east lands (top line y 6169-6174, corner and
+  round holes; nothing else east of s7: the thin metal x 10808 is `cdp4`'s, a dark spot (10727,6110) is a blemish of
+  chip 2's metal shot); the comparator's land (west line x 9167-9175 at ten copies, nothing west for it to reach);
+  the pad and node n's strip (two lines, a sliver between, the strip's outline straight past the pad); the VCC box's
+  end y 5401; the gap south of the plate (bare in both metal shots and chip 2's stripped shot, y 7126-7427, no line at
+  x 8183 or x 8194); the line's end x 8799 (rounded, no contact); the extraction and `sameconn.py 535384d0`.
+- Could not check: poly inside the north band's first line (4 px; chip 2 shows the band as one dark bar); the end
+  copies above 1.5x; `cdp1`'s rows D and E beyond the box and the land's edge.
+
+Round 19 (at 0fe46512): no findings that change a connection.
 
 ## Correction from the coordinating session (2026-11-15)
 
