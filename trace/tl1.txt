@@ -509,9 +509,9 @@ P 2514,6228:2817,6246                 # likewise (sc11.png)
 #     x 2637; drawn to x 2640).
 #   - poly from the pad (2197,3333): the pad is a bulge on a vertical poly x 2170-2187 whose
 #     top end is a free stub at y 3282; it runs south to y 4550 (mosaic v1.png, 1.9x: alone in
-#     bare field between the tracks x 2153 and x 2199), east along y 4533-4550, south under
+#     bare field between the tracks x 2153 and x 2199), east along y 4540-4556, south under
 #     the metal x 2326 (no pad, no ring: tla's notes, and a4.png, a5.png), west along
-#     y 4972-4988, south at x 2134-2149 to y 5810 (v1.png), east along y 5793-5810 into the
+#     y 4972-4988, south at x 2127-2143 to y 5810 (v1.png), east along y 5793-5810 into the
 #     small cluster (r1.png, 1.8x; drawn to x 2545). The five corners: r2.png (2.3x).
 #   The three long stretches seen only at 1.8-1.9x are drawn uncertain.
 M 2572,2553 x2198 y3342
@@ -526,14 +526,14 @@ P 2180,3318:2215,3350
 C 2197,3333
 N P 2178,3300 tl4_w4068
 P 2170,3355:2187,4535
-P 2170,4530:2187,4550
-P 2170,4533:2333,4550
-P 2317,4533:2333,4988
-P 2134,4972:2333,4988
-P 2134,4972:2150,5000
-P 2134,4995:2150,5795
-P 2134,5790:2150,5810
-P 2134,5793:2545,5810
+P 2170,4530:2187,4556
+P 2170,4540:2333,4556                 # the row's body lies between edge lines at y 4534-4538 and y 4556-4560 in both metal shots (orange y 4542-4554 at x 2222, 2270, 2300: tools/tl1_r32.py cut x); drawn y 4533-4550 until run 14 (R32(a))
+P 2317,4540:2333,4988
+P 2127,4972:2333,4988
+P 2127,4972:2143,5000
+P 2127,4995:2143,5795                 # the column's body lies between edge lines at x 2122-2125 and x 2143-2149, in the gap between the metals x 2110-2119 and x 2152-2161 (orange x 2128-2140 in both metal shots, salmon x 2131-2143 in the clean shot, at y 5100, 5400, 5700: tools/tl1_r32.py cut y); drawn x 2134-2150 until run 14 (R32(a))
+P 2127,5790:2143,5810
+P 2127,5793:2545,5810
 
 # ====================================================================
 # West column of the small cluster, y 5690-6175: a THIRD copy of the pair of units tl1_ua,
