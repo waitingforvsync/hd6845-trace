@@ -1,22 +1,22 @@
 {
  "who": "Tom Seddon",
- "generated": "2027-01-02T08:44:35+00:00",
+ "generated": "2027-01-02T09:36:10+00:00",
  "price_source": "Claude API list prices per million tokens, as of 2026-11-03",
  "unpriced_models": [
   "<synthetic>",
   "claude-opus-5-6"
  ],
- "responses": 45926,
+ "responses": 46090,
  "first": "2026-11-17T14:22:35.769000+00:00",
- "last": "2027-01-02T08:43:47.787000+00:00",
- "total_cost": 6480.91,
- "review_cost": 2427.94,
+ "last": "2027-01-02T09:35:26.610000+00:00",
+ "total_cost": 6505.89,
+ "review_cost": 2437.41,
  "tokens": {
-  "input": 93026,
-  "output": 57576812,
-  "cache_write_5m": 81126591,
-  "cache_write_1h": 103491332,
-  "cache_read": 9268872843
+  "input": 93354,
+  "output": 57762430,
+  "cache_write_5m": 81457222,
+  "cache_write_1h": 103921271,
+  "cache_read": 9305698327
  },
  "by_model": {
   "claude-opus-5-5": {
@@ -24,8 +24,8 @@
    "responses": 1818
   },
   "claude-fable-5-2": {
-   "cost": 6232.04,
-   "responses": 43422
+   "cost": 6257.01,
+   "responses": 43586
   },
   "<synthetic>": {
    "cost": 0.0,
@@ -46,12 +46,12 @@
    }
   },
   "(coordination)": {
-   "cost": 1131.41,
+   "cost": 1134.27,
    "review_cost": 22.89,
-   "responses": 8970,
+   "responses": 8990,
    "models": {
     "claude-opus-5-5": 1818,
-    "claude-fable-5-2": 6468,
+    "claude-fable-5-2": 6488,
     "<synthetic>": 4,
     "claude-opus-5-6": 680
    }
@@ -81,20 +81,20 @@
     "claude-fable-5-2": 1585
    }
   },
+  "tl1": {
+   "cost": 179.71,
+   "review_cost": 78.96,
+   "responses": 1240,
+   "models": {
+    "claude-fable-5-2": 1240
+   }
+  },
   "mra": {
    "cost": 160.59,
    "review_cost": 88.71,
    "responses": 1215,
    "models": {
     "claude-fable-5-2": 1215
-   }
-  },
-  "tl1": {
-   "cost": 157.6,
-   "review_cost": 69.48,
-   "responses": 1096,
-   "models": {
-    "claude-fable-5-2": 1096
    }
   },
   "dbus": {
@@ -565,6 +565,6 @@
   "2026-12-26": 481.81,
   "2026-12-27": 506.82,
   "2027-01-01": 73.54,
-  "2027-01-02": 160.41
+  "2027-01-02": 185.39
  }
 }
