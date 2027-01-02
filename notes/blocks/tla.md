@@ -1344,6 +1344,47 @@ build); the free ends, by the tool only; the file's boxes under other packages' 
 
 Round 22 (at d93ee181): no findings that change a connection.
 
+### Round 23 (full review of run 18's batch: R24 and R61), 2027-01-02
+
+One fresh agent on claude-fable-5-2 at commit `0e4398d8`, started by the tracing session with the round-1 brief for
+the batch of three pieces (`cache/scratch/tla/brief-23.md`). 17 images in `cache/scratch/tla/review-23/`.
+
+**Told to suspect**: piece `gap`, the row y 3320-3340 in chip 2's stripped shot, anything the metal shots would not
+show, whether the control rows are the same picture, anything undrawn in the gap. Piece `halo`, an edge of anything
+under the metal in a chip-2 shot. Piece `ties`, `rcs_in2`'s (chip 2's stripped shot), `rcs_n4200`'s neck (its colour,
+and the strip's top edge on the neck and the flanks), `rcs_u3425`'s line under E, the step gate's in chip 2's metal
+shot, and what lies between the two lines across the tail at the six of one build.
+
+**Checked and found as drawn**: the four rows orange poly with unbroken edge lines under A, across the gap and under
+B in both metal shots, the controls y 3247, 3289, 3547, 4246 the same picture; every dark line down the gap's centre
+column from y 3296 to y 5195 in both metal shots matched to a drawn item, nothing bridging from A's five pads. The
+metal x 2283 (and its neighbour) 9-12 px wide through y 2748-2892 with no ring and no line across. All fourteen
+ties by matrices in two to four shots; the extraction has each load's gate on its output; `rcs_in2` matches its
+twin `rcs_in3` in both chip-1 stripped shots; `rcs_u3425`'s column runs into the box at x 2925-2928 with no line
+(158-178); `tools/opendiff.py` over the region: none.
+
+**Findings: none changes a connection and no shape moves; four about the notes' wording, all confirmed here and the
+notes corrected.**
+
+| Remark | Check here | Outcome |
+|---|---|---|
+| `halo`: "in chip 1's clean shot and in no other" is not so: chip 1's fringed stripped shot has it too | `tools/px.py col 2277 2764 2824 6 acid1,acid,metal1`: red 111-155 over green on y 2776-2812, green over red outside | confirmed; the notes say "on chip 1's stripped die" |
+| `gap`: y 3330 is not the one place; the control row y 3547 is darker still in chip 2's stripped shot, and the gap has a dark patch over field at (3126-3138, 4521-4533) | `tools/tla_mat.py acid r 3118 3144 2 4515 4537 2`: 39-62; `metal b`: 77-85 | confirmed; both support residue; the notes say so |
+| `rcs_n4200`: the metal shots' "78-91, 68-76" on the neck are at y 4200; on the line's own rows they are half weight, not absent | `tools/tla_r61.py cut x 2896 2954 4202 4204`: 65-75 and 63-77 against 34-37 and 46-48 | confirmed; the notes say so. Both stripped shots carry the tie |
+| step gate: chip 1's metal shot has the strip's edge line displaced on all the box's rows, walls included, so its "93 against 41" is not the tongue's; chip 2's stripped shot at 1 px and chip 1's fringed shot are | `tools/tla_mat.py metal1 r 2876 2896 2 4952 4992 4`; `tools/tla_r61.py cut x 2878 2894 4972 4979 --step 1 --layers acid,acid1` and the flank rows | confirmed; the notes drop chip 1's metal shot and cite the two |
+
+No trace file changed in this run, before or after the review: `tools/t.sh tla sameconn.py 0e4398d8`:
+`connections identical`; `.venv/bin/python tools/sameconn.py 0e4398d8` (every trace file): `connections identical` (2,580 nets, 5,421 transistors, 0 errors, 0 warnings).
+
+**Seen in passing by the reviewer**: chip 2's dim spot on the metal x 2283 at y 2828-2837 (noted under piece
+`halo`); `trace/bw.txt` line 46's row is drawn y 5009-5027 and lies y 5016-5031 in the gap between A and B (another
+package's file, geometry: in the handoff).
+
+**What it could not check**: poly's entry through each box's own band; `tools/unsure.py` was not run; the `ties`
+region was not surveyed again for undrawn features.
+
+Round 23 (at 0e4398d8): no findings that change a connection.
+
 ## Corrections from `tl1`-`tl4` (coordinator, from the handoffs of 2026-11-17/18)
 
 Each is in the named block's notes in full; the trace fixes are on main.
@@ -4066,7 +4107,9 @@ and the row that ends on A1's pad).
   (`tools/tla_mat.py acid r 3114 3148 2 Y-16 Y+16 2` at each row). Both metal shots have poly on those pixels (chip 2 red
   129-157 with blue 39-50 and the south edge line unbroken at y 3342-3344 across the gap; chip 1 red 100-167,
   `tools/tla_mat.py metal b`, `metal1 r` over x 3120-3142, y 3318-3346), and the clean shot has the same bar there
-  as on the controls. Read as residue on chip 2's stripped die (Ambiguity 1 below).
+  as on the controls. Read as residue on chip 2's stripped die (Ambiguity 1 below). It is not alone (review round
+  23): the control row y 3547 is darker still in that shot (centre 76), and the same gap has a dark patch over plain
+  field at (3126-3138, 4521-4533) (red 39-62, where chip 2's metal shot has ground, blue 77-85).
 
 **So**: the four rows run through the gap, as drawn; the bar is the gap's own in the clean shot, and neither
 chip-2 shot has anything there but the row.
@@ -4083,10 +4126,13 @@ field, and `halo 2283 3090 3132 --step 3` across its contact (2283,3112).
 | the same metal over field, y 2844-2964 | pink, 187-198/115-125 | 131-171/93-139, red over green by 11-50 | 175-226, 9-12 px | 179-214, 9-11 px |
 | its contact (2283,3112) | a hole, 113-169/135-172 on y 3111-3126 | pale and neutral, 169-186/176-184 on y 3111-3120 (red minus green -10 to 5) | a ring (61-118 on y 3096-3108), a centre, 12-15 px wide at the pad | the same ring (60-88) |
 
-The halo is in chip 1's clean shot and in no other: chip 2's stripped shot has the metal's ghost there as over field
-(no pale patch), and both metal shots have the metal at its own width with no ring and no dark line across it (no
-edge of anything underneath, which a contact would need to land on; `r24_h1.png`). At its real contact the same
-command shows ring, widening and hole in every shot. An artefact of chip 1's stripping, as run 11 read it.
+The halo is on chip 1's stripped die and nowhere else: chip 1's fringed stripped shot has it too (review round 23;
+`tools/px.py col 2277 2764 2824 6 acid1`: red 111-155 over green on y 2776-2812, green over red above and below),
+chip 2's stripped shot has the metal's ghost there as over field (no pale patch), and both metal shots, chip 1's
+included, have the metal at its own width with no ring and no dark line across it (no edge of anything underneath,
+which a contact would need to land on; `r24_h1.png`). At its real contact the same command shows ring, widening and
+hole in every shot. An artefact of chip 1's stripping, as run 11 read it. (Chip 2 has a dim spot of 10 px on this
+metal at y 2828-2837 in both its shots, south of the halo; chip 1 is bright there; no ring, no widening.)
 
 ### Piece `ties`: the fourteen load ties of runs 6-9 by the flank test (R61; as drawn)
 
@@ -4131,9 +4177,13 @@ the rows beside them.
 - `rcs_bc3460`'s passes on both flanks in both stripped shots (the metal shots have E's metal there). The other
   three have one flank: at the step gate the rows south of the box are the dark band between box and plate, and at
   the two boxes below a plate the tail ends with the box's bottom line.
-- The step gate's passes in the clean shot, weakly in chip 2's stripped shot and chip 1's metal shot, and **not in
-  chip 2's metal shot**, which has one dark band x 2880-2888 on the box's rows (the ring's line beside the strip's
-  edge; run 7 said so). At the two boxes below a plate chip 2's stripped shot has W's ghost line at x 2709-2712 on
+- The step gate's passes in the clean shot, weakly in chip 2's stripped shot, and **not in chip 2's metal shot**,
+  which has one dark band x 2880-2888 on the box's rows (the ring's line beside the strip's edge; run 7 said so).
+  **Chip 1's metal shot does not count** (review round 23): its line stands further west on all the box's rows, the
+  rows of the box's walls included (`tools/tla_mat.py metal1 r 2876 2896 2 4952 4992 4`), so "93 against 41" at
+  x 2890 is not the tongue's. What is the tongue's own: chip 2's stripped shot at 1 px (`tools/tla_r61.py cut x 2878
+  2894 4972 4979 --step 1 --layers acid,acid1`: 104-113 at x 2886-2888 and 89-92 at x 2889-2890 on the box's rows,
+  60-65 on the flank) and chip 1's fringed shot (71-86 against 29-40). At the two boxes below a plate chip 2's stripped shot has W's ghost line at x 2709-2712 on
   every row, field rows included; the columns x 2714-2716 are clear of it.
 
 **Four entered from the north or the south.**
@@ -4142,7 +4192,9 @@ the rows beside them.
   top edge, y 4199-4202 (`tools/tla_r61.py n4`; `tools/tla_mat.py acid1b r` and `acid r 2900 2954 3 4182 4216 2`):
   west of the neck, x 2898-2916, a line (58-110 / 27-57); on the neck, x 2920-2936, none (108-169 / 83-156); east of
   it, x 2940-2954, a line again (40-60 at x 2940-2944 / 28-62). Both metal shots have the line on the east flank
-  (33-58, 40-52 at x 2946-2951) and 78-91, 68-76 on the neck's open part (x 2930-2934); under E they say nothing.
+  (33-58, 40-52 at x 2946-2951) and 78-91, 68-76 on the neck's open part (x 2930-2934) at y 4200; on the line's own
+  rows, y 4202-4204, they read 65-75 and 63-77 there against 34-37 and 46-48 on the flank (`tools/tla_r61.py cut x
+  2896 2954 4202 4204`; review round 23): half weight, not absent. Under E they say nothing.
   The neck's own two edges run up from the strip to the box (clean shot: x 2915-2918, 52-92 on y 4190-4200; x
   2939, 46-60). What crosses the neck is the box's own bottom line, 6-8 px north of the strip's edge (y
   4190-4194: a saddle of 112-138 in the clean shot, 42-69 in chip 2's stripped shot, as heavy there as the box's
@@ -4178,7 +4230,7 @@ No port added or moved (`ports.d/tla.txt` unchanged).
 
 1. **The dark south half of `rcs_bd3330`'s row in the gap, in chip 2's stripped shot only** (x 3128-3136,
    y 3332-3340): read as residue, on both metal shots. It is the one place of the four where a chip-2 shot has
-   something the controls lack. If the row were narrowed or cut there, both metal shots would show an edge line
+   something the other three lack (a control row, y 3547, and a patch of the gap over field have the like). If the row were narrowed or cut there, both metal shots would show an edge line
    inside the row; they show its south line at y 3342-3344 and poly north of it.
 2. **`rcs_in2`'s tie in chip 2's stripped shot**: under W the two lines across the tail at the box's top are as
    dark as the tail's free end (46, 54 against 47). The clean shot carries the tie (152, 132 against 50, tan
