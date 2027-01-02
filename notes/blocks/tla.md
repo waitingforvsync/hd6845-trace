@@ -4241,6 +4241,73 @@ No port added or moved (`ports.d/tla.txt` unchanged).
    strip's top edge south of it, and that line is absent on the neck's columns in both stripped shots and heavy on
    both flanks.
 
+## Run 19 (2027-01-02 14:14 +0000): Re-read items R28 (the places where this file's wires cross into other blocks) and R41 (thin metal E)
+
+Tom Seddon's checkout, Claude Fable 5.2. Re-reads: nothing new is drawn. Views: `cache/scratch/tla/r28/`.
+
+### Piece `r28`: the fifteen places where a wire of this file crosses into another block (R28, trap 25; as drawn)
+
+`.venv/bin/python tools/r28_sheets.py --control --out cache/scratch/tla/r28` (what a false end looks like), then
+`--prefix tla` (`tla-1.png`: fifteen places, six metal, nine poly). The sheet at 1.4x sorted them; each was then read
+on a view of its own (`p1.png` to `p15.png`: 4x for the metals, 5x strips of 210 x 52 px for the rows, three shots
+each) and by the measurements below. The question at each: is it one wire for 100 px on both sides of the port, or
+does the drawn wire end short and another go on?
+
+| # | Net, layer, port | What was read | Result |
+|---|---|---|---|
+| 1 | `rcs_e3` M (4330,2728) | `tools/t.sh tla tl5_tracks.py h 2728 4215 4445`: metal in both chips from x 4305 to x 4445 without a stretch of 8 px; west of it only the pad's ring (x 4284-4304) and the hole (4278). `p1.png`: the pad (4270,2725) with its poly from the west, the metal east of it with both edge lines through | one metal across the port |
+| 2 | `rcs_mn3852` M (4233,2852) | `tl5_tracks.py v 4233 2740 2965`: the hole of the top pad at y 2857, its south ring y 2862-2876, metal on south; north of the pad no metal for 78 px (y 2774-2851). `p2.png`: the pad with a contact in three shots, `tl3`'s poly arriving from the west; the pad 90 px north (y 2768) is another wire's, a poly row and field between | the metal's real top end, on its pad; nothing goes on north |
+| 3 | `rcs_bd3330` M (3239,4390) | `tl5_tracks.py v 3239 4275 4505`: metal to y 4353, ring y 4354-4371 (18 px), hole y 4375, no metal south of y 4382. `p3.png`: the bright body runs onto the pad's north ring; contact in three shots; `tl2`'s poly leaves west; open ground south | ends on the pad, arriving from the north |
+| 4 | `rcs_mv` M (4192,4748) | `tl5_tracks.py v 4192 4635 4860`: metal to y 4719, ring, hole y 4745; then 58 px without metal in both (y 4748-4805) with open ground in the clean shot (28 px at y 4778), and a second pad's hole at y 4809. `p4.png`: two pads end to end with a window of bare ground between; `tl3` draws them as two (`C 4192,4743`, `C 4190,4808` with `M 4192,4800 y5895`) and nothing between | ends on the pad (4192,4743); the metal south of it is another, as drawn |
+| 5 | `r3_hi_zero` M (2914,5400), thin E | body centre x 2914-2916 (`px.py row 5345` and `5440 2896 2932 2 metal,metal1`). `tl5_tracks.py v 2915 5285 5515`: only bars of 9-12 px where the four rows cross (y 5312, 5334, 5355, 5378, 5398, 5420, 5442, 5465); one chip alone fails for 21 px (chip 2, y 5355-5375) and 20 px (chip 1, y 5441-5460), the other bright there; no hole. `p5.png`: both edge lines and the clean shot's protected strip (pink over field, cream over the rows) unbroken | one metal across the port |
+| 6 | `c4l3_co` M (2871,5975) | below | one metal across the port; the 42 px dark at the port are a pass over `tl2`'s tie box |
+| 7 | `rcs_c1` P (2330,2986) | `p7.png`: from the pad (2412,2986) west under two bus metals to the corner (2265,2986), where `tl1`'s column goes north. The clean shot has a dark ring in each gap between the metals (x 2302-2311, x 2344-2353); there both metal shots have the row's orange: `px.py row 2986 2296 2360 3 metal,metal1,acid1b`: chip 2 148-161/86-124/47-61, chip 1 143-180/69-106/35-56 | one poly |
+| 8 | `rc_l3` P (3400,3246) | `p8.png`: the row to `tl2`'s pad (3452,3246). Gap x 3386-3398, 5 px west of the port: chip 2 134-169/96-129/49-59, chip 1 141-165/76-94/44-52 (`px.py row 3246 3380 3436 3 ...`); cream under the metals on both sides | one poly |
+| 9 | `rcs_x1` P (3400,3547) | `p9.png`: the row to `tl2`'s corner (x 3446-3470), where it turns north. Gaps x 3386-3398 and x 3428-3440: chip 2 128-172/86-127/41-55, chip 1 113-163/59-93/37-53 | one poly |
+| 10 | `rcs_a2` P (3400,3761) | `p10.png`: the port lies in an open stretch x 3385-3440. `px.py row 3761 3382 3446 4 metal,metal1,acid`: flat orange from x 3386 to x 3438 in all three (chip 2 133-157/98-122/51-69; stripped 130-149/108-126/56-71), no line across | one poly |
+| 11 | `rcs_x1` P (3400,4240) | `p11.png`: open row to `tl2`'s corner (x 3400-3426, north). `px.py row 4240 3382 3414 4 metal,metal1,acid`: flat from x 3390 | one poly |
+| 12 | `tla_w3417` P (4520,4461) | `p12.png`: from the pad (4410,4460) east under four bus metals and on in the open. The port lies in a gap (x 4512-4524, a ring in the clean shot): chip 2 132-154/79-118/39-52, chip 1 133-170/66-88/30-43; bare ground in the same gap 21 px north (`px.py row 4440 4506 4533 3 ...`): 166-174/131-155/81-85 and 150-156/125-137/79-92 | one poly |
+| 13 | `amr_eq_r3` P (2300,5632) | `p13.png`: pad (2239,5632), neck, under the metal x 2277-2292, open row east. `px.py row 5632 2262 2322 3 metal,metal1,acid1b`: the clean shot cream from x 2262 to x 2301 (under pad and metal), open poly from x 2304; chip 2 orange on both sides of the metal (129-141/74-119/33-54 west, 153-169/97-117/53-59 east). The lines at the metal's east edge lie at x 2295-2298 in the metal shots and x 2304 in the clean shot, with poly in the other shot at each (trap 32) | one poly |
+| 14 | `sl_l3` P (3566,6412) | `p14.png`: an open row, two edge lines and nothing across in three shots over 210 px | one poly |
+| 15 | `c4l3_co` P (3169-3187,6585) | `p15.png`: pad C (3175,6542) with its contact, the neck south onto `ur`'s blob, the next metal beginning at y ~6580. `px.py col 3178 6552 6600 3 metal,metal1,acid1b`: orange on y 6564-6573 in both metal shots (chip 2 111-140/83-118/40-46) between the pad's ring (y 6552-6561) and the next metal's end (y 6576-6579); the clean shot cream with the gap's bar at y 6567-6573 (run 13's reading, review round 15) | as drawn: the neck is poly, the two metals are two |
+
+**Place 6, `c4l3_co`'s thin metal at the port (2871,5975).** This file's `M 2871,5488 y5975` hands over to `tl2`'s
+`M 2871,5970 y6350`, and exactly there `tools/t.sh tla tl5_tracks.py v 2870 5860 6090` has no metal in either chip
+for 42 px (y 5976-6017; the clean shot's red minus green under 24 for 28 px at y 5996, minimum 4). Under it lie the
+neck of `tl2`'s load plate (`P 2868,5976:2892,5990`) and its tie box (`B 2868,5988:2897,6008`): trap 27's case, which
+`tl2` drew as plain metal (`notes/blocks/tl2.md`: "R41's subject"). Read here by trap 27's last paragraph:
+
+- The metal's body on a plain stretch (`px.py row 6040 2852 2892 2 all`): bright x 2864-2878, edge lines x 2860 and
+  x 2882-2884; the clean shot pink from x 2862 to x 2884.
+- On the box's rows (`px.py row 5996` and `6004 2852 2906 2 all`) the box lies **east** of the metal's centre: in the
+  clean shot its west outline is x 2874-2878 and its cream centre x 2880-2892. So the metal's east two thirds lie on
+  the box's outline band and are dark, and its west third lies over field: a bright sliver x 2864-2866 in both metal
+  shots, and protected pink x 2860-2866 in the clean shot.
+- Down that sliver (`px.py col 2865 5962 6024 2 all`; `px.py col 2863 5962 6024 2 acid1b,acid1`): the clean shot is
+  protected on every row from y 5968 to y 6024 (cream over the plate's neck to y 5976, pink 176-200/96-142/91-133
+  from there on; open field 12 px west is 69-122/76-112/47-63). Chip 1's metal shot has the sliver without a break
+  from y 5984 to y 6024 (132-174/120-167), brighter than the same columns on the plain stretch (110-151); chip 2's
+  has it on y 5968-5976 and y 5986-5998 (164-184) and dimmer on y 6000-6018 (117-166). The one stretch dark right
+  across in both is y 5977-5984, 8 px: the plate's end line (y 5978-5982, `tl2` run 7).
+- The two edge lines (`tools/t.sh tla eof_edgepair.py 2860 2882 5960 6022`): both on 63 of 63 rows in chip 2 and on
+  58 of 63 in chip 1 (longest run without both: 3 rows), at x 2860 and x 2882 as on the plain stretch (`... 6022
+  6060`: 39 of 39 and 29 of 39). Controls: the same test on the clean shot, which has no metal (`--layers acid1b`):
+  the west line on no row, a line near the east place on 9 rows at x 2879, 3 px inside (the box's own); the pair
+  moved by 5 or 8 px either way (`--shifts="-8,-5,-3,3,5,8"`): both lines on no row. The rows dark right across
+  (y 5959-5967, y 5977-5984) count as found and are not evidence (trap 27). The west line lies over field, 12 px
+  west of the box's outline, so it is the metal's own; the east line cuts the box's cream centre short by 6 px in
+  both metal shots (centre from x 2886 there, from x 2880 in the clean shot).
+- No pad and no contact: the lines' spacing is 23 and 22 px as on the plain stretch, with 25 px or more on 1 and 3 of
+  63 rows; on this metal's pad A (2870,6370) it is 27 px with 15 and 21 of 37 rows (`eof_edgepair.py 2860 2882 6352
+  6388 --brief`), and the views show no ring. The clean shot's near-neutral strip on the centre line is 2 px wide
+  (x 2870: 111/114/91, its neighbours 140/137/107 and 94/84/88: the sliver of the box's ring), where pad A's hole is
+  10 px of green over red (x 2868-2878, by 2-24; `px.py row 5998 2860 2886 2 acid,acid1,acid1b` against `row 6370
+  2858 2884 2 ...`); chip 2's stripped shot has the pale ghost of the metal over field at x 2864-2868 and the box's
+  dark red line east of it, no pits.
+
+So the metal runs through the port in one piece, without a contact on the box. Nothing changed; what this says for
+`tl2`'s line is in the handoff (R41 names `tl2`'s thin metals).
+
 ### Not done
 
 - Nothing of the file's own is undrawn. Done for this file: R16, R20, R105 (runs 15-17), R24 and R61 (run 18), and
