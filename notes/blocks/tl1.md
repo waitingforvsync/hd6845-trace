@@ -1795,11 +1795,32 @@ What shows the metal there:
   own.
 - **The master's one longer stretch, y 4686-4716 (31 px below yellow in both chips)**, is the lower box's south ring, 5
   half-bright rows (y 4699-4703: red 133-157, green 121-136, where the two copies are yellow on 2-3 rows) and the north
-  edge of the gate row y 4708-4728; both of the metal's own lines are there on y 4693-4704 in chip 2 and y 4693-4708 in
-  chip 1, where the clean shot has neither (`tl1_r41.py own --xw 2557 --xe 2579 --y0 4684 --y1 4720 --pad 0`). Dim, not
-  broken (the trace's comment of run 2 said so from a view).
+  edge of the gate row y 4708-4728. **The metal's west line is there** (x 2556-2558) on y 4693-4704 in chip 2 and
+  y 4693-4708 in chip 1, where the clean shot has none at that place (`tl1_r41.py own --xw 2557 --xe 2579 --y0 4684
+  --y1 4720 --pad 0`). The east line the tool finds there is **not certainly the metal's** (corrected after review
+  round 16, 2027-01-02: these notes said "both of the metal's own lines"): the clean shot has a dark outline at
+  x 2572-2576 on those rows (red 47-57 at y 4696, 74-80 at y 4700; `px.py row 4696 2548 2586 2 metal,metal1,acid1b`),
+  the west edge of the drawn stack diffusion, 3-5 px inside the tool's window, and chip 2's minimum lies at x 2574-2578.
+  The body is only ground-bright there in chip 2 (red 130-154, against 186-192 at the two copies) and 143-171 in chip 1
+  at all three places. Dim, not broken (the trace's comment of run 2 said so from a view): that stands on the west line
+  and on chip 1 reading alike at the three places.
 - The clean shot is protected cream over both boxes' centres at the three places (201-207/168-183/130-137;
-  `tools/eof_copies.py tl1.txt:303`, `tl1.txt:179`). No contact on either box: run 12 (R20), review round 12.
+  `tools/eof_copies.py tl1.txt:303`, `tl1.txt:179`). **At each box's south rim it has a green block between the metal's
+  lines** (added after review round 16, 2027-01-02: these notes said only "protected cream", and "no contact on either
+  box: run 12 (R20)", where run 12 read the lower box alone, at (2563,4677)). `tools/t.sh tl1 eof_greenw.py 2557 2579
+  Y0 Y1 --layers acid1b`: upper box 86 px (x 2555-2572, y 4550-4557, red minus green -34) at the master, 71 px (-39) at
+  the north copy, 30 px (-16) at the south one; lower box 61 px (x 2560-2571, y 4680-4687, -21), 80 px (-39), 24 px
+  (-12). The thin metal's two pad holes, the certain contacts of this metal, by the same command: 91 px (-18) and
+  137 px (-25). So by the clean shot alone the blocks are as green as a hole. **They are the boxes' floor, not holes**
+  (trap 26), by the two other stripped shots through the same places (`px.py row Y 2554 2574 2 acid1b,acid1,acid` at
+  y 4554, 3946, 4684, 4076, and y 4770 at the bottom pad's hole): **chip 1's fringed shot is red over green there** (142/126/95, 177/144/107, 164/132/105, 173/147/109 at
+  x 2564; green over red by 5 at most, at x 2560-2562 of y 4554) and `eof_greenw.py --layers acid1` finds nothing
+  between the lines but slivers of 4-15 px at the east line, where the bottom pad's hole is green in it (131/166/77
+  at x 2550; 146 px, -43). Chip 2's stripped shot says less: red over green by 11-61 at x 2560-2564 of the four rows
+  (142/103/90 to 185/136/110), against 11-20 in the hole (184/173/111, 197/177/115). No ring and no widening of the
+  metal at either box in the metal shots (the reviewer's `c_m4_metal.png`, `c_m4_metal1.png`). The top pad's hole is
+  not such a control in chip 1's fringed shot (21 and 15 px only). So no contact on either box stands on chip 1's
+  fringed shot and the metal's unchanged width; the lower box also on run 12 (R20).
 - `r15_cell_metal.png` (4x, the three places side by side, y 4518-4728): one ladder of bright segments between the bars
   of the edges beneath, the two edge lines straight through.
 
@@ -2743,6 +2764,58 @@ Not checked by the reviewer: the poly through any tie box's dark band; chip 1 at
 at 4x; the open gaps between the rails above 2x; the third latch copy by a full overlay at 4x.
 
 Round 15 (at f6816033): no findings that change a connection.
+
+### Fifteenth round of work (run 15, Tom Seddon: re-read items R41 and R12 for this file)
+
+Round 16 (full review of a batch of three re-read pieces, started 2027-01-02 10:14 +0000, a fresh agent on Claude Fable
+5.2, at commit f1434f40; 16 images and two lists of `tools/unsure.py` in `cache/scratch/tl1/review-16/`). Pieces: A, the
+force line's thin metal over the load's tie box, y 7889-7945, now firm (R41, AMB-069); B, the cells' six `?` items and
+the copies that rest on them (R12, R35); C, the cell `tl1_ub`'s own thin metal over the cell's two west boxes at this
+file's three places (R41). Told to suspect: for A, that the lines on the box's rows are the box's own and not the
+metal's, the copies' offsets and whether each is covered or not as said, chip 1's west side, the north bar's rows
+y 7904-7912, a pad or a widening to the east, the green patches x 2693-2699, a contact under the metal; for B, that
+`tools/tl1_r12.py` reads the drawing and not the photos; for C, the boxes' centre rows, the control being boxes of
+another build, the master's dim stretch y 4686-4716, the lower box's north side, a contact or a pad on a box.
+
+It checked, with `tools/tl1_r41.py`, `tools/px.py`, `tools/eof_greenw.py`, `tools/unsure.py`, its own extraction and
+views at 4x or more in the two metal shots, the clean shot and chip 2's stripped shot: **piece A**: the five copies are
+of the one build at the stated offsets, `lc2`'s covered and the four others uncovered (`a_mos_*.png`); `own`, `step` and
+`cut` give what the notes say; chip 2's stripped shot has the metal's west ghost line at x 2682-2686 on every row of
+y 7884-7950, the north bar's among them, and none at `wl`'s uncovered copy (`a_m4_acid.png`, `a_m4_metal.png`); the clean
+shot is solid over x 2700-2712; no pad and no widening (`a_q4.png`, `a_v7.png`, `a_region.png`). **Piece B**: its own
+extraction without the `?` items gives 31 copies carried firm and 5 not (`bc2`'s four, `lc2`'s one); `tools/unsure.py`
+as the notes say (`unsure_all.txt`, `unsure_tl1w.txt`); two of the firm ties looked at (`b_ua_south.png`,
+`b_ub_north.png`). **Piece C**: one ladder from pad to pad at the three places in both metal shots, the clean shot's
+protected strip unbroken (`c_m4_metal.png`, `c_m4_metal1.png`, `c_m4_acid1b.png`, `c_m4_acid.png`, `c_region.png`).
+
+Findings, none of which changes a connection; both are wording in the notes of piece C:
+
+1. **"No contact on either box: run 12 (R20)" names the lower box only, and "protected cream over both boxes' centres"
+   leaves out a green block at each box's south rim in the clean shot** (upper box x 2556-2570, y 4551-4558: red minus
+   green -35, -37, -16 at the master, the north and the south copy; lower box x 2558-2570, y 4684-4686: -18, -38, -12),
+   greener than the pads' holes (-9 to -25). The reviewer reads it as the box's floor (trap 26), not a hole: chip 1's
+   fringed shot solid, chip 2's stripped shot poly's orange, no ring or widening. **Confirmed**
+   (`eof_greenw.py 2557 2579 ... --layers acid1b`: 86, 71, 30 px and 61, 80, 24 px, against 91 and 137 px at the pads'
+   holes; in `acid1` nothing but slivers at the boxes, 146 px at the bottom pad's hole; `px.py row` at y 4554, 3946,
+   4684, 4076 and 4770). Corrected in "Run 15", piece C: the block is stated with its sizes, and no contact on either
+   box stands on chip 1's fringed shot and the metal's unchanged width.
+2. **At the master, y 4693-4704, "both of the metal's own lines" overstates the east one**: the clean shot has an
+   outline at x 2574 there (the west edge of the drawn stack diffusion), chip 2's minimum lies at x 2574-2576; the west
+   line (x 2556) is the metal's own in both chips, and the body is only ground-bright in chip 2 at the master (130-154
+   against 186-192 at the copies; chip 1 143-171 at all three). **Confirmed** (`px.py row 4696` and `4700`, x 2548-2586,
+   `metal,metal1,acid1b`: the clean shot's red 47-57 and 74-80 at x 2572-2576). Corrected in "Run 15", piece C: "dim,
+   not broken" stands on the west line and on chip 1 reading alike at the three places.
+
+No geometry changed after the review. The connections are the same before and after the corrections:
+`tools/t.sh tl1 sameconn.py f1434f40` ends `connections identical` (842 nets, 1589 transistors), and
+`.venv/bin/python tools/sameconn.py f1434f40` ends `connections identical` (2580 nets, 5421 transistors, 0 errors,
+0 warnings).
+
+Not checked by the reviewer: a break in the cell's thin metal shorter than a dark bar (8-10 rows) in the metal shots;
+`lc2`'s covered copy of piece A's box, taken as firm from its record; the other 28 firm ties of piece B against the
+photos.
+
+Round 16 (at f1434f40): no findings that change a connection.
 
 ## Note (coordinator, from the handoffs of 2026-11-17/18)
 
