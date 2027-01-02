@@ -199,6 +199,9 @@ P 2615,4748:2672,4770                 # ends in a rounded end at x ~2670, like g
 # (2555,4767). follow.py: (2563,4364)-(2565,4684); it reports an end at y 4684 where the metal
 # is dim for 25 px over the box's heavy bottom edge and the row's top edge (trap 22); both
 # metal shots show its two edge lines running on to the pad (p2m.png).
+# Run 15 (2027-01-02; R41): read over the cell's two west boxes (B 2550,4531:2577,4562 and B 2551,4663:2575,4692, each
+# about as wide as the metal) at this file's three places: the body (x 2560-2576, lines x 2557 and x 2579) is metal's
+# yellow over each box's centre in both chips, where an uncovered box's centre is not (notes, "Run 15", piece C).
 M 2565,4352 y4775 w=14
 P 2548,4347:2588,4376
 C 2562,4361
@@ -691,10 +694,17 @@ P 2678,7762:2717,7796
 C 2697,7780
 # (3) from that pad a thin metal x 2690-2703 SOUTH. (North of the pad the track is bare for 35 px: ur's
 # slave-clock metal ends at y 7724.) It crosses clk_tl's node band (y 7868-7893) and, at y 7889-7945, lies over
-# the tie of that inverter's load (tla's D 2700,7890:2725,7930): dark in both metal shots for 22 and 18 px,
-# greenish under it in the clean shot, no ring, no bright centre, no widening: drawn uncertain (trap 27).
+# the west half of the tie box of that inverter's load (tla's B 2698,7906:2722,7935; ring x 2697-2722): dark in both
+# metal shots for 22 and 18 px. Drawn ?M by run 6 (trap 27; AMB-069); firm since run 15 (2027-01-02; R41, R12), read
+# at its own place (notes, "Run 15"; tools/tl1_r41.py): the metal's two edge lines (x 2686 and x 2709 in chip 2,
+# x 2687 and x 2708 in chip 1, as on the plain stretches y 7806-7864 and y 7948-7982) run on across the box's rows,
+# where the clean shot and four copies of the build with no metal over them (wl's, bl0's, two of eof's) have no line
+# at either place; the east line cuts the box's bright centre 7-8 px short of where it ends at those copies; the
+# clean shot is protected cream over the centre (dark at the uncovered copies); no pad (the lines stay 20-22 px
+# apart; 26-27 on the end pad (2697,7780)) and no hole between the lines in any stripped shot. Chip 1 has no body
+# and, on the box's centre rows, no west line as a line: there its west side is the step at x 2684-2686.
 M 2697,7770 y7889 w=14
-?M 2697,7889 y7945 w=14
+M 2697,7889 y7945 w=14
 # ... on south over a poly that lies lengthwise under it in ral cell m0 (y 8040-8116; not node a's bar, as runs
 # 6-8 called it, but the middle leg of the Z-shaped gate poly of the cell's inverter 2 (net ral_n1_m#; ral: P 14247,4353:14344,4374):
 # review round 8; node a's bar lies east of the line, x 2712-2734): the metal lies half on it and reads

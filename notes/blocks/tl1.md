@@ -7,19 +7,26 @@ Package `tl1` (part 1 of 6 of the top-left logic). Trace: `trace/tl1.txt`. Views
 
 ## Status
 
-2027-01-02 09:11 +0000, **run 14** (Tom Seddon, on Claude Fable 5.2; five re-read pieces in one batch: R32(a), R39, R32(d),
-R32(e), R61, all for this file). **The strip is traced, as run 10 left it; run 14 moved three pieces of one poly wire
-(`tl4_w4068`) 6-7 px onto their bodies and changed no connection** (`tools/sameconn.py`: identical, both ways); nothing
-undrawn was found, and the seven ties that stood on a "saddle" pass the flank test (Logic, "Run 14"). Run 13 before it
-(R46, R42, R35(b), R32(b)) changed widths and edges at the stacks on rail R1. Full extraction 2,580 nets, 5,421
-transistors, 0 errors, 0 warnings; `trace/tl1.txt` holds 7 `?` items (thin metal W's stretch of run 6; the cells' ties for
-other packages' copies: Not done).
+2027-01-02 10:08 +0000, **run 15** (Tom Seddon, on Claude Fable 5.2; three re-read pieces in one batch: R41's one
+stretch, R12's statement, R41 for the cell's own thin metal). **The strip is traced and no Re-read item is left open for
+`trace/tl1.txt`; run 15 made the force line's one `?M` firm and changed no connection** (`tools/sameconn.py`: identical,
+both ways). Full extraction 2,580 nets, 5,421 transistors, 0 errors, 0 warnings; 1,517 of 1,648 equations firm (one
+more: `tl1_w6022`). `trace/tl1.txt` holds 6 `?` items, the two load ties inside the cells `tl1_ua` and `tl1_ub`, kept
+uncertain for five copies that other packages place (Not done).
 
-- **R32(a), R39, R32(d), R32(e) and R61 are done for this file** (Logic, "Run 14"): every poly row is continuous from its
-  pad to its gates; every free end has ground beyond it; no pass transistor; no box, stub or unit undrawn along the rails
-  or at the other units of each build; nothing leaves a tie box or a node box but what is drawn; the ties of `tl1_ua`,
-  `tl1_ub` (three places each) and of the wide NOR pass the flank test. **Two Re-read items still name this file, neither
-  begun: R41 (the one `?M`, y 7889-7945, AMB-069) and R12 (the seven `?` items)**: Not done.
+- **The MA force line's thin metal over the tie of `clk_tl`'s load (y 7889-7945) is one metal, drawn `M`** (Logic,
+  "Run 15", piece A; AMB-069): both chips show both of its edges across the box, where the clean shot and four copies
+  of the box with no metal over them have nothing at those places; no pad, no hole. `tl1_w6022` = NOT(`ck_out` AND
+  `tl1_w5706` OR `rst_ma` OR `tl1_w5841`) is firm: **`rst_ma` (= NOT `rst_n`) clears the latch that gates R5's match**.
+- **R12 is stated for this file** (piece B): no join of this file rests on a `?` item; of the 36 copies of the cells'
+  two ties, 31 are carried by firm items drawn beside the copy and five rest on the cells' items alone (`bc2`'s latch
+  units a and b, `lc2`'s latch B's `tl1_ub`): assumptions of those packages (AMB-026, R35, R31).
+- **The cell `tl1_ub`'s own thin metal (x 2560-2576) is one metal over the cell's two west boxes at this file's three
+  places, as drawn** (piece C): its body is seen over each box's centre in both chips.
+- Run 14 (R32(a), R39, R32(d), R32(e), R61; Logic, "Run 14"): every poly row is continuous from its pad to its gates;
+  every free end has ground beyond it; no pass transistor; no box, stub or unit undrawn along the rails or at the other
+  units of each build; nothing leaves a tie box or a node box but what is drawn; the ties of `tl1_ua`, `tl1_ub` (three
+  places each) and of the wide NOR pass the flank test. Three pieces of one poly wire (`tl4_w4068`) moved 6-7 px.
 - **R46 is done for this file** (Logic, "Run 13"): the gap between R1 and thin metal W is field between the gate rows of
   the latch stacks at all three copies (each stack ends under the rail, at a line of its own inside the rail's edge line),
   and **the wide NOR's whole active area runs through the gap to x 2679**: its two pull-downs are 129 wide, not 114. No
@@ -826,6 +833,8 @@ What decides each connection:
   in both metal shots; a dim patch (R 144-190) at x 2698-2701, y 7919-7928 in chip 2 only; the clean shot
   greenish at x 2695-2701, y 7913-7940. No ring, no bright centre, no widening, and the metal is there on both
   sides (bright from y 7946). A contact here would put this line on `clk_tl`'s inverter's output.
+  **Firm since run 15 (2027-01-02): one metal, `M`** (Logic, "Run 15", piece A); the "greenish" patch is the box's west
+  ring under the metal, and `tla` has since drawn the box where it lies (`B 2698,7906:2722,7935`).
 - **Stretch 5 over a lengthwise poly of copy m0, y 8040-8116: one metal** (trap 19). (Runs 6-8 called this poly "node a's poly column"; it is the middle leg of the Z-shaped gate poly of the cell's inverter 2 (net `ral_n1_m#`; `ral`'s `P 14247,4353:14344,4374`, which `mal` places at x 2682-2703 under the line), and node a's bar lies east of the line at x 2712-2734: review round 8. Wherever these notes say "node a's column" under the line, read that leg.) On the centre line
   neither chip passes the metal test for 77 px; across the whole width one chip or the other shows yellow metal
   at every height (chip 1 171-180/152 at y 8060, chip 2 184-198/149-172 at y 8085, x 2690-2696), and the clean
@@ -1674,6 +1683,130 @@ control for "heavy". Clean shot's red unless said; master / 608 north / 1,345 so
 The ties stay as drawn. What the test cannot show is what it could not in runs 9 and 10: poly through each box's own
 dark band.
 
+### Run 15 (2027-01-02): re-read items R41 and R12 for this file; the one `?M` firm, no connection changed
+
+Three pieces, read mostly as text. New tools: `tools/tl1_r41.py` (the stretch against the copies of the build under it:
+`pair`, `own`, `cut`, `step`, `row`, `body`) and `tools/tl1_r12.py` (every copy of the cells' two ties and what carries
+each). Also `tools/eof_edgepair.py`, `tools/eof_greenw.py`, `tools/tl3_thin.py`, `tools/findcell.py --over`,
+`tools/dbus_localmatch.py`, `tools/eof_copies.py`. Views in `cache/scratch/tl1/`: `r15_gamma.png`, `r15_mos_metal.png`,
+`r15_cell_metal.png` (4x). **One line of geometry changed (`?M` to `M`), no connection**: `tools/t.sh tl1 sameconn.py
+6174d90d` and `.venv/bin/python tools/sameconn.py 6174d90d` both end `connections identical`; full extraction 2,580 nets,
+5,421 transistors, 0 errors, 0 warnings. `tools/unsure.py --equations`: 1,517 of 1,648 equations firm (was 1,516), 311
+uncertain items in the full trace (was 312); `tl1_w6022` = NOT(`ck_out` AND `tl1_w5706` OR `rst_ma` OR `tl1_w5841`) is
+FIRM (was DEPENDS, by this stretch alone).
+
+**Piece A. The force line over the tie of `clk_tl`'s load, y 7889-7945 (R41; AMB-069): one metal, drawn `M`.**
+
+What lies under it (`trace/tla.txt`, its review round 20): the tie box of the load of the inverter that makes `clk_tl`,
+ring x 2697-2722, y 7905-7935 (`B 2698,7906:2722,7935`), the plate's lower band coming in from the east as a tab, the
+node's tail from the north. **The box is wider than the metal on its east side and the metal reaches 11 px beyond it on
+the west**: the metal's edge lines stand at x 2686 and x 2709 in chip 2's metal shot and at x 2687 and x 2708 in chip
+1's, on every row of the plain stretches y 7806-7864 (59 of 59 rows, both chips) and y 7948-7982 (35 of 35)
+(`tools/t.sh tl1 eof_edgepair.py 2686 2707 7806 7864 --brief`); the box's own lines stand at x 2697-2699 and x 2719-2722.
+So neither line of the metal coincides with a line of the box (this is not the case of trap 27 (b)).
+
+Copies of the build (`tools/findcell.py 2690 7856 2780 7940 --min 0.6 --orient 0,m0,180,m180 --layer acid --over 2697`,
+each placed on the box's east part with `tools/dbus_localmatch.py 2710 7898 2748 7942 DX DY 8 metal`; every one has a
+firm `B` there): `lc2`'s at +(3059,1040), **under `lc2`'s thin metal x 5749-5763, which lies over its box as ours does**
+(firm since `eof` run 85); and four with **no metal over them**: `wl`'s +(8829,-413), `bl0`'s +(2,6789), `eof`'s
++(7940,8653) and +(9197,-5185).
+
+| Test | Ours | Controls |
+|---|---|---|
+| Both edge lines, row by row (`tools/t.sh tl1 eof_edgepair.py 2686 2709 7889 7945 --brief --shifts=...`; 57 rows) | chip 2: both on 48, west only 4, east only 3, neither 2; chip 1: both 26, east only 23, west only 4, neither 4 | the pair moved: chip 2 0 rows at -5, 4 at +5, 18 at +8, 22 at +11 (the box's own lines); the four uncovered copies (`tl1_r41.py pair NAME --brief`): both on 0 of 57 rows in either chip, 12-29 rows at +11; `lc2`'s: both on 43 (chip 2) and 40 (chip 1) |
+| Lines that are the metal's own (`tl1_r41.py own`; y 7885-7949, 65 rows): found at ours and neither in the clean shot at ours nor at any uncovered copy | chip 2: west on 60 rows, east on 56, neither on 2 (y 7911-7912); longest run without the west line 4 rows, without the east 5 (y 7908-7912). Chip 1: east on 54; west on 35 (as a line it is lost on most of y 7912-7937); longest run without the east line 8 (y 7904-7911) | clean shot: no line at either place on any row; uncovered copies: none in chip 2 but an east line on 3 rows at one of `eof`'s; in chip 1 an east line on 3 rows at `bl0`'s, a west line on 3 rows and an east on 1 at that one of `eof`'s |
+| The west edge as a step (`tl1_r41.py step`; y 7906-7940, every row): where the brightness falls half way from the ground west of the metal to the dark | chip 2: x 2683.4 (2683.2-2684.3); chip 1: x 2684.5 (2684.0-2684.9); on the plain stretch y 7950-7980: 2683.4 and 2684.3 | `lc2`'s: 2683.4 and 2683.5; uncovered copies (the box's own west ring): 2692.0-2692.4 (2691.0-2694.5) in chip 2, 2690.5-2692.2 (2689.9-2696.1) in chip 1 |
+| The box's bright centre, east half-height x (`tl1_r41.py cut`; y 7914-7932) | chip 2: 2704.2-2706.1, peak at x 2701-2703: cut at the metal's east line; chip 1: no bright centre (bumps of 51-86) | `lc2`'s: 2704.7-2705.7; uncovered copies: 2712.5-2713.9 with the peak at x 2706-2709 (chip 2); 2711.2-2713.3 on y 7914-7930, with peaks of 112-129 on y 7918-7928 (chip 1) |
+| Clean shot over the box's centre (`tl1_r41.py row 7920 --layers acid1b --ch r`, and `--ch rg`) | cream, red 185-212 at x 2704-2712, red over green by 15-40 (rows y 7920, 7924): protected | `lc2`'s: 178-202; uncovered copies: dark, red 37-132 |
+
+So **both chips show both edges of the metal across the box**: chip 2 as lines, on all rows but the box's north bar;
+chip 1 the east one as a line and the west one as the step at the metal's place, 6-9 px west of where an uncovered
+copy's box begins. The metal's **body** is not seen over the box in chip 1, and in chip 2 only as the bright centre
+x 2698-2704 (an uncovered box's centre is bright too, so that alone shows nothing: trap 27); the reading rests on the
+edges, on the cut centre and on the clean shot's protected colour. On the rows of the box's north bar (y 7908-7912 in
+chip 2, y 7904-7911 in chip 1) only the west edge is seen; a break shorter than that bar is not excluded by the east
+line and is by the west step, which runs through those rows at its place in both chips.
+
+- **No pad** (trap 27 (c)): where both lines are found they are 22 px apart in chip 2 (21-23) and 20 in chip 1 (19-22),
+  on no row 25 or more; on the plain stretches 23 and 21; on the metal's own end pad (2697,7780) 27 and 26, with 25 or
+  more on 24 of 29 and 23 of 24 rows (`eof_edgepair.py 2686 2709 7764 7796 --win 5`). `r15_gamma.png` (4x; both metal
+  shots brightened, the clean shot, chip 2's stripped shot): the two lines run straight from y 7880 to y 7950, no ring.
+- **No contact** (trap 27 (d), trap 26): `tools/t.sh tl1 eof_greenw.py 2686 2709 7885 7949`: in the clean shot two
+  patches between the lines, 10 px (x 2693-2695, y 7913-7918, 94/99/92) and 45 px (x 2693-2699, y 7931-7940, widest row
+  6 px, 92/110/102): dim pixels on the box's west ring and south-west corner; the end pad's hole by the same command
+  (`... 7758 7800`) is 167 px, 15 px wide, 149/179/109. `lc2`'s copy has the same slivers (14 px, 27 px). Chip 1's fringed
+  shot is green at x 2706-2710 on the centre rows (red minus green down to -35 on y 7920, -12 on y 7924) at ours **and
+  at all four uncovered copies** (down to -23, -37, -55 and -21): the build's own look there, not a hole. Chip 2's
+  stripped shot is solid between the metal's lines over the centre (red over green by 17-52 at x 2698-2706;
+  `tl1_r41.py row 7920 --layers acid1b,acid1,acid --ch rg`, and row 7924).
+- What run 6 wrote of this stretch ("the clean shot greenish at x 2695-2701, y 7913-7940") is the box's west ring under
+  the metal, not a hole; `tla`'s box was redrawn 18 px further west after run 6 (its review round 20), which is why the
+  trace's old comment named `D 2700,7890:2725,7930`.
+
+**Piece B. The six `?` items left in `trace/tl1.txt` (R12): where each stands.**
+
+They are the two load ties inside the cells: `tl1_ub` (`?P 2676,4608:2694,4648`, `?D 2676,4624:2705,4648`,
+`?B 2672,4620:2696,4650`) and `tl1_ua` (`?P 2685,4495:2705,4516`, `?D 2685,4504:2707,4530`, `?B 2681,4499:2709,4520`).
+Each tie joins a load's plate to its own output node; without it the plate floats and the gate has no equation.
+`.venv/bin/python tools/tl1_r12.py` lists all 36 copies (the two masters and 17 placings of each cell in `tl1`, `tl3`,
+`tl4`, `tl5`, `lc1`, `lc2`, `bc2`, `eof`) with what is drawn on each:
+
+- **In this file no join rests on them.** At the masters and at this file's two other places of each cell the tie is
+  carried by firm items drawn beside the `@inst` lines (`trace/tl1.txt` lines 345-364: run 9, each read at its own place
+  in four shots; run 14, the flank test, R61). `tools/unsure.py --equations 'tl1_w'`: every equation of the strip FIRM
+  but three marked INPUT? by `rst_ck` (`tl3`'s thin metal, AMB-033, not this file's).
+- **31 of the 36 copies are carried firm** by items the placing package drew beside the copy (`tl3`, `tl4`, `tl5`,
+  `lc1`, five of `lc2`'s six, `eof`'s eight); there the cells' `?` items add nothing.
+- **Five copies rest on the cells' `?` items alone, and are assumptions** (AMB-026; not this package's to read):
+  `bc2`'s latch units a and b (`trace/bc2.txt` lines 10, 11, 65, 66; boxes (10621-10649, 14953-14974), (10612-10636,
+  15074-15104), (10622-10650, 15429-15450), (10613-10637, 15550-15580)), never read at their own places (the units were
+  traced on another model: R31), and `lc2`'s latch B's `tl1_ub` (`trace/lc2.txt` line 10; box (5731-5755, 8243-8273)),
+  read by `lc2` and not decided (`notes/blocks/lc2.md`, Ambiguity 18). The equations that depend on them:
+  `bc2_w15000`, `bc2_w15029` (unit a), `bc2_w15476`, `bc2_w15607` (unit b), `lc2_w8215` (and `lc1_w7733` through it);
+  `tools/unsure.py --equations` says DEPENDS for each, with no equation without the `?` items.
+- **So the items stay `?` in the cells**: drawn firm there they would make those five ties firm unread. They go when
+  `bc2`'s four and `lc2`'s one are settled at their own places (R35, R31).
+
+**Piece C. The cell `tl1_ub`'s own thin metal (`M 2565,4352 y4775`) over the cell's two west boxes, at this file's three
+places (R41: not read by trap 27's tests before): one metal, as drawn.**
+
+Its edge lines stand at x 2557 and x 2579 (chip 2; x 2558 and x 2579 in chip 1) on the plain stretch y 4396-4440 (both on
+45 and 42 of 45 rows, none in the clean shot; `eof_edgepair.py 2557 2579 4396 4440 --brief`); the body is x 2560-2576
+(drawn 3 px west of it, left). Under it lie `tl1_ua`'s node box (`B 2550,4531:2577,4562`) and `tl1_ub`'s
+(`B 2551,4663:2575,4692`), **each about as wide as the metal**: the clean shot has a line at the metal's west place on
+20-27 of each box's rows (`tl1_r41.py own --xw 2557 --xe 2579 --y0 Y --y1 Y --pad 0`), so on a box's centre rows no line
+is certainly the metal's own (trap 27 (b)), and every copy of the cell carries the metal, so there is no uncovered copy.
+What shows the metal there:
+
+- **Its body is seen over each box's centre, as metal's yellow, in both chips.** `tools/t.sh tl1 tl3_thin.py 2558 2578
+  Y0 Y1 --thr 176 --min 12` (y 4384-4745 at the master, and moved by -608 and +1345): nothing dark for more than 14 px
+  but one stretch at the master (below), and the 12-14 px bars are the boxes' north and south rings. `tl1_r41.py body`
+  (the brightest red across the body with its green, per row): over the upper box's centre rows red reaches 248, 201,
+  228 in chip 2 and 236, 231, 201 in chip 1 (master, -608, +1345), over the lower box's 209, 217, 244 and 240, 224, 219,
+  with green up to 206: yellow (red 176 or more and green 128 or more) on 12-22 of each 44 rows. **Control, a
+  buried-contact box's centre with no metal over it** (the four uncovered copies of piece A's box, by the same command):
+  red at most 170, green at most 145, yellow on 0 of 19 rows at all four in both chips. (A control of the kind, not of
+  this build.)
+- **The metal's own lines reach each box** (the strings of `tl1_r41.py own`, at the three places): above and below the
+  upper box both lines, with none in the clean shot, on 8-10 rows; at the lower box the east line from above the box
+  into its north rows (14 rows or more; the west line is mostly not found as a line there, where the body is yellow),
+  and below the box the west line (the east one too at the master and the north copy; at the south copy the clean shot
+  has a line at the east place there). On the boxes' centre rows, 4-13 rows in a run, no line is certainly the metal's
+  own.
+- **The master's one longer stretch, y 4686-4716 (31 px below yellow in both chips)**, is the lower box's south ring, 5
+  half-bright rows (y 4699-4703: red 133-157, green 121-136, where the two copies are yellow on 2-3 rows) and the north
+  edge of the gate row y 4708-4728; both of the metal's own lines are there on y 4693-4704 in chip 2 and y 4693-4708 in
+  chip 1, where the clean shot has neither (`tl1_r41.py own --xw 2557 --xe 2579 --y0 4684 --y1 4720 --pad 0`). Dim, not
+  broken (the trace's comment of run 2 said so from a view).
+- The clean shot is protected cream over both boxes' centres at the three places (201-207/168-183/130-137;
+  `tools/eof_copies.py tl1.txt:303`, `tl1.txt:179`). No contact on either box: run 12 (R20), review round 12.
+- `r15_cell_metal.png` (4x, the three places side by side, y 4518-4728): one ladder of bright segments between the bars
+  of the edges beneath, the two edge lines straight through.
+
+The cells' other thin metal (x 2736-2748, drawn beside the cells: `M 2742,4484 y4714` and its two copies) has no box
+under it and no stretch dark for more than 13 px outside its top pad (`tl3_thin.py 2734 2750 4480 4680 --thr 176 --min
+12`, and at -608, +1345).
+
 ## Ports
 
 | Name | Layer | Where it crosses | Direction | What |
@@ -1754,6 +1887,9 @@ the way; the row y 2812 ends on a pad (2830,2811) (`n10.png`).
 - **Run 6: the thin metal x 2690-2703 over the tie of `clk_tl`'s load, y 7889-7945**: `?M` (Logic). The two
   readings: one metal that is dark over the box (drawn), or a contact onto `clk_tl`'s inverter's output (no
   ring, no bright centre, no pad). What would settle it: nothing in these photos (trap 27).
+  **Settled in run 15 (2027-01-02): one metal, drawn `M`** (Logic, "Run 15", piece A): the metal's two edges are seen
+  across the box in both chips against four uncovered copies of the box; no pad, no hole. "Nothing in these photos" was
+  wrong: trap 27's last paragraph (2026-11-30) gave the tests.
 - **Run 6: the clean shot is green under the thin metal at y 8163-8181 in copy m0** (133-152/172-190/82-90 at
   x 2688-2700; `tools/px.py col 2695 8150 8196 3`, `row 8172 2664 2730 3`), where the cell's diffusion band
   crosses under the line and the metal is very bright between two bars (trap 36). Not a contact: the metal keeps
@@ -1850,21 +1986,21 @@ the way; the row y 2812 ends on a pad (2830,2811) (`n10.png`).
 
 ## Not done
 
-**As it stands after run 14 (2027-01-02): nothing in the strip is undrawn. Two Re-read items still name this file, and
-neither is begun; they are the next run's, one batch of two small pieces** (`tools/brief.py tl1` prints each with its
-method). Done for `trace/tl1.txt`: R19 and R87 (run 11); R20, R11, R94, R33, R28 (run 12); R46, R42, R35(b), R32(b)
-(run 13); R39, R32 (a), (d), (e) and R61 (run 14). R32(c) was done in run 9.
+**As it stands after run 15 (2027-01-02): nothing in the strip is undrawn and no Re-read item is left open for
+`trace/tl1.txt`.** Done for the file: R19 and R87 (run 11); R20, R11, R94, R33, R28 (run 12); R46, R42, R35(b), R32(b)
+(run 13); R39, R32 (a), (d), (e) and R61 (run 14); R41 (its one `?M`, firm; the cell's own thin metal at the three
+places) and R12 (run 15). R32(c) was done in run 9.
 
-- **R41, this file's one stretch**: `?M 2697,7889 y7945 w=14`, the force line's thin metal x 2690-2703 over the tie of
-  `clk_tl`'s load (`tla`'s `D 2700,7890:2725,7930`; AMB-069; Logic, run 6, stretch 5). Run 6 drew it uncertain from the
-  dark stretch and the clean shot's green (trap 27); **the tests of trap 27's last paragraph were never made there**:
-  `tools/eof_edgepair.py` with its controls and `tools/eof_greenw.py` (`tools/tl3_thin.py 2690 2704 7790 8300 --thr 176
-  --min 8` finds the stretch). It is the only uncertain item between `rst_ma` and the clear of the latch `tl1_w6022`.
-- **R12, the seven `?` items** (`grep -n '^?' trace/tl1.txt`): that `?M`, and the two ties inside the cells `tl1_ua` and
-  `tl1_ub` (`?P`, `?D`, `?B` each), which are firm at this file's three places by the items drawn beside the `@inst`
-  lines (run 9) and are kept uncertain in the cells for the copies other packages place (AMB-026, R35). What R12 asks
-  is the nets each joins (`tools/unsure.py`) and, for each, a second shot or the join recorded as an assumption: to be
-  stated for the seven, not yet written up as R12's.
+- **Left, and not this package's**: the six `?` items of the cells `tl1_ua` and `tl1_ub` stay until the five copies
+  whose ties rest on them are settled at their own places: `bc2`'s latch units a and b (four ties, never read there;
+  boxes (10621-10649, 14953-14974), (10612-10636, 15074-15104), (10622-10650, 15429-15450), (10613-10637, 15550-15580))
+  and `lc2`'s latch B's `tl1_ub` ((5731-5755, 8243-8273), read and undecided). `.venv/bin/python tools/tl1_r12.py`
+  lists every copy and what carries it. When the five are firm, the cells' six items can be drawn firm (or removed: at
+  every other copy the firm items beside the `@inst` line carry the tie) in one commit, checked with
+  `tools/sameconn.py`.
+- The cell's own thin metal (R41) is read here only at this file's three places; the copies in `tl3`, `tl4`, `tl5`,
+  `lc1`, `lc2`, `bc2` and `eof`'s l15-l18 are their regions'. A lead, not looked at: at `tl5`'s copy a
+  `tools/tl3_thin.py 5171 5185 3355 3778 --thr 176 --min 8` gives stretches of 144, 55 and 40 px dark in both chips.
 
 - Seen and left in run 14 (under 5 px, or not this file's): the plate's top bar of `tl1_ub` runs 5 px further west than
   the cell draws it (run 9); `D 2600,6123:2652,6168` and `D 2600,4950:2652,5000` are 2-4 px past their east line (review
