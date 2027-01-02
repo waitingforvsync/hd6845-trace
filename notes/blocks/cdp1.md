@@ -34,7 +34,12 @@ poly row steps a track under a rail (31 long rows at 173 crossings, the six step
 sides of their staircase, and the staircase itself, six lines in and six out in the same order); the cells' free ends
 are free; the end copies of every row of cells are as drawn, but **each write line runs on 28 px west of its first
 cell as a closed stub under the rail** (two poly pieces added) and slice 0's ground rail widens 20 px further north
-than drawn. No connection changed. Other blocks' drawings inside the region: `shm` (slice 0, y 3770-4280), `eof`
+than drawn. No connection changed. **Run 7 (2027-01-02), re-read items R11, R101, R81 and R28** ("Run 7"): nothing
+changed in the trace. The fifteen contacts that two metal items reach are joined as drawn; at each of the 113 contacts
+on a thin vertical metal the metal arrives from the sides it is drawn on and from no other (the q metals of row C end
+on their pads 13 px short of m6, as run 3 drew); the tie of `pt` and the load ties of the two slice-0 gates stand, and
+no longer on a band's width; the ten places where a wire of this file crosses into another block are one wire each.
+Other blocks' drawings inside the region: `shm` (slice 0, y 3770-4280), `eof`
 (slice 0, y 4700-4880), `cdp2`, `rde` and `wrs` (the wires through rows D and E and down the east edge).
 
 ## Inventory
@@ -420,11 +425,15 @@ have to be followed east.
   greenish in the clean shot as a contact hole does, where row C's middle copy is tan: whether the hole is longer there
   was not followed (rail and land are both VSS). The grounded poly's south edge reads y 3084 under the bit line that
   passes over row C's slice 2 (drawn 3092).
-- **What to take next** (as of run 6, 2027-01-02): the open Re-read items that name this file and that no run has begun
-  for it (`tools/brief.py cdp1` prints each with its status): **R11** first (`tools/padjoin.py --file cdp1`: 14
-  contacts; `cdp2` run 6 has the method, `tools/bc2_r11.py X,Y --clean`), then R101 (the pads of run 3's lines), R81 (the
-  pieces `p1`, `pt` and the two load ties: `cdp2` run 10, `tools/tr1_r81.py`) and R28 (`tools/r28_sheets.py --prefix
-  cdp1`: `cdp2` run 11).
+- **R11, R101, R81 and R28 are done for this file** ("Run 7", pieces `r11`, `r101`, `r81`, `r28`; `p1` of R81 was read
+  with `cdp2_cmp`'s ten copies by `cdp2` run 10). What run 7 could not show: at the four copies of `cdp1_g1tie` chip 1's
+  fringed shot is unreadable (interference colours in the open group), so that tie rests on chip 2's two shots; the
+  10 rows of each ring and bar that every pad test leaves unseen. A size seen and left: `trace/shm.txt:85` draws the
+  south leg of `r8_b1_q`'s metal at x 10282, 13 wide; its body is x 10281-10292 between edge lines at x 10277 and 10298
+  (this file's `M 10287,3044 y2950 w=22` lies on it).
+- **What to take next** (as of run 7, 2027-01-02): nothing. Every Re-read item that names this file has been worked for
+  it (R6, R11, R19, R22, R28, R66, R71, R74, R81, R85, R101, R103). What stays open is listed above: the floating metals
+  and the sizes read and left.
 - The wires `r8_b0_q_n` and `tc1_w1` go on in `tc1`; their use is in its notes.
 
 ## Method notes for whoever continues
@@ -518,6 +527,7 @@ other at those offsets (load side 0.72-0.93, four shots); `tools/cdp1_ring.py 85
 x 8575, beside the box, one line and no sliver. g2's tie is the box (8497-8527, 3738-3772) under the same metal, with
 the plate's foot (8522-8540, 3745-3768) running into it. With this and the west output boxes moved to their places
 `shm`'s six uncertain buried contacts are gone; `ras_shift` and `ras_shift_n` are firm, their equations as before.
+(2027-01-02, run 7, R81: both ties read again at 1 px; "two lines with a sliver" is not what they stand on: "Run 7", piece `r81`.)
 
 ### The uncertain items of this block, re-read at their places
 
@@ -530,6 +540,7 @@ the plate's foot (8522-8540, 3745-3768) running into it. With this and the west 
   sliver's colour alone does not decide: the width does (round 2): the band is 11-13 px where the poly enters, with two lines in it,
   no room for a poly end, field and a box edge; field-facing sides show one line of 13-14 px. The tie: strip y 5416-5421 has poly's colour and the box's east outline runs past it unbroken.
 - **`pt`** (register cell): `cdp1_ring.py 9116 3070 3107`, eleven copies: two lines, sliver G/R 0.76-0.87. Firm.
+  (2027-01-02, run 7, R81: the sliver's tint and the band's width decide nothing; what the tie stands on now is in "Run 7", piece `r81`.)
 - **`xl`** (XOR, the passage y 3689-3695 at x 9261-9296): in the super-resolved median both metal shots are smooth
   there with no line across, and the clean shot shows no field (150/154/102; field there is 192/116/118). Firm.
 - **`nl`** (the NOR's load in slice s1): one closed outline x 9005-9135, y 3567-3640 in both metal shots and `acid`. Firm.
@@ -1003,6 +1014,154 @@ the same four), then cuts.
 - **A size, left**: the ground contact of `cdp1_reg` is an oval of about 28 x 44 at the middle copies and a squarish
   hole of about 30 x 30 at the two west ends and at the last rail (the two mosaics). The cell draws `s=28x44` at all
   eleven; the hole lies inside the land at each. Not redrawn (Not done).
+
+## Run 7 (2027-01-02): re-read items R11, R101, R81 and R28
+
+Four re-read pieces, one batch. **Nothing in the trace changed.** Views in `cache/scratch/cdp1/r11/`, `r101/`, `r81/`,
+`r28/` (not in git); every number is from a tool in git. New: `tools/cdp1_r101.py`.
+
+### Piece `r11` (R11, trap 16): the fifteen contacts that two metal items reach
+
+`.venv/bin/python tools/padjoin.py --file cdp1` lists fifteen contacts in six cases. All are joined as drawn.
+
+- **A, pad a4 (10287,3028)**, `r8_b1_q`: this file's metal north from the pad and `shm`'s piece of the same metal.
+  `.venv/bin/python tools/bc2_r11.py 10287,3028 --clean --len 60`: from the north the ring (14 px) and then metal for
+  39 px, the clean shot protected all the way; nothing from the south or the west; to the east a metal 38 px off behind
+  10 px of bare ground (156/136/88). One metal, not two side by side: `tools/t.sh cdp1 px.py row 2990 10266 10310 2
+  metal,metal1` and `row 2900 ...`: edge lines at x 10277 and x 10298 at both heights, in both chips.
+- **B, a2's pad (9290,5070)**, `db_b7`: row A's line arrives from the north, the piece on the through track leaves
+  south (this file's and `cdp3`'s drawing of it). Lines at x 9280 and 9301 north and south of the pad (`px.py row 5000
+  9272 9310 2`, `row 5098 ...`), the pad's at x 9277 and 9303. `.venv/bin/python tools/rdp3_r6.py pad 9290 5070 N --line
+  9280 9301 --padl 9277 9303 --reach 50`: a pair of the metal's own lines on every row in both chips; `S`: rows without
+  pair or body 1 and 2. `px.py col 9291 5076 5124 2 metal,metal1,acid1b`: bright metal from y 5088, the jog y
+  5088-5120. West of the pad a separate metal passes 32 px off, with green ground between in the clean shot.
+- **C, (8616,3543)**, slice 0's VCC rail where its two drawn pieces meet (y 3520-3530): `.venv/bin/python
+  tools/lc3_r11.py col 8600 3480 3610 8620 3480 3610 8640 3480 3610` and `c_rail.png` (3.6x, three shots): one rail; the
+  line across it at y 3510-3515 is in the clean shot too (the north edge of the land beneath), the ring of the contact
+  stands inside the rail.
+- **D, (8987,4458) and its four copies in row C**: the cell's VCC contact under the rail's widening, where the cell's
+  necked polygon and the straight rail line overlap. `d_rowA.png`, `d_rowC.png` (3.2x, three shots): the same sheet of
+  metal with the same ring in row A, where the rail begins, and in row C, where it passes through.
+- **E, (9180,5252) and three copies, (10707,5252) and (10740,5252)**: `cdp2_cmp`'s two ground contacts, the east one
+  under the rail, the west one under the rail's tab (`cdp2` run 6 read them at its own rows). `.venv/bin/python
+  tools/lc3_r11.py row 5240 9120 9220 5240 9510 9610 5240 9900 10000 5240 10290 10390 5240 10670 10775 5222 9120 9220
+  5222 10670 10775`: on the tab's row no line where the rail's edge would be (x 9158-9162) and the west ring's outer side
+  at x 9133-9158; on row 5222, above the tab, the rail's edge line at x 9153-9158 with ground west of it. The same at
+  the last slice, where the rail is x 10719-10766. Both contacts are on one land.
+- **F, (6755,5430)**: `fld`'s copy of `cdp1_xor` (its input B pad), on which `fld`'s metal arrives from the north. Lines
+  at x 9323 and 9345 (master; `px.py row 3760 9316 9356 2`), the pad's at x 9321 and 9353. `.venv/bin/python
+  tools/rdp3_r6.py pad 9336 3672 S --line 9323 9345 --padl 9321 9353 --reach 50 --dx "-390 0 390 780 1170 -2581" --dy
+  "0 0 0 0 0 1758"`: the cell's line arrives from the south at all six (rows without pair or body 1-3; 6 in chip 2 and 2
+  in chip 1 at slice 5). The same with `N --reach 45`: nothing north of the pad at this file's five (23-27 rows bare in
+  both chips), `fld`'s metal on every row but one or two at its copy.
+
+### Piece `r101` (R101): every pad on a thin vertical metal
+
+R101 asks whether a metal said to run onto or through a pad stops short of it. `TRACE=cdp1 .venv/bin/python
+tools/cdp1_r101.py` lists every contact of the file on which a drawn metal has a thin vertical arm (113, the cells'
+copies included) and runs `tools/rdp3_r6.py`'s row test north and south of each, with the line's and the pad's edge
+lines measured at the place: 95 agree with the drawing at once; the 18 it flags were read one by one (`--rows --region
+X0 Y0 X1 Y1` prints the row strings). **Each is as drawn.**
+
+- **Row C's q pads (9113 + 390 k, 4222) and c5's (10672,4221)**: the tool's "drawn to the south" is m6, whose top is
+  at y 4254. At c4 and c5 15-19 rows are bare in both chips. At c1-c3 the row test finds lines there (`pt`'s own: the
+  poly is as wide as the metal), and the colour decides, as in run 3: `tools/t.sh cdp1 px.py col 9505 4238 4264 2
+  metal,metal1,acid1b`, `col 9895 ...`: orange on y 4244-4252 (chip 2 134-168/90-120/44-65, chip 1 119-144/77-90/35-50),
+  m6's top line at y 4254-4258. **q's metal ends on the pad; m6 is apart.**
+- **Row B's pads at the top of the q metals (9113 + 390 k, 3958), north side**: `px.py col 9117 3900 3946 3`, `col
+  9897 ...`: orange open poly (157-168/104-120/55-64 in chip 2, 130-154/60-89/39-58 in chip 1): row B's poly, no metal.
+- **(10680,3354), north**: m6 of row A ends at y 3322; 13 and 10 rows bare to the pad. Two metals, as drawn.
+- **`cdp2_cmp`'s m4 at its lower contact (9075 + 390 k, 5495), south**: `px.py col 9072 5506 5548 3`, `col 9852 ...`:
+  the ring, the land's edge, bare ground on y 5527-5533 (143/128/77; the clean shot green, 92/107/60), then an orange
+  poly row. The line ends on the pad.
+- **`cdp2_cmp`'s m3 south of its middle contact (8899 + 390 k, 5564)**: 7-13 rows without pair or body on y 5588-5607
+  at all five copies. One metal. Its edge lines there are x 8886 and 8908 (`px.py row 5598 8876 8924 2`, `row 5614
+  ...`; on row 5520 the tool had taken the load block's lines, x 8894 and 8916). `tools/t.sh cdp1 textmap.py 8872 5576
+  8924 5616 2`, and rows 5586-5608 at dx 390, 780, 1170, 1560: two bars (y 5588-5590, the pad poly's south edge; y
+  5602-5604, the north edge of the poly row y 5607-5625) with the metal's bright body between them on y 5594-5598 in
+  both chips (160-207 in red), and in the clean shot a pink stripe x 8884-8912 between green ground on both flanks, of
+  the same width on every row y 5590-5604 at all five: no neck and no open colour such as a gap leaves.
+  `rdp3_r6.py pad 8898 5564 S --line 8886 8908 --padl 8883 8912 --reach 60 --dx "0 390 780 1170 1560"`: the pair on
+  every row from y 5592. Views `m3_s3.png` (4x), `m3_whole_s3.png` (3.3x, three shots).
+- **The XOR master's lower B pad (9336,3858), south**: `px.py col 9334 3820 3900 2 metal,metal1,acid1b`: the ring y
+  3866-3872, the pad poly's end at y 3875, an edge beneath at y 3880-3884, and the metal's own pair of lines from y 3879
+  (the clean shot has no pair on any row). Through, as at the four copies.
+- The rail contacts the tool also lists are piece `r11`'s case D.
+
+What the test leaves unseen at every pad: the ring's own rows (5-6) and any bar over an edge beneath (up to 8).
+
+### Piece `r81` (R81, trap 46): the tie of `pt` and the two load ties
+
+R81 asks for ties that were made firm on the width of a dark band to be read where field shows in its own colour,
+beside a certain two-net junction. `p1` was read with `cdp2_cmp`'s ten copies by `cdp2` run 10. OFF is the eleven
+copies of `cdp1_reg`: `"-391,0 0,0 390,0 780,0 1170,0 1560,0 0,1194 390,1194 780,1194 1170,1194 1560,1193"`.
+
+**`pt`** (`B 9096,3092:9134,3126`, `pt` entering from the north, under m6). **The tie stands.**
+
+- The band, clean shot: `.venv/bin/python tools/cdp2_r81.py col 9113 3060 3135 --offsets "$OFF" --sum --band 3084
+  3108`: a line at y 3087-3089 (86-110/57-78/37-57), a sliver at y 3089-3092 (98-122/68-85/63-77), a line at y
+  3093-3098, then the box's cream floor. The sliver's tint (G/R 0.66-0.81, B/G 0.80-1.03) decides nothing here: the two
+  lines themselves have blue at or over green.
+- Controls on the same column, under the same metal. (a) The box's south side, which faces field (`cdp2_r81.py col
+  9113 3112 3158 --offsets "0,0 1170,0 390,1194"`): one band y 3113-3127 with one minimum, then pink field at full
+  brightness (180-195/115-120/115-128). (b) A poly's edge facing field (q1's row, y 3150-3153 and y 3170-3171): a dip to
+  174-187 in red, no dark line. (c) A certain two-net junction, q1's row beside q's diffusion (`col 9113 3120 3200
+  --sum --band 3172 3190`, all eleven): salmon, 4-5 px of pink at 184-193 (y 3172-3176), one line (y 3179-3182), tan.
+  So a poly that ended short of the box would show no line at its end and pink before the box's one line; `pt` shows
+  two lines and no pink.
+- Chip 1's fringed shot (`--layers acid1 --sum --band 3084 3098`): the sliver is red over green at ten copies (G/R
+  0.69-0.86), and c1's band is dark right through with red over green; the gap of control (c) (`--layers acid1 --ref
+  gap:3171:3175 --ref field:3132:3144`) is green over red at all eleven (G/R 1.15-1.65; field 0.95-1.08).
+- The certain tie of the same cell, x's tail into its box under the bit line (`cdp2_r81.py col 8855 3186 3222
+  --offsets "0,0 1170,0 390,1194" --layers acid1b,acid1`): the same picture in both shots: two lines 5 px apart, a
+  sliver with red over green by 16-24 in the fringed shot, and 3-5 px of neutral colour just inside the second line
+  (the box's floor), which `pt`'s box has too.
+
+**g2's tie** (`B 8497,3738:8527,3772` under the thin metal x 8509; the plate's foot `P 8522,3745:8540,3768`). **Stands.**
+`.venv/bin/python tools/cdp2_r81map.py 8510 3728 8544 3778 --layer acid` and `--layer metal` (chip 2, 1 px): on rows
+3730-3739, above the foot, the diffusion column's outline (x 8518-8524), a sliver of ground 6 px wide (x 8526-8532, tan
+or green, R+G+B 240-330), the plate's own edge line (x 8533-8536) and poly from x 8538; on the foot's rows,
+3750-3762, one wall (x 8517-8527) and poly's colour from x 8529 on east, with no second line and no sliver.
+`cdp2_r81.py row 3757 8498 8546 --layers acid1b,acid1,acid,metal`: red over green by 30-49 from x 8527 in chip 2's two
+shots. The foot is there, on the box's rows only, and no ground lies between it and the box where the rows above show
+ground at the same columns. View `g2tie.png` (3.6x, three shots).
+
+**The tie of `cdp1_g1tie`** (`B 8529,3498:8560,3529` north of the plate's west end, in the open; copies at dy 0, 352,
+521, 694, the last three `shm`'s gates). **Stands, on chip 2's two shots only.** `cdp2_r81map.py 8522 3494 8578 3540
+--layer acid --offsets "0,0 0,352 0,521 0,694"`: the box's north wall has a black core (R+G+B 30-90), the plate's
+north outline where it faces field east of the box (x 8562-8578) is one line of 90-120; on the box's columns (x
+8541-8552), between its bright centre and the plate, nothing is darker than 120-180: a half-bright strip 8-10 px tall
+with weak lines, inside one heavy outline that runs round the box and on as the plate's. `cdp2_r81.py col 8546 3504
+3538 --offsets "0,0 0,352 0,521 0,694" --layers acid`: a bump between two weak minima (114/110 at g1, 108/83-84 at the
+other three); the control, `col 8572 ...`, the plate's edge facing field: neutral field (152/151), one minimum of
+46-61/24-41, the plate. That is a buried contact's look from the side its poly comes from (tracing guide, trap 24: no
+core line on that side). **Chip 1's fringed shot does not help here**: inside the open group it shows interference
+colours (at x1 a neutral blob at 161-169 on y 3529-3532, at g1 and nand red over green throughout, at inv dark), though
+field east of the box reads neutral; R81's own test is therefore not made for this tie. Views `g1tie.png` (3.6x),
+`g1tie_4.png`, `x1tie_4.png` (5x, four shots). The structure argues the same: a buried-contact box at the end of an arm
+of the output band, with no poly near it but the plate.
+
+### Piece `r28` (R28, trap 25): the ten places where a wire of this file crosses into another block
+
+`.venv/bin/python tools/r28_sheets.py --control --out cache/scratch/cdp1/r28` (sixteen real ends, looked at first) and
+`--prefix cdp1 --out cache/scratch/cdp1/r28`: ten places on one sheet. **Each is one wire for 100 px on both sides.**
+
+| # | Net | Layer | Place | Read |
+|---|---|---|---|---|
+| 1 | `cdp2_w7128` | D | 9040,5177 | looked at closer, below |
+| 2-5 | `r8_b4_q`, `r8_b5_q`, `cdp1_b5_a`, `r9_b0_q` | P | x 8285-8340, y 2985, 3024, 3351, 3396 | one salmon row across the tile in the clean shot, under the bus metals |
+| 6, 9 | `r8_b0_q`, `r8_b1_q` | P | 8350,3527; 8350,3743 | `tc1`'s pad west of the port, the row on east as g1's and g2's gate |
+| 7, 8 | `r8_b0_q_n`, `tc1_w1` | P | 8290,3570; 8290,3701 | from the gate's output box west across the port without a break |
+| 10 | `db_b6` | P | 8340,4372 | one row across the tile |
+
+Place 1 is a diffusion line that leaves the metal's cover at the port: under metal west of x 9034 (cream in the clean
+shot), in the open east of it, where the clean shot has it dark red-brown as it has open poly. It is diffusion, and one
+piece. `tools/t.sh cdp1 px.py row 5177 8960 9130 10 metal,acid,acid1b` and `col 9075 5150 5204 3`: east of the port
+175-180/130-133/79-88 in chip 2's metal shot (open poly there has green under 125 and blue under 55) and red over green
+by 23 in chip 2's stripped shot (field 0). `px.py row 5177 9026 9058 2 metal,metal1,acid,acid1b`: each shot has one
+line across the strip, at a place of its own (the metal's edge at x 9034-9040 in the metal shots, x 9038-9040 in chip
+2's stripped shot, the margin's bar at x 9044-9046 in the clean shot), with the strip's own colour at that place in the
+others: no break. Run 6's review had read the same line under the rail x 9162-9212.
 
 ## Review
 
