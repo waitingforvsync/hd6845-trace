@@ -75,7 +75,8 @@ left in the file**).
   two metal pieces that are on nothing (track b's and track c's) have no arm, pad or contact in any of the twelve
   copies; the 27 long rows of the file are straight under all 124 rail crossings and of the layer drawn; the free poly
   ends and strip ends of the two cells are free, with field beyond each. One outline changed: node o2's strip in
-  `cdp2_cmp` ends at y 7245, not y 7262 (ten copies). No connection changed.
+  `cdp2_cmp` ends at y 7245, not y 7262 (ten copies), and the q metal of row A ends at its pad's ring, y 6062 (five; found
+  by the review). No connection changed.
 - What it does (believed; the equations are the extraction's, the reading of `cdp2_w7128` is not traced):
   `cdp2_w7272` is high while RA >= R10; `cdp2_w7128`, the line of the comparator of R11 in `cdp1`'s rows D
   and E, is high while RA <= R11; `cdp2_w7092` = their NAND is latched by `ral_stb` (the RA latches' strobe), and
@@ -1317,15 +1318,27 @@ Five ends outside the cells that the tool lists with a diffusion or a box within
   x 8342-8348 (181-192/110-129/97-124; chip 2's metal shot bare ground at x 8342, 169-175/138-159/85-91), the row's
   end line at x 8348, orange poly from x 8351 in both metal shots. Free, as drawn.
 - the west end of `cdp2_b_hl`'s land (x 8705; row 6955, x 8664-8716), beside the chain output's poly column
-  (x 8672-8692): the column's poly at x 8682-8694 in chip 2's two shots, its east line at x 8697-8700, green in the
-  clean shot at x 8700-8703 (91/133/60), the land's own line at x 8706-8709; ground west of the column. Two nets, as
-  drawn; the band is 6 px, so this stands on the two separate lines and the clean shot's green, not on its width.
+  (x 8672-8692): the column's poly at x 8682-8694 in chip 2's two shots, its east line at x 8697-8700, the land's own
+  line at x 8706-8709; ground west of the column. Between the two lines a half-bright neutral sliver at x 8701-8705
+  (chip 2's metal shot 72-80/61-78/41-51) that opens into bare ground north and south of the land (`tools/cdp2_cols.py
+  row 6955 8690 8714 3 --at "6920 6929 6955 6983" --layers acid1b,metal,acid`: 125-142/108-119/60-76 at x 8705-8708 on
+  rows 6929 and 6983). Two nets, as drawn. (Corrected after review round 18: the clean shot's green at x 8698-8703,
+  which this line first gave as the ground, is the column's own rim; the control row y 6920 has it too.)
 - in the latch `s0l`: the west end of the gate row y 5489 (x 8376; row 5489, x 8340-8392), 8 px east of the hold
-  device's strip (x 8349-8368): the strip plain at x 8352-8364 with no poly on it in any shot, its east line at
-  x 8367-8370, a khaki sliver at x 8373-8379 in the clean shot (131/123/67), poly from x 8379-8382. The row does not
-  cross the strip. And the west end of the row y 5659 (x 8386), 14 px east of the box (8342-8371, 5645-5674): the box's
+  device's strip (x 8349-8368): the strip plain at x 8352-8364 with no poly on it in any shot, and its east edge line
+  (darkest at x 8370-8373) and its interior the same on the row as on the control rows y 5465 and y 5510, where ground
+  follows (`tools/cdp2_cols.py row 5489 8343 8385 3 --at "5465 5489 5510" --layers acid1b,metal`); no box. The row does
+  not cross the strip. Ground is not resolved in the band x 8367-8380 in either metal shot, and the khaki sliver of the
+  clean shot at x 8373-8379 is probably the poly end's rim (review round 18): the reading rests on the strip, not on
+  the band. And the west end of the row y 5659 (x 8386), 14 px east of the box (8342-8371, 5645-5674): the box's
   line at x 8367-8373, ground at x 8376-8382 in both metal shots (119-131/89-130/46-71) and green-khaki in the clean
   shot, the poly's end line at x 8385. Free, as drawn.
+
+**The q metal of `cdp2_lat_top` ends at its pad's ring** (found by review round 18; geometry only): `M 9509,5730 y6070
+w=20` was drawn 8 px past it. `tools/cdp2_cols.py col 9509 6040 6088 4 --off "-390,0 0,0 390,0 780,0 1170,0" --layers
+metal,metal1`: bright to y 6048, the ring y 6052-6060, open poly (orange, 145-184/98-139/37-67 and 125-151/66-93/25-52)
+at y 6064-6072, a dark line, the cell's piece of track c from y 6084, at all five copies. Now `y6062`. Run 3 had the
+same picture and left the end as drawn.
 
 Not read in this run: the other ends that `cdp2_ends.py` lists outside the two cells (Not done).
 
@@ -1886,6 +1899,41 @@ east column; in `chainw` the stretch under the rail x 8595-8645 and the dark rin
   4x; `tools/unsure.py` was not run.
 
 Round 17 (at 2d1100bb): no findings that change a connection.
+
+Round 18 (full review of run 9's batch of four re-read pieces, R68, R73, R74, R66 and R71: `r68w`, `r73`, `r74`, `ends`;
+one fresh Fable 5.2 reviewer, started by the tracing session; 2027-01-02 03:59 +0000; 23 images, in
+`cache/scratch/cdp2/review-18/`). Told to suspect: in `r68w` the thin metals x 8290 and x 8554 where they are dim over
+the poly lines, a thin metal in the gaps that the text tests would miss, the hand-over at y 6400; in `r73` a contact or
+an arm at one copy of twelve, the south ends of track c's pieces, row C's copy s2; in `r74` the crossings where one
+column had no pair of lines; in `ends` the 9 px band between n2's poly end and the VCC land, o2's new south end, the
+row y 5489's west end against the strip, the 6 px between the land (8705,6955) and the poly column.
+
+- No finding that changes a connection.
+- Three notes, geometry or evidence only, each confirmed in the photos. (1) The land (8705,6955) and the poly column:
+  the clean shot's green at x 8698-8703 is the column's own rim (the control row y 6920 has it); what separates the two
+  is a half-bright sliver at x 8701-8705 that opens to ground at y 6926-6932 and y 6980-6986. The run's section is
+  corrected where it stands. (2) The row y 5489's west end: neither metal shot resolves ground in the band x 8367-8380,
+  and the khaki sliver is probably the poly end's rim; the reading stands on the strip's east edge line and interior
+  being those of the control rows y 5465 and y 5510, and on there being no box. Corrected likewise. (3) `cdp2_lat_top`'s
+  q metal was drawn to y 6070 and ends at its ring, about y 6062, with open poly at y 6064-6072 in both chips at five
+  copies: now `M 9509,5730 y6062 w=20`. `tools/t.sh cdp2 sameconn.py ffac531f`: `connections identical`;
+  `.venv/bin/python tools/sameconn.py ffac531f`: `connections identical`.
+- Checked and found as drawn. `r68w`: the clean shot's protected runs on thirteen ground rows (y 6345-6867, x 7580-8980)
+  and on all thirteen poly lines each lie on a drawn metal, none in the gaps, no pad at any crossing (the only extras
+  the pad ring (8683,6324) and open poly at (7812-7824, 6867)); the thin metals x 8290, 8554, 8510 by `tools/tl3_thin.py
+  --thr 176`: edge bars of 8-12 px, the longest 16 px above the pad (8552,6886); the hand-over at y 6400 straight.
+  `r73`: mosaics of the twelve copies and a numeric comparison of each copy with the median: the copies differ at their
+  ends only, as claimed, no pad, ring or arm; track c's south end over the strobe row solid poly in both chip-1
+  stripped shots, the metal keeping its width; both pieces free at row C's s2. `r74`: `tools/rdp3_r74.py` reproduced
+  (eleven STEP flags, each one column only); a band tracker of the reviewer's own has each row within 8 px of its drawn
+  y across every rail, the open stretches poly's orange in both metal shots, y 6957 plain. `ends`: the foot of n2's
+  poly, 14 px of grey-khaki field at x 9392 in all twelve copies (the poly's end is diagonal); o2's strip ends at
+  y 7244-7248, pink field under both metals' margins to y 7274 at all ten copies; the two gate tops, the row ends at
+  x 8350 and the row y 5659 (a ground sliver in three shots) free.
+- Could not check: `tools/unsure.py` was not run; not every one of the 124 crossings was viewed; the other ends that
+  `tools/cdp2_ends.py` lists; `r73`'s copies other than the master above 2x.
+
+Round 18 (at ffac531f): no findings that change a connection.
 
 ## Correction from the coordinating session (2026-11-15)
 
