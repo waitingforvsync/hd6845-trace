@@ -1469,7 +1469,7 @@ the pad that ends it inside that distance:
 |---|---|---|---|
 | 1 | `tc1_ns3`, metal, (7661,6400) | `tl5_tracks.py v 7661 6290 6510`: bars of 8-11 px at the 22 px pitch of channel 2's rows, nothing longer | one metal |
 | 2 | `tc2_sr_q`, metal, (7922,6400) | `tl5_tracks.py v 7922 6290 6510`: bars of 8-14 px | one metal |
-| 3 | `db_b6`, metal, (8114,7000) | `tl5_tracks.py v 8118 6890 7110` (on the body's centre): bars north of the port; south of it 45 px without metal in both chips, y 7023-7067: looked at closer, below | one metal, no contact |
+| 3 | `db_b6`, metal, (8118,7000) (the sheet lists it at x 8114, where the line was drawn until this run) | `tl5_tracks.py v 8118 6890 7110` (on the body's centre): bars north of the port; south of it 45 px without metal in both chips, y 7023-7067: looked at closer, below | one metal, no contact |
 | 4 | `tc2_r5589`, poly, (8275,5261) | view `r11_p4.png` (5x, both chip-2 shots and the clean shot): the pad (8248,5262), its row east with both edge lines and no line across to x 8380 | one poly |
 | 5 | `ral_stb`, poly, (8250,5370) | view `r11_p5.png`; `px.py row 5370 8254 8346 3 metal,metal1,acid,acid1b` through the two dark rings the clean shot has on the row at x 8268 and x 8320: open poly in both metal shots there (chip 2 155-166/91-123/52-58, chip 1 124-166/56-97/29-53, blue under 62), so the rings are the clean shot's gap marks (trap 2) | one poly from the pad (8204,5371) to the pass transistor |
 | 6 | `tc2_r5718`, poly, (8250,5718) | view `r11_p6.png` (4.5x): the row y 5705-5730 from x 8160 east, its turn north at x 8263-8282 and east again on y 5665-5685, one outline round both corners | one poly |
@@ -2148,6 +2148,45 @@ images in `cache/scratch/cdp2/review-19/`, 24).
   copies above 1.5x; `cdp1`'s rows D and E beyond the box and the land's edge.
 
 Round 19 (at 0fe46512): no findings that change a connection.
+
+Round 20 (full review of run 11's batch of two re-read pieces, R28 and R33: `r28`, `r33`; 2027-01-02 05:47 +0000; one
+fresh agent on Claude Fable 5.2, started by the tracing session; at 4b264abb; images in
+`cache/scratch/cdp2/review-20/`, 13).
+
+- Told to suspect: a contact of `db_b6`'s metal on the east end of `tc2_sr_q`'s gate row (read from chip 1's two
+  stripped shots, chip 2's set aside), and what the moved `M 8118` touches; the two rings on `ral_stb`'s row; the
+  corner of `tc2_r5718`'s row and the gap on `tc2_sr_s`'s, each read from one view or one profile; places 1 and 2,
+  read by `tl5_tracks.py` only; whether grey-khaki under a rail's middle is field at y 7085-7145 (x 8030-8076) and
+  y 7036-7072, 7237-7246 (x 8375-8425); the node between each pair of gate rows; the three moved edges; anything left
+  out under either rail.
+- **No finding.** Checked, all as drawn: place 3 at 8x in four shots with `textmap.py --acid` and `px.py` rows and
+  columns (the row's interior solid in both of chip 1's stripped shots, clean 218-236/127-176, fringed
+  175-219/135-170, no green; the control pad (7922,7040) green in both on row 7042; the protected strip ends at x 8134
+  on row 7040 as on the field row 7016; chip 2's stripped shot has the same red-west, green-east pattern on field
+  rows and decides nothing; the tie box y 7076-7102 under the same metal has no hole in either, the metal 14 px wide
+  there; `M 8118` on the body in both metal shots); places 1 and 2 by `tl5_tracks.py v` and a view (no pad or arm;
+  "chip 2 fails 6457-6476" on x 7661 is a dim crossing, chip 1 bright); place 4 (row 5262 orange without a dip
+  x 8270-8390 in both metal shots and chip 2's stripped shot); place 5 (both rings are the clean shot's: open poly with
+  no line across at x 8264-8278 and 8306-8336 in both metal shots, column 8271 blue 52-59 on the row against 78-85 on
+  the ground beside it, no box outline in either chip-2 shot); place 6 (column x 8272 continuous y 5670-5724 in chip
+  2's two shots; the lower row does not run on under the metal x 8283-8300, the upper one does); place 7 (the gap open
+  poly in both metal shots; the pad with ring, centre and hole; field under the rail east of it); place 8 (one poly to
+  the corner, bare ground east, protected colour unbroken from the metal onto the pad). Piece `r33`: `cdp2_r33.py`
+  columns and rows and three views: diffusion tan from edge to edge under both rails (190-205/170-190/130-140), every
+  stretch called field khaki at the centre and pink at the edges; rows 7240 and 7243 field across x 8377-8428 between
+  two separate lines, bright in both metal shots, and in chip 1's fringed shot blue 84-91 against 113-125 on diffusion;
+  no line inside either middle node; all five gate rows salmon right across; the three moved edges on their lines
+  (y 7201-7204, y 7375-7378, x 8389-8392); nothing undrawn under x 8030-8076 (y 6950-7455) or x 8375-8425
+  (y 6930-7450); the specks on `gu`'s top node without ring or hole, the patch at (8390,7045) in the clean shot only.
+  Both `sameconn.py ee8ccf4a` commands re-run by the reviewer: `connections identical`.
+- Comment level, done: the table's row 3 gave the port as (8114,7000). Noted, not changed: `tools/ports.py` lists this
+  file's `db_b6` port as without a partner, because `trace/rde.txt` draws the same metal on to y 7400 (so before the
+  run too).
+- Not checked: `tools/unsure.py` (the pieces have no `?` item); anything outside the two rails' widths, and the gate
+  rows' ends west of x 8365. Seen by the way, not this file's: `tc2`'s pad (8204,5371) is dim at its centre in chip 2's
+  metal shot, the other three shots show the contact.
+
+Round 20 (at 4b264abb): no findings.
 
 ## Correction from the coordinating session (2026-11-15)
 
