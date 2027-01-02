@@ -195,6 +195,10 @@ M 10634,3384 y4233 w=20                # ... through row B without a contact, to
 
 # The write line of each row: one poly line that meanders through the cells (leg up,
 # gate strip, elbow down, on to the next slice). Named where it passes under a VCC rail.
+# At the west end of each row the line runs on about 28 px west of the first cell's leg, along the row's own track,
+# and ends closed under the VSS rail (field west of it: run 6, 2027-01-02, R103). The cell does not draw that stub.
+P 8386,3300:8416,3322                  # row A: west end of wr_r8, under slice 0's rail (end line x 8384-8386)
+P 8777,4494:8807,4516                  # row C: west end of wr_r9, under slice 1's rail (end line x 8776-8778)
 N P 9010,3311 wr_r8
 N P 9010,4505 wr_r9
 
@@ -565,7 +569,9 @@ N M 10503,5690 cdp1_s5_mfloat
 #   tc1_w1  = NOR(r8_b0_q_n, r8_b1_q)         gate g2:  bit 0 AND NOT bit 1
 # =====================================================================================
 # the two rails, between this file's pieces above and shm's and eof's below
-M 8440,3425 y3760 w=52                 # VSS: the rail steps east at y 3440
+M 8440,3405 y3760 w=52                 # VSS: the rail steps east here. Its north edge lies on the lower line's row (y 3385-3408):
+                                       #   bright metal from y 3412 in both chips at x 8440 and 8450, the clean shot protected from y 3388
+                                       #   (run 6, 2027-01-02; drawn from y 3425 until then)
 M 8620,3520 y3760 w=50                 # VCC
 M 8440,4290 y4420 w=52                 # VSS south of shm's gates, with the step back west at y 4380-4415
 M 8421,4382 y4715 w=48

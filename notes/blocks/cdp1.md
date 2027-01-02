@@ -29,7 +29,12 @@ the active area between the VSS band and the line's "dead-end" stub, which is it
 load's VCC land, is over field as drawn), and the arm's channel begins 14 px further west than drawn (slice 1: 28 px;
 152/23, not 124/23; from review round 5). The XOR cell, `cdp2_cmp`'s five copies in rows D and E and the two slice-0
 gates lie on their lines; two shapes that lay 1 px under a gate's edge are drawn clear of it (g2's upper gate 38/22,
-the NOR's load 68/43). No connection changed. Other blocks' drawings inside the region: `shm` (slice 0, y 3770-4280), `eof`
+the NOR's load 68/43). No connection changed. **Run 6 (2027-01-02), re-read items R74, R66, R71 and R103** ("Run 6"): no
+poly row steps a track under a rail (31 long rows at 173 crossings, the six stepped lines of the big channel on both
+sides of their staircase, and the staircase itself, six lines in and six out in the same order); the cells' free ends
+are free; the end copies of every row of cells are as drawn, but **each write line runs on 28 px west of its first
+cell as a closed stub under the rail** (two poly pieces added) and slice 0's ground rail widens 20 px further north
+than drawn. No connection changed. Other blocks' drawings inside the region: `shm` (slice 0, y 3770-4280), `eof`
 (slice 0, y 4700-4880), `cdp2`, `rde` and `wrs` (the wires through rows D and E and down the east edge).
 
 ## Inventory
@@ -389,10 +394,9 @@ have to be followed east.
 - Nothing of the region is undrawn (`tools/undrawn.py 8340 2950 10850 5750`, run of 2026-12-17: the cells it still
   flags were looked at and are field). East of the last rail three metals (x 10808, 10850, 10894) pass; they are
   other blocks'.
-- **R6 is done for this file's vertical metals** ("Run 3"). Not read under R6: the horizontal poly lines of the
-  channels where they pass under each rail (fourteen in the big channel y 4544-5110, five in channel B/C, the two
-  under row A's foot, `ra_eq_r9`'s poly y 4459, `db_b6`'s y 4132/4372): that is re-read item R74's test (a row may
-  step one track under a rail), which names this block; `tools/cdp1_under.py` lists the rows under each rail.
+- **R6 is done for this file's vertical metals** ("Run 3"), and **R74 for its rows under the rails** ("Run 6", piece
+  `r74`: `tools/rdp3_r74.py --file cdp1`, `tools/cdp1_r74.py`). Not read there: the pieces of the cells shorter than
+  290 px where they pass under a rail (gate strips, lands: the cells' own geometry, read in runs 4 and 5).
 - **AMB-019 / R85: resolved 2026-12-23** on this run's evidence (`rde`'s `?M` removed): the five bit lines over the tie of `ne`'s load, y 5540-5596.
   What run 3 measured is in "Run 3", piece `bl`; `cdp2` draws the same cell's copies (y 7318-7374) plain as well.
 - **R19 is done for this block** ("Run 4"): x 8340-10850, y 2950-5750 with every file loaded; the part west of x 8340 was
@@ -410,12 +414,17 @@ have to be followed east.
   for the other files (39 places in 15 files by that tool).
 - **Floating metals**: m3 and m6 of the register cell in all eleven copies (Ambiguities 1), and the three pieces
   on track b of slices s3-s5 in rows D and E (`cdp1_s3_mfloat`..`cdp1_s5_mfloat`). None would change the logic.
-- **What to take next** (as of run 5, 2027-01-02): the open Re-read items that name this file and that no run has
-  begun for it (`tools/brief.py cdp1` prints each with its status): **R74** first (the channel rows under the rails,
-  above; `cdp2` run 9 did its own with `tools/rdp3_r74.py --file cdp2 --byrow`), then R66 and R71 (the free ends of
-  `cdp1_reg`, `cdp1_xor`, `cdp1_nor`: `cdp2` runs 9-10, `tools/cdp2_ends.py`, `tools/cdp2_cols.py`), R103 (the end
-  copies of each row of cells), R11 (`tools/padjoin.py --file cdp1`: 14 contacts), R101 (the pads of run 3's lines),
-  R81 (the pieces `p1`, `pt` and the two load ties) and R28 (`tools/r28_sheets.py --prefix cdp1`).
+- **R66, R71 and R103 are done for this file** ("Run 6", pieces `ends`, `r103`). Sizes read there and left: the ground
+  contact of `cdp1_reg` (`C 8791,3163 s=28x44`) is a hole of about 30 x 30 at the two row-west-end copies (slice 0 of row
+  A, slice 1 of row C) and at the last rail; at row A's master the land's southern part (x 8787, y 3211-3231) reads
+  greenish in the clean shot as a contact hole does, where row C's middle copy is tan: whether the hole is longer there
+  was not followed (rail and land are both VSS). The grounded poly's south edge reads y 3084 under the bit line that
+  passes over row C's slice 2 (drawn 3092).
+- **What to take next** (as of run 6, 2027-01-02): the open Re-read items that name this file and that no run has begun
+  for it (`tools/brief.py cdp1` prints each with its status): **R11** first (`tools/padjoin.py --file cdp1`: 14
+  contacts; `cdp2` run 6 has the method, `tools/bc2_r11.py X,Y --clean`), then R101 (the pads of run 3's lines), R81 (the
+  pieces `p1`, `pt` and the two load ties: `cdp2` run 10, `tools/tr1_r81.py`) and R28 (`tools/r28_sheets.py --prefix
+  cdp1`: `cdp2` run 11).
 - The wires `r8_b0_q_n` and `tc1_w1` go on in `tc1`; their use is in its notes.
 
 ## Method notes for whoever continues
@@ -847,6 +856,148 @@ What joins the cell in this file (the stubs of x, the row-long line, the input p
 | g1's pull-down (gate `r8_b0_q`), under the VSS rail | `row 3527 8380 8500` | x 8412-8417 and x 8460-8463 (the clean shot, which has no rail: 8413, 8462); the rail's own east edge x 8471-8477, the poly's end x 8483-8484 | column x 8415-8463 |
 | g2's upper and lower gate | `row 3656`, `row 3743 8340 8440` | x 8366-8368 and x 8402-8404 on both (chip 2's stripped shot lacks the east line on the lower) | column x 8367-8405. The upper gate extracted 47/18: the VSS box and its link reached 1 px under the gate (review round 5, finding 2); both end at y 3643 now, 38/22 |
 | g1's load, g2's load | `col 8560 3530 3600`, `col 8560 3670 3780` | y 3545 and y 3575; y 3692-3694 and y 3720-3723 | bands y 3546-3576, y 3692-3722 |
+
+## Run 6 (2027-01-02): re-read items R74, R66, R71 and R103
+
+Re-reading only: three pieces. **No connection changed.** Three shapes did, none on a new net and none making a
+transistor: two poly stubs added and one rail's end moved (`tools/t.sh cdp1 sameconn.py ba2bfa94` and `.venv/bin/python
+tools/sameconn.py ba2bfa94`: `connections identical`; 341 transistors and 256 nets in the file as before, the full
+extraction 0 errors, 0 warnings). One tool is new, `tools/cdp1_r74.py`. Views in `cache/scratch/cdp1/r6run/` (not in git).
+
+### Piece `r74` (R74): the poly rows under the rails. None steps a track; the layers are as drawn
+
+R74 asks of a row drawn straight under a rail of 40 px or more from a low-zoom view: does it step one track there?
+The channels of this block were drawn in the first session from `tools/cdp1_under.py` and 1x views.
+
+- **The long rows**: `.venv/bin/python tools/rdp3_r74.py --file cdp1 --byrow` (rows of 290 px or more; each placed by its
+  two edge lines in both metal shots at seven columns across every metal of 38 px or more): 31 rows, 173 crossings. The
+  five through lines of the big channel (y 4544, 4588, 4632, 4676, 4719: 13 crossings each), the three straight bit-line
+  rows (y 4764, 4806, 4850), channel B/C's five (y 4003-4176) and `db_b6`'s pieces (y 4090, 4132, 4372), the two lines
+  under row A's foot (y 3351, 3396: 12 each), `ra_eq_r9`'s row (y 4459) and the write lines' pieces (y 3311, y 4505):
+  the largest offset of any column from the drawn centre is 8 px on the poly rows and 10 px on the diffusion line y 5177
+  (tracks are 43 px apart), and at the 155 crossings
+  without a flag every column stands within 4 px of the crossing's median. Controls: `--row 9231 12600 12850` and `--row
+  9275 12600 12850` (the mid-right array's two lines that do step) say STEP.
+- **The 18 crossings flagged STEP** each have one to three columns without a pair of lines, and the other columns on
+  the drawn track. Looked at:
+  - Fourteen are the write line's piece from one cell to the next (y 3311 in row A, y 4505 in row C), at the column 6 px
+    west of the VCC rail (the cell's VCC pad ends 8 px north of the row there) and at the two or three east columns under
+    the next VSS rail, where the row turns north into that cell's leg. View `flagA.png` (4.3x, clean shot and chip 1's
+    metal shot, x 8950-9240): one straight row y 3300-3322 from the elbow to the leg, field between it and the line y 3351.
+  - y 3396 at x 8434, east of slice 0's rail: the rail's widened part begins on this row (below). `tools/t.sh cdp1
+    textmap.py 8364 3330 8480 3450 2` and view `flagB.png`: both lines (y 3340-3362, y 3385-3408) run straight across
+    x 8364-8478 in both chips.
+  - y 4089 at x 10758 and 10771, the east edge of the last rail: `tools/t.sh cdp1 px.py col 10758 4030 4112 3
+    metal,metal1,acid1b` and `col 10771`: chip 1 has a blot at y 4078-4090 on the first, both metal shots are dark on the
+    second (the rail's edge band); the clean shot has the row at y 4084-4096 on both, as it has the row y 4046 above it.
+  - y 4372 at x 8408: the rail's piece that steps back west begins at y 4382, on the row's lower line (`px.py col 8408
+    4352 4400 2`: the row salmon at y 4366-4378).
+- **The six stepped lines**, which `rdp3_r74.py` leaves out (it takes a row from its item's bounds, and these are paths
+  with a diagonal): `.venv/bin/python tools/cdp1_r74.py segs` gives it each straight stretch as a row: twelve stretches,
+  65 crossings, no STEP, largest offset 4 px.
+- **The staircase** (x 9412-9580, between the VCC rail x 9375-9425 and the VSS rail x 9551-9603): `.venv/bin/python
+  tools/cdp1_r74.py stair 9390 9624 6` finds the poly rows down a column every 6 px (in the open by chip 2's metal shot's
+  colour, under the rails by the clean shot's). Six rows at every column that is not a rail's edge line, each moving
+  down one track without a break:
+
+  | Line | From track | To track | Its diagonal, by the cuts |
+  |---|---|---|---|
+  | `db_b7` (slice 2, row A) | 5068 | 5111 | x 9414 (5067, under the VCC rail's edge) to x 9468 |
+  | `db_b6` | 5025 | 5068 | x 9444 to x 9492 |
+  | `hsw_eq_r3` | 4981 | 5024 | x 9468 to x 9510 |
+  | `db_b5` (slice 0) | 4938 | 4981 | x 9492 to x 9534 |
+  | `db_b4` (slice 1) | 4895 | 4937 | x 9510 to x 9558 |
+  | `db_b3` (slice 2, row C) | 4852 | 4895 | x 9534 to x 9588: 4877 at x 9558, 4888 at 9570, 4892 at 9576, 4894 at 9582, under the VSS rail |
+
+  Six in on tracks 4850-5068, six out on tracks 4893-5110, in the same order; no row on track 4850 under the VSS rail
+  (slice 3's own line begins at its pad, x 9620). View `stair_a.png` (2.7x, chip 2's metal shot and the clean shot, the
+  trace outlined): each outline on its line. The register bits agree with it: row A's six cells come out as data bits
+  5, 4, 7, 6, 1, 0, the bits the datasheet gives R8, and row C's five as bits 4 to 0.
+- **Layer** (R78's question, answered by the same run): 17 crossings are flagged. Fifteen are rows drawn poly whose
+  clean-shot red minus green under the rail is 38-41 against a line at 42 (blue 104-120, poly's side); two of them
+  read in the open beside their rail, `px.py row 4178 9140 9236 6 acid1b,metal,metal1` and `row 4590 9356 9446 6`:
+  orange in both metal shots (chip 2 162-175 / 108-131 / 53-62, chip 1 133-161 / 66-81 / 29-48). Two are the row-long
+  diffusion line of rows D and E (y 5177) under the VSS rails x 9162-9212 and x 9552-9602 (red minus green 40 and 35,
+  blue 108 and 120): `px.py col 9187 5158 5198 2 acid1b,metal,metal1,acid`, `col 9577`, `col 9967` give the same line at
+  all three (edges y 5166-5168 and 5186-5188, 190-201 / 146-164 / 113-132 between), and `px.py row 5177 9136 9250 4`
+  and `row 5177 9916 10020 4` have it plain in both metal shots in the open on each side of the rail (chip 2 156-173 /
+  123-138 / 74-89, chip 1 green 122-136, where the poly rows have 66-81): diffusion, as drawn.
+- **Shorter rows outside the cells** (`rdp3_r74.py --file cdp1 --min 100 --byrow`): the output tap's poly under slice
+  1's rail (y 3437), the links of `ra_eq_r9`'s line under each VSS rail (y 3512-3532), the three `t` input pieces
+  (y 5740): no flag, offsets to 6 px. g1's and g2's gate rows end at slice 0's rail (flagged at their ends; read in run
+  5). The other short items are pieces of the cells.
+- **Found on the way, geometry only: slice 0's VSS rail widens east about 20 px further north than drawn.** Its piece
+  x 8414-8466 was drawn from y 3425. `px.py col 8450 3368 3432 2 metal,metal1,acid1b` and `col 8440`: bright metal
+  from y 3412 in both chips, the lower line's lower edge line at y 3406-3410, half-bright at y 3398-3404 (chip 2 168-184
+  / 139-143 / 73-83; chip 1 orange, 129-147 / 66-107 / 24-42), and the clean shot protected from y 3388 (the row salmon
+  to x 8474, `px.py row 3400 8420 8486 3`). Drawn from y 3405 now: the metal's north edge lies on the lower line's row,
+  within about 8 px. No contact is there.
+
+### Piece `ends` (R66, R71): the free ends of `cdp1_reg`, `cdp1_nor` and `cdp1_xor`. As drawn
+
+`tools/t.sh cdp1 cdp2_ends.py 8745 3040 9225 3330` (the register cell), `9150 3440 9560 3700` and `8700 3415 9150 3700`
+(the NOR cell, slice 1 and the load), `9150 3650 9560 3990` (the XOR cell) list the ends that no box, contact or other
+shape takes up: four, none, three and two. Six of the nine are corners the tool does not see as joined (the load
+strips' tops, the q1 row's end at its gate, the tap's poly, the A input's jog, the write line's end at the next leg).
+Read in the photos:
+
+- **The west end of `ra_eq_r9`'s line** (`D 8778,3512:8850,3540`, under slice 1's VSS rail): `tools/t.sh cdp1 px.py row
+  3526 8736 8862 6 acid1b,metal,metal1`: tan (198-205 / 170-183 / 132-141) at x 8784-8820, an edge line at x 8778 in both
+  metal shots 10 px inside the rail's own edge line, pink at x 8766, and bare ground in both metal shots in the open
+  west of the rail (156-165 / 129-140 / 82-86). **Closed, as drawn.**
+- **Its east end** (`D 10598,3510:10765,3530`, under the last rail): `px.py row 3520 10700 10812 7`: tan to x 10756,
+  the edge at x 10763-10770, khaki field and bare ground from x 10777. **Closed, as drawn.**
+- **The north end of the XOR's A gate** (`P 9521,3684:9543,3842`), 15 px beyond its diffusion: `.venv/bin/python
+  tools/cdp2_cols.py col 9532 3652 3706 3 --off "-390,0 0,0 390,0 780,0 1170,0" --layers acid1b,metal`: chip 2 has bare
+  ground (153-165 / 130-143 / 74-87) from y 3652 to y 3676, the end line at y 3679-3685, poly at y 3688-3691, at all five
+  copies. **Free over field, as drawn.**
+- **The two ends of the register cell's feedback diffusion** (`D 8905,3099:9132,3124`; R66's "far side of the hold
+  device"), each drawn ending in a tie box. West (the box `B 8898,3097:8928,3130` under x's arm): `tools/cdp2_cols.py row
+  3112 8832 8912 5 --off "<the eleven copies>"`: under the bit line the row is salmon at all eleven (x's poly, 217-235 /
+  147-173 / 105-130), no tan. The copy with other metal over it is row C's slice 2, where row A's bit line passes over
+  the box at x 9282-9298: `tools/t.sh cdp1 px.py col 9290 4280 4412 3 acid1b,metal,metal1`: pink field north of the box
+  (master y 3086-3095), pink field between the box and q1's band (y 3128-3143), q1's band and the tab (y 3152-3173), the
+  load's tie box, pink field south of it (from y 3203). East (the box `B 9096,3092:9134,3126` under `pt`): `cdp2_cols.py
+  row 3112 9128 9178 5`: pink field (186-200 / 105-124 / 115-129) at x 9158-9178 under the next rail, at all eleven.
+  **Both ends stop in their boxes, as drawn.**
+- The end of q1's poly row at the second inverter's gate (x 9157) stands 1 px from the next slice's VSS land as drawn:
+  that is the gate's own source side (its width was read in run 4).
+
+The copy offsets: `"-391,0 0,0 390,0 780,0 1170,0 1560,0 0,1194 390,1194 780,1194 1170,1194 1560,1193"`.
+
+### Piece `r103` (R103): the first and last copy of each row of cells. As drawn, but for two stubs
+
+Mosaics of the rail at each row's end beside a middle one, in the clean shot (`r103_reg_clean.png`, with
+`r103_reg_metal.png`: x 8736-8860, y 3050-3340 at the offsets -393,0 / 0,0 / 0,1194 / 390,1194 / 1942,0 / 1942,1193;
+`r103_b_clean.png`: x 9128-9254, y 3486-3910 at -390 / 0 / 1170 / 1551; `r103_de_clean.png`: x 9128-9254, y 5150-5710 at
+the same four), then cuts.
+
+- **Rows A and C, west ends** (slice 0 of row A, slice 1 of row C). The cell's ground land under the rail is as the
+  middle copies' (`tools/cdp2_cols.py col 8787 3056 3250 5 --off "-391,0 0,0 0,1194 390,1194"`: edge y 3131-3136, land to
+  y 3186, field from y 3196), and the part south of it that the middle copies have (to y 3234) is the previous cell's
+  source, drawn by that cell: absent at a west end, and not drawn there. The grounded poly and its contact are there as
+  drawn. **The write line runs on west of the first leg**, along the row's own track, and ends closed under the rail:
+  `tools/t.sh cdp1 px.py row 3311 8372 8394 2 acid1b,metal,metal1` (pink field x 8376-8384, salmon from x 8388; khaki
+  field west of the rail) and `row 4505 8762 8784 2` (pink x 8768-8774, salmon from x 8780), `px.py col 8400 3288 3332 2`
+  and `col 8790 4482 4526 2` (the row's two lines at its own y). The cell draws only the leg. **Drawn**: `P 8386,3300:
+  8416,3322` (`wr_r8`) and `P 8777,4494:8807,4516` (`wr_r9`); overlays `ov_stubA.png`, `ov_stubC.png` (4.3x). Nothing
+  else lies under either stub. (`cdp2` run 10 found the same stub on its strobes.)
+- **Rows A and C, east ends** (the last rail, x 10711-10765). The closing land is drawn by itself, not as the cell's:
+  `tools/cdp2_cols.py col 9177 3126 3250 4 --off "0,0 1560,0 1560,1193" --layers acid1b,metal,metal1`: its north edge at
+  y 3154-3158 (drawn 3152), its south edge at y 3230-3238, where a middle copy's land begins at y 3134. The write lines
+  run on east into `wrs`' poly (its ports at x 10782). As drawn.
+- **Rows B** (the NOR and the XOR). Slice 1's rail: the line's closed west end, slice 1's own land, no VSS strip of a
+  previous slice under it and no west arm on the bottom land, as drawn. The last rail: the line's closed east end,
+  nothing below it to y 3695, then the wide ground diffusion with its contact at (10737,3864), to x 10773 at the
+  bottom, as drawn. Slice 5's copy is as slice 2's.
+- **Rows D and E** (`cdp2_cmp`; `cdp2` run 10 read its own rows B and left these). Slice 1's rail (west of `r11_s3`):
+  the row-long line begins at x 8795, no land of a slice further west at y 5240-5300, the cell's own lands (y 5410-5460,
+  west edge x 8780; y 5630-5700), the chain's poly arriving from the west at y 5465-5490. The last rail: the land of
+  `r11_s7` at y 5240-5300, no middle land, the bottom land with its contact (10740,5653), the chain's stub ending under
+  the rail at x 10747. As drawn by the run of 2026-12-17.
+- **A size, left**: the ground contact of `cdp1_reg` is an oval of about 28 x 44 at the middle copies and a squarish
+  hole of about 30 x 30 at the two west ends and at the last rail (the two mosaics). The cell draws `s=28x44` at all
+  eleven; the hole lies inside the land at each. Not redrawn (Not done).
 
 ## Review
 
