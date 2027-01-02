@@ -4,7 +4,7 @@ Trace: `trace/regs.txt`. Scratch: `cache/scratch/regs/` (`survey.md`). Started 2
 
 ## Status
 
-As of 2027-01-02 06:40 +0000 (run 8, hd6845-runner; Claude Fable 5.2). **The package is finished: every wire it was
+As of 2027-01-02 06:51 +0000 (run 8, hd6845-runner; Claude Fable 5.2). **The package is finished: every wire it was
 given is drawn end to end, with no uncertain item, and nothing is undrawn in its region** (14100-15850 x
 16550-18600, surveyed against every trace file in run 7; no undrawn open diffusion there or along the bottom bus,
 x 7600-14100, y 17000-18600: run 8, R19).
@@ -20,7 +20,7 @@ x 7600-14100, y 17000-18600: run 8, R19).
   reaches D7's pad driver (`dpad`).
 - 17 nets and 2 transistors in `trace/regs.txt` alone; 27 ports (`ports.d/regs.txt`), none an open end.
 - **Re-read items**: R52, R72 and (for piece `w8450`) R56 in run 7; **R19, R33, R11 and R28 in run 8, nothing
-  changed** ("Run 8": the candidates and the six crossings in tables). No open Re-read item names a part of this
+  changed** ("Run 8": the candidates and the six crossings in tables; review round 9, no findings). No open Re-read item names a part of this
   file that has not been re-read.
 
 ## Inventory
@@ -862,6 +862,56 @@ signal metal, or a feature within 25 px of drawn geometry, in the sweep of the r
 the 140 contacts on a view (about 20 were seen); the track x 10485 north of y 17760 (`eof`'s).
 
 Round 8: no findings that change a connection.
+
+### Round 9 (full review, 2027-01-02 06:51 +0000): run 8's batch of four re-reads
+
+A fresh reviewer agent (Claude Fable 5.2), one full review of the batch at commit e241d729; 43 images in
+`cache/scratch/regs/review-9/`. Pieces: R19 (no undrawn open diffusion in 14100-15850 x 16550-18258 and 7600-14100 x
+17000-18600, every file loaded), R33 (the two readings quoted from `tools/railprof.py`), R11 (the contact
+(15679,17391)), R28 (the six crossings). No trace file had changed.
+
+It was told to suspect: in R19 a plain pocket that is a large open diffusion although its colour passes for field
+(each named pocket, for an outline of its own), the ground at (7530-7630, 17510-17590), the strip y 16962-16985, the
+hop-pad gaps, the candidates of the west strip that had been sorted by numbers only (about 78 of 94 boxes), anything
+the tools do not list, and whether the controls show what they are said to; in R33 field between the band under
+the rail x 6008-6055 and either diffusion, and anything under the ground rail south of y 17476; in R11 a break of
+the rail where chip 2 has no bright metal at x 15700, y 17358-17376; in R28 a break of under 10 px inside the dark
+ring at each port, the stretches under the metals, the 62 px open stretch at (10590,11835), and whether the row west
+of x 10795 at (10840,13333) is the same row.
+
+What it checked, by its report:
+
+- R19: the calibration and the controls re-run (51 of 58 and 63 of 81 pieces; 56 of 58 for `tools/r9m_sens.py`; 52
+  of 59 groups under metal). Scans of its own with looser rules (the metal shot alone, the stripped shot alone, both
+  relaxed), each with a control on drawn diffusion: only shoulders, gaps between metals and the named pockets. At
+  2-3.5x in two or three shots: the pocket and the two rectangles at x 15537-15700, the strip y 16962-16985 (pink
+  protected field on every side in the clean shot), both sets of hop-pad gaps, (7530-7630, 17510-17590), the pockets
+  at x 9030, 9117, 9572 and 10600, the gap (11501-11999, 17279-17286) (three gaps of the bundle alike at x 11750,
+  bare ground, blue 79-91 in chip 2): none has an outline of its own. West candidates of its own choice, all gaps or
+  shoulders: x 8117-8144, 9362-9543 (y 17630), 8899, 10829, 10093, 8991, 7722, the diagonal bundle x 13330-13670. The
+  pocket (7712-7822, 17008-17050) reads +20 in the stripped shot, as open ground at (7890,16960) does (a local tint),
+  and +23 in the metal shot: field. Sweeps with every trace outlined (the main region at 0.75x, four logic tiles at
+  1.5-2x, the supply rail and the band y 18128-18241 in three shots, two west tiles at 0.6x): nothing undrawn.
+- R33: the box's south line at y 17468-17472, grey-green with pink flanks below it, chip 1's metal unbroken to y
+  17524, the dark spot (15688,17500) in chip 2 only. The band under x 6008-6055: tan against both its edges on the
+  columns x 6015, 6025, 6035 and 6045, no pink; the dark mark is in the clean shot only (chip 1's other stripped
+  shot 185-240 there), no ring in either metal shot.
+- R11: one dark line, y 17369-17376, at x 15658-15706; both metal shots bright through it at x 15708-15714; chip 1
+  bright at x 15700 down to the line, so chip 2's dim patch is a blot; the rail's edges straight.
+- R28: all six rows at 5.5-5.8x in four shots and a classification of each centre line at 1 px in four shots: poly in
+  every gap (at the first port, x 10823-10837, one hump, blue 35-62, no inner dark line, ground beside it blue
+  79-91), cream and continuous under every metal; no line across the 62 px open stretch at (10590,11835) in either
+  metal shot; at (10840,13333) the row's two edge lines run through x 10795 at the same y.
+
+Findings: none. **A limit of the control it pointed out**: some drawn open diffusion reads only +28 or +29 in the
+metal shot (the piece x 9894-9941, y 17406-17467 of `trace/eof.txt`, for one), under `tools/regs_r19.py`'s 31; its own scan led by
+the stripped shot covers that case and lists nothing more. (`tools/r9m_sens.py`'s rule, which asks 30 and a sum of
+42, found every such piece: 80 of 80 in the west strip.)
+
+Not checked by the reviewer: about 65 of the 94 boxes of the west strip on a view; ground under a metal or within
+9 px of one; `tools/r28_sheets.py --control`; `bl1`'s transistor beyond the band.
+
+Round 9 (at e241d729): no findings.
 
 ## Not done
 
