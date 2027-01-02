@@ -188,8 +188,9 @@ D 2650,4670:2702,4698
 P 2540,4708:2608,4728                 # the step up of 6 px is a diagonal: the north edge steps at x 2593-2602 (line y 4704-4708 at x 2586-2592, y 4700-4702 at x 2594-2600, y 4698-4702 from x 2602), the south edge at x 2604-2614 (line y 4732-4734 to x 2600, y 4730 at x 2603-2609, y 4726 from x 2614), at all three places of this file (review round 14); drawn at x 2582-2590 until run 13 (R35(b))
 P 2594,4702:2670,4722                 # ends at x 2668-2671 (an end line, bare ground from x 2674 in both metal shots, here and at the copies: tools/tl1_rowend.py trace/tl1.txt:189; drawn to x 2680 until run 12, review round 12)
 # gate 2: from a pad with a contact (2555,4767) under the south end of the thin metal
-# x 2557-2573; its poly runs on east past the rail, under thin metal W (salmon there,
-# y 4745-4763) and further (seen to about x 2762: not drawn beyond x 2715)
+# x 2557-2573; its poly runs east under the rail and ends at x ~2670 in the gap east of it. (The first run wrote
+# "on under thin metal W and further, seen to about x 2762": that band is the third pull-down's gate, another poly,
+# with bare ground x 2672-2680 between the two in both metal shots at all three places: tools/tl1_r32.py rows, run 14, R39)
 P 2535,4750:2577,4790
 C 2555,4767
 P 2570,4752:2625,4774
@@ -490,7 +491,7 @@ C 2414,6195
 P 2428,6186:2817,6204                 # row east, south of the small cluster: straight under R1, thin W and R2 to the strip's edge, no pad (sc11.png, 2.9x, both stripped shots)
 # tl1_w5936: metal x 2500, y 5924-6252. Top pad (2500,5936): its poly row runs WEST along
 # y 5926-5944 under all the tracks to a corner at about (2096,5935), where it turns north
-# under the edge of MA1's metal (s2.png; drawn from x 2110, the vertical not followed).
+# under the edge of MA1's metal (s2.png; drawn from x 2110; the vertical is followed in run 5's part below).
 # Bottom pad (2500,6239): poly row east along y 6228-6246.
 M 2500,5924 y6252
 P 2482,5921:2520,5951
@@ -505,15 +506,16 @@ P 2514,6228:2817,6246                 # likewise (sc11.png)
 # tl4_w4068: a long wire down the west side, from the top of the strip to the small cluster.
 #   - metal: from a pad with a contact (2563,2550) west along y 2553 to a corner (2199,2556)
 #     and south at x 2199 to a contact (2197,3333) (follow.py: one piece, 836 + 362 px;
-#     ends on w1.png 3.1x, w2.png 2.4x). The top pad's poly goes on east under R1 (seen to
-#     x 2637; drawn to x 2640).
+#     ends on w1.png 3.1x, w2.png 2.4x). The top pad's poly goes on east under R1 and the wide
+#     metal to the pad (2826,2553), drawn below.
 #   - poly from the pad (2197,3333): the pad is a bulge on a vertical poly x 2170-2187 whose
 #     top end is a free stub at y 3282; it runs south to y 4550 (mosaic v1.png, 1.9x: alone in
 #     bare field between the tracks x 2153 and x 2199), east along y 4540-4556, south under
 #     the metal x 2326 (no pad, no ring: tla's notes, and a4.png, a5.png), west along
 #     y 4972-4988, south at x 2127-2143 to y 5810 (v1.png), east along y 5793-5810 into the
 #     small cluster (r1.png, 1.8x; drawn to x 2545). The five corners: r2.png (2.3x).
-#   The three long stretches seen only at 1.8-1.9x are drawn uncertain.
+#   (The three long stretches were first drawn uncertain from 1.8-1.9x views; they are read along their centre
+#   lines in both metal shots, tools/tl1_r32.py rows, run 14: open poly without a break, under no metal but x 2326's.)
 M 2572,2553 x2198 y3342
 P 2545,2535:2582,2566
 C 2563,2550
@@ -527,9 +529,9 @@ C 2197,3333
 N P 2178,3300 tl4_w4068
 P 2170,3355:2187,4535
 P 2170,4530:2187,4556
-P 2170,4540:2333,4556                 # the row's body lies between edge lines at y 4534-4538 and y 4556-4560 in both metal shots (orange y 4542-4554 at x 2222, 2270, 2300: tools/tl1_r32.py cut x); drawn y 4533-4550 until run 14 (R32(a))
-P 2317,4540:2333,4988
-P 2127,4972:2333,4988
+P 2170,4540:2338,4556                 # the row's body lies between edge lines at y 4534-4538 and y 4556-4560 in both metal shots (orange y 4542-4554 at x 2222, 2270, 2300: tools/tl1_r32.py cut x); drawn y 4533-4550 until run 14 (R32(a))
+P 2325,4540:2338,4988                 # under the metal x 2322-2332, half beside it: salmon x 2326-2336 in the clean shot (pink field x 2316-2324) at y 4580, 4650, 4750, 4850, 4950, from y 4541 to y 4986 without a break down x 2331; drawn x 2317-2333 until run 14 (R32(a))
+P 2127,4972:2338,4988
 P 2127,4972:2143,5000
 P 2127,4995:2143,5795                 # the column's body lies between edge lines at x 2122-2125 and x 2143-2149, in the gap between the metals x 2110-2119 and x 2152-2161 (orange x 2128-2140 in both metal shots, salmon x 2131-2143 in the clean shot, at y 5100, 5400, 5700: tools/tl1_r32.py cut y); drawn x 2134-2150 until run 14 (R32(a))
 P 2127,5790:2143,5810
