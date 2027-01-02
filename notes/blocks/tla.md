@@ -4016,6 +4016,90 @@ question beyond the limit already recorded (a break inside a box's own outline r
 No port added or moved (`ports.d/tla.txt` unchanged). No new ambiguity. Recorded, not decidable: the 13 rows of
 piece C's last item.
 
+## Run 18 (2027-01-02 13:23 +0000): Re-read item R24 for this file (run 11's Ambiguities 1 and 3)
+
+Tom Seddon's session, on Claude Fable 5.2. R24: features in a gap between two metals dismissed as an artefact of
+chip 1's clean shot (trap 2) without chip 2's stripped shot. Two places of run 11, each read again at the place in
+both chip-2 shots and with controls of the same kind. **No connection changed and no shape moved**: both stand as
+run 11 read them. New tool: `tools/tla_r24.py` (`rows`, `field`: a row where it crosses the gap between two metals,
+as numbers in four shots, and the same cut where no row crosses; `halo`: down a thin metal's centre line). Views in
+`cache/scratch/tla/`: `r24_s1.png`, `r24_c1.png`, `r24_h1.png` (4x, four shots).
+
+### Piece `gap`: the four rows across the gap between bus lines A and B (run 11's Ambiguity 1; as drawn)
+
+Bus line A is x 3097-3119 and B x 3141-3163; both are there on y 3069-3122, 3179-3597, 4111-4552 and 4806-5204, and
+the gap between them is 22 px. Run 11 named four rows with the clean shot's dark bar in it: y 3320-3340
+(`rcs_bd3330`), y 3452-3470 (`rcs_bc3460`), y 4929-4947 (`rcs_in1`) and y 5147-5167 (`rcs_e3`).
+`tools/tla_r24.py rows 3119 3141 3330 3461 4938 5157` for these, `... 3074 3247 3289 3547 3590 4159 4246 4982` for
+the other eight rows that cross the gap, `tools/tla_r24.py field 3119 3141 3204 3310 3420 4905 5110` for the gap
+over field, and `field 3119 3141 4540 3114` on the lines of two rows that stop west of the gap (the plate's line,
+and the row that ends on A1's pad).
+
+| | clean shot on the centre line in the gap: lowest R; lowest R minus G | chip 2 metal shot, inside (x 3125-3135): R / B | its two edge lines from x 3109 to x 3151 | chip 1 metal shot: R / G | chip 2 stripped shot: centre R; the row's lines in the gap |
+|---|---|---|---|---|---|
+| y 3330 | 98; -2 | 119-169 / 47-60 | y 3320-3322 and y 3343-3344 | 91-148 / 49-80 | 110; y 3320-3322 (35-49), south below |
+| y 3461 | 82; -8 | 121-171 / 43-60 | y 3450-3452 and y 3474 | 120-151 / 53-88 | 137; y 3450-3453 and y 3473-3474 (24-57) |
+| y 4938 | 88; 2 | 102-171 / 33-60 | y 4925-4928 and y 4949 | 91-157 / 67-85 | 124; y 4925-4926 and y 4947-4949 (26-49) |
+| y 5157 | 98; 4 | 121-167 / 49-60 | y 5142-5144 and y 5165-5166 | 98-151 / 75-90 | 107; y 5143-5144 and y 5165 (27-40) |
+| through rows y 3247, 3289, 3547, 4246 (controls) | 73, 94, 96, 68; -18 to 0 | 117-175 / 39-71 | one y each, within 2 px | 110-181 / 50-97 | 131, 124, 76, 142; both lines right across (22-51) |
+| rows onto B's pad, y 3074, 3590, 4159, 4982 (controls) | 199-229, salmon right through | 84-174 / 16-61, dark at the pad's ring (x 3135) | the south or north line steps 5-8 px out at x 3135-3151: the pad | 93-172 / 42-95 | a line at the pad's ring, x 3131-3133 (67-85) |
+| the gap over field, five places | 62-105; -50 to -16 | 101-173 / 64-91 (78-91 from x 3127) | none | 98-169 / 95-136 | 121-165; no line across |
+| no row in the gap, on a row's line (y 4540, y 3114) | 66-101 | ground at the centre, B 62-77 | - | G 81-116 | - |
+
+- **The clean shot's bar is not a mark of these four rows.** It is on every row that crosses the gap between two
+  plain metal edges, the four controls as dark as the four (and the field between the rows is darker still, olive:
+  the gap's own strip). It is absent only where the row ends on B's pad, whose metal closes the gap. Run 11's class
+  strings caught the four at its 3 px grid; the other four have it too.
+- **Chip 2's metal shot has each of the four rows through the gap**: orange on the centre line over the whole
+  inside (blue 33-60, and 45-60 from x 3127 on, where the gap over field has 78-91; the controls 39-71), no line across it, and the row's two edge lines at one y
+  (within 2 px) from under A, across the inside, to under B. A box would be taller than the row there and a break
+  would have no lines: at the four rows that end on B's pad the same command shows the pad as a step of 5-8 px in
+  one line and a dark ring across the centre line, and on the lines of the two rows that stop west of the gap it
+  shows ground. Chip 1's metal shot agrees (green 49-90 on the rows, 95-136 over field).
+- **Chip 2's stripped shot, which run 11 had not read there**: the two metals' margin lines stand in the gap at
+  x 3123-3127 and x 3137-3141 over the rows and over field alike (red 32-73 and 55-84 on the eight through rows,
+  54-68 and 40-63 over field: trap 4), so a row in the gap is a cell about 10 px wide between them. Its red minus green decides
+  nothing there (7-49 on the rows, 0-48 over field: the ghost of trap 40). What it does show is the row's own two
+  edge lines crossing the gap at the y they have under the metals (red 24-57 in the gap), at the four as at the
+  controls, where the gap over field has no line across (`tools/tla_mat.py acid r 3114 3148 2 3308 3352 2`: 127-160
+  at x 3128-3132 on y 3308-3314). No outline across a row, and no feature taller than the row.
+- **One thing of chip 2's stripped shot alone, at y 3330**: the row's bright part in the gap is 6 px tall (y 3326-3330, red
+  92-127) where the other three rows' and the through row y 3247's is 10-12 px, and the 8 px south of it (x 3128-3136,
+  y 3332-3340) are dark, red 44-76, so that the tool finds the "south line" at y 3334 at x 3129-3131
+  (`tools/tla_mat.py acid r 3114 3148 2 Y-16 Y+16 2` at each row). Both metal shots have poly on those pixels (chip 2 red
+  129-157 with blue 39-50 and the south edge line unbroken at y 3342-3344 across the gap; chip 1 red 100-167,
+  `tools/tla_mat.py metal b`, `metal1 r` over x 3120-3142, y 3318-3346), and the clean shot has the same bar there
+  as on the controls. Read as residue on chip 2's stripped die (Ambiguity 1 below).
+
+**So**: the four rows run through the gap, as drawn; the bar is the gap's own in the clean shot, and neither
+chip-2 shot has anything there but the row.
+
+### Piece `halo`: the halo under the thin metal x 2283 at y 2775-2815 (run 11's Ambiguity 3; as drawn)
+
+The metal is `rcs_u3288`'s (`M 2576,2727 x2283 y3126 w=12`), north of this file's region. `tools/tla_r24.py halo
+2283 2756 2832 --step 4` down its centre line, `halo 2283 2836 2990 --step 8` on the same metal further south, over
+field, and `halo 2283 3090 3132 --step 3` across its contact (2283,3112).
+
+| | clean shot | chip 2 stripped shot | chip 2 metal shot: R, width | chip 1 metal shot: R, width |
+|---|---|---|---|---|
+| the halo, y 2776-2812 | green, 138-168/160-177/72-88 (pink 188-202/106-134 at y 2756-2768 and y 2824-2832) | 151-165/116-135/71-107, red over green by 25-43 | 172-215, 7-11 px | 167-210, 9-11 px |
+| the same metal over field, y 2844-2964 | pink, 187-198/115-125 | 131-171/93-139, red over green by 11-50 | 175-226, 9-12 px | 179-214, 9-11 px |
+| its contact (2283,3112) | a hole, 113-169/135-172 on y 3111-3126 | pale and neutral, 169-186/176-184 on y 3111-3120 (red minus green -10 to 5) | a ring (61-118 on y 3096-3108), a centre, 12-15 px wide at the pad | the same ring (60-88) |
+
+The halo is in chip 1's clean shot and in no other: chip 2's stripped shot has the metal's ghost there as over field
+(no pale patch), and both metal shots have the metal at its own width with no ring and no dark line across it (no
+edge of anything underneath, which a contact would need to land on; `r24_h1.png`). At its real contact the same
+command shows ring, widening and hole in every shot. An artefact of chip 1's stripping, as run 11 read it.
+
+### Ports and ambiguities of run 18
+
+No port added or moved (`ports.d/tla.txt` unchanged).
+
+1. **The dark south half of `rcs_bd3330`'s row in the gap, in chip 2's stripped shot only** (x 3128-3136,
+   y 3332-3340): read as residue, on both metal shots. It is the one place of the four where a chip-2 shot has
+   something the controls lack. If the row were narrowed or cut there, both metal shots would show an edge line
+   inside the row; they show its south line at y 3342-3344 and poly north of it.
+
 ### Not done
 
 - Nothing of the file's own is undrawn. R16 (runs 15, 16), R20 (run 17: all 121 contacts are contacts, no thin metal
