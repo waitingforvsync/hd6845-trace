@@ -1,6 +1,6 @@
 # cdp2: ports. Format: NAME  LAYER  X,Y  DIR  note   (ports.d/README.md; tools/ports.py)
 tc2_sr_q     M  7913-7931,6400    in   onto tc2's metal of tc2_sr_q (M 7922,6100 y6400): the gate row of piece ga
-db_b6        M  8107-8121,7000    ?    db_b6's thin metal runs on north (it passes over piece ga without contact)
+db_b6        M  8111-8125,7000    ?    db_b6's thin metal runs on north (it passes over piece ga without contact; on its body since run 11)
 rst_cnt      M  7290,6840-6856    ?    the metal west of the pad (7335,6845) (follower: to (6142,6847)): rst_cnt (busl run 19: the row y 6845 is two nets; port renamed by the coordinator, 2026-11-24)
 rst_b   P  7858-7898,8321    ?    the through line's south end, the pad (7878,8315) (its hole at (7879,8321): run 8): an input of cdp3's gate cluster beside its row A
 tc1_ns3      M  7652-7670,6400    out  onto tc2's metal of tc1_ns3 (M 7661,6185 y6400): the inverter's output (alias tc1_ns3)

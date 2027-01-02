@@ -655,7 +655,10 @@ P 8100,7080:8134,7104                 #   and its end in the box
 B 8100,7076:8136,7102
 # the thin metals that pass over the gate (a third, x 8154-8170, crosses the load's strip and tail: it is
 # trace/cdp3.txt's M 8161,6716 y7405, which has no contact here)
-M 8114,7000 y7395 w=14                 # db_b6's metal: on south to where row C's piece starts; on north (port)
+M 8118,7000 y7395 w=14                 # db_b6's metal: on south to where row C's piece starts; on north (port).
+#   Run 11 (R28): its body is x 8111-8125 in both metal shots at six heights (drawn on x 8114 until then, rde run 2's
+#   remark). Over the east end of the gate row (y 7028-7050) it is dim for 45 px in both chips and has no contact: the
+#   row's interior under it is solid cream in both of chip 1's stripped shots, the metal keeps its width (notes, Run 11)
 # a through line: from a pad (7987,6845) to a pad (7878,8315) in cdp3's ground. Over the node's box it is
 # dark for 19 px (y 7087-7105): drawn ?M there until run 7 (tracing guide, trap 27). Firm since: its two edge lines
 # (x 7978, 8000) run across the stretch in both metal shots (both on 26 and 24 of 33 rows, no row with neither),
@@ -697,8 +700,9 @@ C 7879,8321
 # a tab up into a buried contact, a poly east and north that turns west as row 2 of the gate above.
 # (Review round 3: the node reaches the tab by an arm y 7252-7268, not by a strip below it.)
 M 8400,7040 y7440 w=50                 # the VSS rail x 8375-8425, down onto row C's
-D 8365,7255:8446,7365                 # the column (edges x 8365 and 8446: review round 3)
-D 8385,7360:8437,7400                 # box
+D 8365,7255:8446,7372                 # the column (edges x 8365 and 8446: review round 3); its foot's edge line is at
+                                      #   y 7375-7378 west of the box (drawn to y 7365 until run 11, R33)
+D 8392,7360:8437,7400                 # box (west edge line x 8390-8394 on row 7388; drawn from x 8385 until run 11)
 C 8405,7380
 P 8350,7290:8684,7311                 # row 1: east under the wide metal x 8595-8645 to a pad (8682,7300), on which the
 P 8664,7284:8700,7318                 #   metal of the comparator chain's output (M 8685,7006 y7300) ends
@@ -738,7 +742,8 @@ M 8532,7155 y7395 w=14                 # x 8525-8540: over both rows, no pad
 # Differences from gl: its output does not leave by the buried contact east of the column (that box has
 # only a poly cap) but by the load plate's poly, which runs north to a pad (8290,6997) of a thin metal
 # from the north; and its row 1 comes down a poly column x 8520-8545 from a pad (8530,6955).
-D 8365,7078:8446,7190                 # the column
+D 8365,7078:8446,7198                 # the column (its foot's edge line is at y 7201-7204 west of the box; drawn to
+                                      #   y 7190 until run 11, R33)
 D 8392,7185:8440,7226                 # box
 C 8413,7208
 P 8350,7117:8545,7139                 # row 1: east to the poly column

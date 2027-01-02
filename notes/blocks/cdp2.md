@@ -23,8 +23,8 @@ the most significant of the five compared bits, s7 the least.**
 
 ## Status
 
-State at the end of run 10, 2027-01-02 (159 transistors, 123 nets in `trace/cdp2.txt`; extracts clean; **no `?` item is
-left in the file**).
+State at the end of run 11, 2027-01-02 (159 transistors, 123 nets in `trace/cdp2.txt`; extracts clean; **no `?` item is
+left in the file, and no item of the Re-read list that names it is open for it**).
 
 - **Traced, nothing open in them**: row A (R11, five latch bits s3..s7), row C (R10, seven latch bits s1..s7),
   channel 1 (x 8480-10850), the chain output's line of channel 2, the supply rails.
@@ -84,6 +84,12 @@ left in the file**).
   the VSS lands of the latch rows: a smaller land with a square hole at a row's west end (cells `cdp2_lat_vss`,
   `cdp2_lat_vssw`), a land 21 px shorter with a round hole east of s7. The five free ends left outside the cells are
   free (the pass gate's row in `s0l` ends 7 px short of the foot that was drawn: taken out). No connection changed.
+- **Re-read items R28 and R33** (run 11, 2027-01-02; "Run 11"): the eight places where a wire of this file crosses
+  into another block are each one wire for 100 px on both sides of the port (`db_b6`'s thin metal is dim for 45 px
+  over the east end of piece `ga`'s gate row, 25 px south of its port, and has no contact there); the three gate columns
+  read under rails with `tools/railprof.py` (`ga`, `gu`, `gl`) are as drawn, run for run, and what that tool called
+  diffusion north and south of them is field. Four outlines moved (`db_b6`'s metal onto its body, the feet of the two
+  columns, one box edge). No connection changed.
 - What it does (believed; the equations are the extraction's, the reading of `cdp2_w7128` is not traced):
   `cdp2_w7272` is high while RA >= R10; `cdp2_w7128`, the line of the comparator of R11 in `cdp1`'s rows D
   and E, is high while RA <= R11; `cdp2_w7092` = their NAND is latched by `ral_stb` (the RA latches' strobe), and
@@ -398,7 +404,8 @@ How the nets are made (coordinates of the master):
 Under the VSS rail (x 8030-8076 here; it widens onto row C's rail at y 7430-7470) lies a diffusion
 x 7975-8105 with a source box and rail contact (8043,7008) (ring and bright centre in both metal shots,
 `textmap.py 8020 6990 8066 7030 3`), a gate row y 7028-7050 across all of it (`railprof.py 8015 8065 6980
-7120`: diffusion, gate, diffusion, field), and the node below (y 7050-7078).
+7120`: diffusion, gate, diffusion, field), and the node below (y 7050-7078). (2027-01-02, run 11, R33: read again
+by profiles, as drawn; the tool's "diffusion" north of the box and south of the node is field: "Run 11".)
 
 - **The gate row** runs west to a pad (7922,7040), on which the metal x 7913-7931 from the north ends: it is
   `tc2`'s metal of `tc2_sr_q` (drawn there to y 6400), one metal down to this pad (`tl5_tracks.py v 7922
@@ -422,7 +429,7 @@ x 7975-8105 with a source box and rail contact (8043,7008) (ring and bright cent
   7200`; `row 7084 7968 8008 3` against `row 7130`), and the clean shot's centre is tan, not the green
   hole of a contact (`px.py pt 8116,7088,2 7988,7086,2 7662,7084,2 acid1b`: 184/165/104 and 136/148/109
   against 168/186/110 on the real pad of the same row); the boxes are 20 px, the pads of these wires
-  35 px. One is `db_b6`'s metal x 8107-8121 (continuous to row C's piece at y 7395, and on north). The
+  35 px. One is `db_b6`'s metal x 8111-8125 (2027-01-02, run 11: its body; this said x 8107-8121) (continuous to row C's piece at y 7395, and on north). The
   other, x 7978-8000, is a through line, `rst_b`: north it ends on a pad (7987,6845) whose poly row
   comes from the west on y 6802 and steps down to y 6845 at x 7855-7868 (`trace/busl.txt`, piece `yd`);
   south it runs by two jogs (x 7950 from y 7390 to 8214) to the pad (7878,8315) in `cdp3`'s ground, an
@@ -438,6 +445,8 @@ tc1_ns3 = NOT tc2_sr_q            pull-down W 130; load 74/36       (marked: bot
 
 ### The logic left of rows B: piece `gl` (2026-11-20; traced)
 
+(2027-01-02, run 11, R33: this column and `gu`'s read again by profiles, run for run as drawn; the feet of the two
+columns and this box's west edge drawn onto their lines: "Run 11".)
 Under the VSS rail x 8375-8425 (`railprof.py 8380 8420 7040 7420`): a top node y 7259-7292, a gate
 y 7293-7316, a node with no contact, a gate y 7336-7360, and a diffusion y 7361-7419 with the rail
 contact (8405,7380) (ring and centre in both chips, `textmap.py 8384 7362 8424 7400 3`). The column is
@@ -1444,6 +1453,77 @@ on the width of the dark band, which trap 46 says decides nothing. Read again in
 - *The west end of the line* `D 8799,5168:9040,5184` *of piece* `hl`: a rounded end, its line at x 8793-8797 on row
   5176, pink field under the thin metals west of x 8780 (`r66_hlW.png`). Its east end is a port to `cdp1`.
 
+### Run 11 (2027-01-02): re-read items R28 and R33
+
+Re-reading only: two pieces. **No connection changed**; four outlines are drawn onto their lines (`tools/t.sh cdp2
+sameconn.py ee8ccf4a` and `.venv/bin/python tools/sameconn.py ee8ccf4a`: `connections identical`; 159 transistors,
+123 nets). One tool is new, `tools/cdp2_r33.py` (profiles down or across a rail: the clean shot's colour with a class
+letter, and the red of both metal shots, one line per sample).
+
+**Piece `r28` (R28): the eight places where a wire of this file crosses into another block**
+(`.venv/bin/python tools/r28_sheets.py --prefix cdp2 --out cache/scratch/cdp2/r28`, after `--control`; sheets
+`cache/scratch/cdp2/r28/cdp2-1.png`, `control-1.png`). Each is one wire for 100 px on both sides of the port, or to
+the pad that ends it inside that distance:
+
+| # | Net, layer, port | What was read | Result |
+|---|---|---|---|
+| 1 | `tc1_ns3`, metal, (7661,6400) | `tl5_tracks.py v 7661 6290 6510`: bars of 8-11 px at the 22 px pitch of channel 2's rows, nothing longer | one metal |
+| 2 | `tc2_sr_q`, metal, (7922,6400) | `tl5_tracks.py v 7922 6290 6510`: bars of 8-14 px | one metal |
+| 3 | `db_b6`, metal, (8114,7000) | `tl5_tracks.py v 8118 6890 7110` (on the body's centre): bars north of the port; south of it 45 px without metal in both chips, y 7023-7067: looked at closer, below | one metal, no contact |
+| 4 | `tc2_r5589`, poly, (8275,5261) | view `r11_p4.png` (5x, both chip-2 shots and the clean shot): the pad (8248,5262), its row east with both edge lines and no line across to x 8380 | one poly |
+| 5 | `ral_stb`, poly, (8250,5370) | view `r11_p5.png`; `px.py row 5370 8254 8346 3 metal,metal1,acid,acid1b` through the two dark rings the clean shot has on the row at x 8268 and x 8320: open poly in both metal shots there (chip 2 155-166/91-123/52-58, chip 1 124-166/56-97/29-53, blue under 62), so the rings are the clean shot's gap marks (trap 2) | one poly from the pad (8204,5371) to the pass transistor |
+| 6 | `tc2_r5718`, poly, (8250,5718) | view `r11_p6.png` (4.5x): the row y 5705-5730 from x 8160 east, its turn north at x 8263-8282 and east again on y 5665-5685, one outline round both corners | one poly |
+| 7 | `tc2_sr_s`, poly, (8270,6952) | `px.py row 6952 8236 8316 2 metal,metal1,acid,acid1b`: in the gap x 8260-8278 between two metals open poly in both metal shots (142-159/62-116/26-55 and 105-146/50-90/27-52); the clean shot's dark ring there is the gap's | one poly to the pad (8332,6954) |
+| 8 | `rst_b`, poly, (7878,8321) | view `r11_p8.png` (5x): the pad with ring and centre, its row west under `cdp3`'s thin metal to the corner at x 7790 (`eof`'s piece `p8315`), field east of the pad | one poly |
+
+*Place 3, closer: `db_b6`'s metal over the east end of piece `ga`'s gate row.* The row `P 7922,7028:8118,7050`
+(`tc2_sr_q`) ends under the metal: its rounded end's outline is a heavy arc at x 8120-8130 in the clean shot, and the
+diffusion's east edge line crosses it at x 8100-8108 (views `r11_dbb6.png`, 5x in four shots, `r11_dbb6z.png`, 9x;
+`textmap.py 8096 7014 8140 7066 2 --acid`). Between the two lines the row's interior, x 8110-8118, y 7030-7048, is
+solid cream in both of chip 1's stripped shots (`px.py row 7040 8094 8138 2 metal,metal1,acid,acid1,acid1b`: clean
+213-229/150-175/90-124, fringed 187-207/136-163/43-88, red over green by 44-63 on it), with no green and no hole.
+The control, the contact of the same row's west pad (7922,7040), has its ring of green in the clean shot, a bright
+centre (red 208-230) in a dark ring 40 px across in chip 2 and a 35 px pad (`textmap.py 7900 7014 7944 7066 2
+--acid`). Here the metal keeps its width (the clean shot's protected ground ends at x 8134 on row 7040 as on row 6952,
+an ordinary crossing 88 px north), its west edge line runs straight on, and its body is bright only over the interior
+(x 8112-8116, red 176-184 in chip 2) and dim over the end's outline: trap 26's picture of a metal over the end of a
+poly. **No contact; the 45 px are the row's end and the neck's edge under the metal.** Chip 2's stripped shot is not
+used here: its line along the metal's east margin (x 8120-8126 over field north and south of the row) lies at
+x 8116-8122 on the row and leaves 8 px of interior between two dark lines.
+
+With it one outline: **`db_b6`'s metal is drawn on its body**, `M 8118,7000 y7395 w=14` (was on x 8114; the body is
+x 8111-8125 in both metal shots on rows 7010, 7140, 7200, 7240, 7330 and 7380; `rde` run 2 had said so). The port's
+extent in `ports.d/cdp2.txt` moves with it, x 8111-8125.
+
+**Piece `r33` (R33): the two readings under a rail that these notes took from `tools/railprof.py`** (piece `ga`'s
+column under the VSS rail x 8030-8076; pieces `gu` and `gl` under the VSS rail x 8375-8425). Read again by profiles
+down each rail at its centre and 13-15 px inside each edge, and across it on the rows named (the clean shot's colour;
+an edge underneath is a dark line across the rail in both metal shots). Colours under these two rails: field
+grey-khaki at the centre (135-149/135-163/85-116) and pink towards the edges (168-195/109-138/112-131), on rows
+6971-6977, 7085-7145, 7036-7072, 7237-7246 and 7411-7444; diffusion tan from edge to edge (185-205/156-192/119-143);
+a gate's band 229-248/135-188/110-135.
+
+- *`ga`* (`cdp2_r33.py col 8040,8053,8066 6956 7146 3`; `row 6974,7022,7064,7110 8016 8090 3`): the source box's north
+  line at y 6980-6983 (drawn from 6985), the contact's pit and ring y 6995-7016, the gate's two lines at y 7028-7031 and
+  7049-7055 (drawn 7028-7050), the node to its south line at y 7076-7080 (drawn to 7078), field below. All as drawn.
+  **`railprof.py` calls y 6971-6980 and y 7085-7139 "diffusion"; both are field** (the same colours as each other, no
+  line across in 60 px; trap 18), and nothing is drawn there.
+- *`gu` and `gl`* (`cdp2_r33.py col 8385,8400,8415 7036 7444 3`): field to the top node's north line at y 7075-7078
+  (`railprof.py`: "7040-7118 diffusion"); `gu`'s rows at y 7114-7138 and 7159-7183 with one tan node between them from
+  edge to edge (y 7144-7156); its box to the south line at y 7228-7234; field y 7237-7246 between the two units, with a
+  line on each side (no strip joins `gu`'s VSS box to `gl`'s output node); `gl`'s top node from its line at y 7249-7252,
+  rows at y 7288-7312 and 7333-7357, one node between them (y 7318-7330), the box to its south line at y 7402-7408, field
+  from y 7411 (`railprof.py`: "7361-7432 diffusion"). Every run is where it is drawn, to within the edge lines.
+- **Two outlines moved**: west of each box the column's foot ends on a line at y 7201-7204 (`gu`) and y 7375-7378
+  (`gl`), 8-10 px below where it was drawn (`cdp2_r33.py row 7192,7196,7200 8356 8458 3`, `row 7366,7370,7374 ...`:
+  tan from x 8371 on the first two rows, the line on the third): `D 8365,7078:8446,7198` (was to 7190) and
+  `D 8365,7255:8446,7372` (was to 7365). And `gl`'s box begins at its west line, x 8390-8394 on row 7388
+  (`cdp2_r33.py row 7214,7388 8374 8450 2`; `gu`'s box has the same line on row 7214 and was drawn so):
+  `D 8392,7360:8437,7400` (was from x 8385). Overlay `r11_cols.png`. No gate is touched (the W/L of the four
+  pull-downs are as before).
+- A dark patch of the clean shot at (8384-8398, 7042-7048), under the rail north of `gu`, is in no other shot (chip
+  1's fringed shot 141-158/88-128/83-102 there, both metal shots bright): a blot.
+
 ## Ports
 
 | Name | Layer | Where it crosses | Direction | What |
@@ -1556,11 +1636,12 @@ Run of 2026-11-20:
 Nothing is undrawn in x 7600-10850, y 5700-8040 (`tools/undrawn.py`, 2026-12-17); `cdp1`'s rows D and E are drawn by
 `trace/cdp1.txt`. No `?` item is left in `trace/cdp2.txt` (run 7). What is left is re-reading.
 
-- **Next**: R28 and R33, which name the file too. `tools/brief.py cdp2` prints each item's row. Nothing else of the
-  Re-read list that names this file is open.
+- **Next**: nothing. No item of the Re-read list that names this file is open for it (R28's and R33's rows go on
+  naming other blocks). The package is finished but for the lines below, none of which is a task with a method.
 - **Done for this file**: R6 (run 3), R22 (runs 4 and 5), R11 and R101 (run 6; R11 with `eof`'s two contacts in this
   region), R12, R90 and R96 (run 7), R54 and R55 (run 8), R68, R73, R74 and the cells of R66 and R71 (run 9), R81, R103
-  and the free ends outside the cells of R66 and R71 (run 10).
+  and the free ends outside the cells of R66 and R71 (run 10), R28 (the eight places listed under this file by
+  `tools/r28_sheets.py --count`) and R33 (run 11).
 - Not read for R103: the end copies of `cdp2_cmp` in rows D and E (`trace/cdp1.txt` places them; `cdp1`'s).
 - Sizes R22 did not read: the comparator's and the left logic's loads; the hold devices; the north edge of the land under
   the two pull-downs of net y in `cdp2_cmp` (drawn y 7322-7324, the lines across the two gates stand at y 7329-7331: 41 and
@@ -2197,4 +2278,4 @@ comparator's chain output is, west of the knot, the line at y 6844, which goes t
 ## Corrections (coordinator, from the handoffs of 2026-12-24, third pass)
 
 - Geometry, not changed (`rde` run 2): piece `ga`, `M 8114,7000 y7395 w=14` (`db_b6`), lies 3-4 px west of the metal's body, x 8111-8125 in both metal shots
-  (`tools/rde_r17.py 8118 7000 7398`). It overlaps `rde`'s line, so nothing depends on it.
+  (`tools/rde_r17.py 8118 7000 7398`). It overlaps `rde`'s line, so nothing depends on it. (2027-01-02, run 11: drawn on x 8118.)
