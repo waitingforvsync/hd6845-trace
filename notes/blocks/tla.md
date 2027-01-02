@@ -10,26 +10,20 @@ step signal is `rc_stepreq_n`. Bus line letters (A-G) and unit names are places,
 
 ## Status
 
-As of run 17 (2026-12-30). `trace/tla.txt` holds the row counter step logic's first cluster (x 2440-3130, y 2940-5640:
+As of run 18 (2027-01-02). `trace/tla.txt` holds the row counter step logic's first cluster (x 2440-3130, y 2940-5640:
 the rail gates and loads on R1, R2 and R3, the pull-down column east of R3, the selector on `r3_hi_zero`), three units
 in the middle cluster's east column (x 3815-4125, y 3300-4170), `clk_tl`'s driver at (2530-2845, 7840-8000), the bus
 pieces and thin metals W and E, and the wires that leave them: 56 transistors on its own diffusion, extracted with no error. Nothing of the
 file's own is undrawn (run 14); its only uncertain items are thin E's ten `?M` stretches (AMB-032), which the photos
 do not decide.
 
-**Re-read item R16** (every gate in the open re-read in the chip-2 shots) is done for this file: run 15 re-read the
-column between R2 and R3 and east of R3 (34 transistors; sixteen outlines corrected), run 16 the west column beside
-R1, the middle cluster's units and `clk_tl`'s driver (22 transistors; two loads wider than drawn, `sl_l3`'s 64/33 and
-the driver's 37/38, and two plates longer; from its review the driver's VSS box, its load's tie box and four gate
-rows' ends). Every connection is as drawn in both ("Run 15", "Run 16"; "Review", rounds 18-21).
-
-**Re-read item R20** (its kind 2: contacts on a metal over or beside a box accepted without the hole) is done for
-this file (run 17): all 121 contacts are contacts (the 85 on poly each a widened pad with a ring, a bright centre
-and a hole or pits, seen on tiles in four shots against the file's ten pass-over boxes); no thin metal ends free;
-`rcs_e4`'s long wire moved 6 px east onto its body (x 6775). **Re-read item R105** is done (run 17): at two of thin
-W's four stretches the east margin line of chip 1's fringed shot is absent on three uncovered copies of the build and
-so is the metal's own; for the other two no uncovered copy exists. No connection changed ("Run 17"; "Review",
-round 22).
+Re-read items done for this file, none of which changed a connection: R16 (runs 15, 16: every gate in the open, in
+the chip-2 shots; sizes corrected), R20 (run 17: all 121 contacts are contacts, no thin metal ends free), R105 (run
+17), **R24** (run 18: the dark bar in the gap between bus lines A and B is the gap's own, on every row that crosses
+it, and both chip-2 shots have the four rows through; the halo under the thin metal x 2283 is in chip 1's clean
+shot alone) and **R61** (run 18: the fourteen load ties of runs 6-9 each pass the flank test, or the free-end
+control where the tail is as narrow as the box; `rcs_in2`'s in the clean shot only). Records: "Run 15" to "Run 18";
+"Review", rounds 18-23.
 
 ## Earlier runs' status lines (runs 1-14: history, each superseded by its run's section and by Status above)
 
@@ -4016,14 +4010,17 @@ question beyond the limit already recorded (a break inside a box's own outline r
 No port added or moved (`ports.d/tla.txt` unchanged). No new ambiguity. Recorded, not decidable: the 13 rows of
 piece C's last item.
 
-## Run 18 (2027-01-02 13:23 +0000): Re-read item R24 for this file (run 11's Ambiguities 1 and 3)
+## Run 18 (2027-01-02 13:23 +0000): Re-read items R24 (run 11's Ambiguities 1 and 3) and R61 (the load ties) for this file
 
-Tom Seddon's session, on Claude Fable 5.2. R24: features in a gap between two metals dismissed as an artefact of
-chip 1's clean shot (trap 2) without chip 2's stripped shot. Two places of run 11, each read again at the place in
-both chip-2 shots and with controls of the same kind. **No connection changed and no shape moved**: both stand as
-run 11 read them. New tool: `tools/tla_r24.py` (`rows`, `field`: a row where it crosses the gap between two metals,
-as numbers in four shots, and the same cut where no row crosses; `halo`: down a thin metal's centre line). Views in
-`cache/scratch/tla/`: `r24_s1.png`, `r24_c1.png`, `r24_h1.png` (4x, four shots).
+Tom Seddon's session, on Claude Fable 5.2. Three pieces, read as numbers. R24: features in a gap between two
+metals dismissed as an artefact of chip 1's clean shot (trap 2) without chip 2's stripped shot: two places of run
+11, each read again at the place in both chip-2 shots and with controls of the same kind (pieces `gap`, `halo`).
+R61: the load ties that runs 6-9 drew firm on a saddle or a weak line, each by the flank test (piece `ties`).
+**No connection changed and no shape moved**: everything stands as drawn. New tools: `tools/tla_r24.py` (`rows`,
+`field`: a row where it crosses the gap between two metals, as numbers in four shots, and the same cut where no row
+crosses; `halo`: down a thin metal's centre line) and `tools/tla_r61.py` (the cuts of each tie). Views in
+`cache/scratch/tla/`: `r24_s1.png`, `r24_c1.png`, `r24_h1.png` (4x, four shots; at that zoom a tie box is a blur,
+`r61_n4.png`, so the ties are read from the numbers).
 
 ### Piece `gap`: the four rows across the gap between bus lines A and B (run 11's Ambiguity 1; as drawn)
 
@@ -4091,6 +4088,90 @@ The halo is in chip 1's clean shot and in no other: chip 2's stripped shot has t
 edge of anything underneath, which a contact would need to land on; `r24_h1.png`). At its real contact the same
 command shows ring, widening and hole in every shot. An artefact of chip 1's stripping, as run 11 read it.
 
+### Piece `ties`: the fourteen load ties of runs 6-9 by the flank test (R61; as drawn)
+
+R61 asks for one check of each tie that was drawn firm on a saddle or a weak line: the entering diffusion's own
+edge line on the flanks of the box against the same rows or columns where it enters, or, for a tail as narrow as
+the box, the tail's free end on the same columns. `tools/tla_r61.py` holds the cuts of each tie and prints them in
+four shots (`tools/tla_r61.py NAME ...`; `cut y|x ...` for a cut of one's own; `--ch rg` for red minus green). Red
+of the clean shot / chip 2's stripped shot unless said; a heavy line is an outline (25-90), a saddle 110-165.
+(Run 10's two boxes are `tl1_ub`'s, read by `tl1` run 14.)
+
+**The six standard ties** (`c1`, `u3288`, `cond`, `cond_n`, `in3` under thin E, and `in2` under thin W): the tail is
+as narrow as the box, so there are no flanks. The cut runs down the tail's centre (x 2917-2923; `in2`: x 2694-2700)
+from its plain part through the box to the tail's free end below the box.
+
+| tie (box) | clean shot: the two lines across the tail at the box's top | its free end, same columns | chip 2's stripped shot: the two lines | its free end |
+|---|---|---|---|---|
+| `rcs_c1` (y 3155-3182) | 158-164, 128 | 44-45 | 96-101, 95 | 53 |
+| `rcs_u3288` (y 3328-3355) | 144, 122 | 46 | 87, 92 | 52 |
+| `rcs_cond` (y 4629-4655) | 155-161, 135 | 47 | 82, 88 | 50 |
+| `rcs_cond_n` (y 4804-4830) | 156, 137 | 53 | 89, 89 | 45 |
+| `rcs_in3` (y 5237-5264) | 159, 127 | 40 | 93, 85 | 51 |
+| `rcs_in2` (y 5237-5266, under W) | 152, 132 | 50 | 46, 54 | 47 |
+
+In the clean shot every one has the tail at 190-205 down to the box, two saddles (the box's rim and the tab's top
+edge, 8-10 px apart, tan between them), the centre at 200-212, then one heavy line of 8-10 px (40-56) and pink field
+after it (red minus green 50-65, where it is 14-50 all the way from the tail into the centre: `--ch rg`). The free
+end is what a tail that stops looks like, on the same columns; nothing like it lies between the tail and the centre.
+Chip 2's stripped shot says the same at the five under E (82-101 against 45-53). **At `rcs_in2` it does not**: under
+W that shot is dark along the whole tail (90-157 on its plain part, red minus green falling to -9 there), and the
+two lines are as dark as the free end; `in2` stands on the clean shot (and on being the build of the other five).
+
+**The four boxes on a plate's edge with a tongue from the side.** The cut runs along the tongue's rows and along
+the rows beside them.
+
+| tie | the entering diffusion's edge line, on the flank | the same columns on the tongue's rows |
+|---|---|---|
+| step gate (box 2858-2886, 4962-4986; the strip's west edge x 2884-2890; north flank y 4949-4955) | 34 / 60; chip 1's metal shot 41 (x 2890); chip 2's 58 | 167-187 / 87-108; chip 1's 93; chip 2's 49-56 |
+| `rcs_bc3460` (box 2868-2900, 3836-3859; the strip's west edge x 2914-2916; flanks y 3824-3832 and y 3863-3873) | north 84 / 74-80, south 85 / 72-76 | 203-206 / 187-189 |
+| `tla_w3505` (box 2712-2748, 3250-3277; the tail's east edge x 2712-2716; north flank y 3236-3247) | 57-92 / 44-53 (x 2714-2716); metal shots 32-39 and 37-52 | 165-195 / 82-110; metal shots 44-67 and 61-76 |
+| `rcs_w2` (box 2712-2748, 5074-5099; the tail's east edge x 2712-2716; north flank y 5060-5071) | 66-110 / 47-61 (x 2714-2716); metal shots 32-39 and 39-53 | 169-196 / 83-100; metal shots 42-68 and 61-77 |
+
+- `rcs_bc3460`'s passes on both flanks in both stripped shots (the metal shots have E's metal there). The other
+  three have one flank: at the step gate the rows south of the box are the dark band between box and plate, and at
+  the two boxes below a plate the tail ends with the box's bottom line.
+- The step gate's passes in the clean shot, weakly in chip 2's stripped shot and chip 1's metal shot, and **not in
+  chip 2's metal shot**, which has one dark band x 2880-2888 on the box's rows (the ring's line beside the strip's
+  edge; run 7 said so). At the two boxes below a plate chip 2's stripped shot has W's ghost line at x 2709-2712 on
+  every row, field rows included; the columns x 2714-2716 are clear of it.
+
+**Four entered from the north or the south.**
+
+- **`rcs_n4200`** (box 2900-2940, 4168-4197; a neck x 2921-2936 up from the strip y 4204-4220). Along the strip's
+  top edge, y 4199-4202 (`tools/tla_r61.py n4`; `tools/tla_mat.py acid1b r` and `acid r 2900 2954 3 4182 4216 2`):
+  west of the neck, x 2898-2916, a line (58-110 / 27-57); on the neck, x 2920-2936, none (108-169 / 83-156); east of
+  it, x 2940-2954, a line again (40-60 at x 2940-2944 / 28-62). Both metal shots have the line on the east flank
+  (33-58, 40-52 at x 2946-2951) and 78-91, 68-76 on the neck's open part (x 2930-2934); under E they say nothing.
+  The neck's own two edges run up from the strip to the box (clean shot: x 2915-2918, 52-92 on y 4190-4200; x
+  2939, 46-60). What crosses the neck is the box's own bottom line, 6-8 px north of the strip's edge (y
+  4190-4194: a saddle of 112-138 in the clean shot, 42-69 in chip 2's stripped shot, as heavy there as the box's
+  other sides: trap 24). **Passes on both flanks in both stripped shots**: more than run 7 had, which read the neck
+  from the clean shot alone against "two weak lines" in the other. One of those, at y 4205, is E's ghost margin
+  line (x 2927-2930 on every row from y 4206 to y 4216), not a line across.
+- **`sl_l3`'s** (box 2685-2710, 3052-3076 under W, open south onto the strip). The strip's top line, y 3072-3078:
+  west flank (x 2675-2680) 38-41 / 30-36, east flank (x 2712-2720) 41-42 / 44-46; under the box (x 2692-2700)
+  132-134 / 91. Chip 1's metal shot: 32-39 on the flanks, 106-119 under the box; chip 2's is dark under W there
+  (57): run 16's "half-weight". Passes on both flanks in three shots.
+- **The selector's** (box 2712-2759, 3334-3362; the tail x 2716-2729 up from the strip, in the open). Down the tail
+  (x 2719-2726) no shot has a line where it meets the box's south side, y 3358-3366: 75-88 on y 3362-3366 (the tail itself 81-84)
+  / 98-106, and 93-107, 81-95 in the metal shots (the box's interior there 100-103, 84-92). The box's north side,
+  which faces field, on the same columns: 34-43 / 34-43 / 27-28 / 31-37. East of the tail (x 2739-2749), where the
+  stem's poly comes in, the south side has its two lines (45-54 and 63-68 in the clean shot, 39-61 and 59-82 in
+  chip 2's metal shot). Passes in all four shots.
+- **`rcs_u3425`'s** (box 2898-2935, 3478-3501; the node's column, as wide as the box, from the north). Under E the
+  clean shot has a line across the column at y 3478-3482 (94-124). It runs from x 2903 to x 2921 and no further:
+  at x 2922-2927 the column goes into the box without it (140-168 on those rows; 142-186 from y 3476 to y 3496,
+  red minus green 7-34, no pink), where the box's bottom line, on every column, reads 36-68 with ground after it
+  (`tools/tla_mat.py acid1b r 2894 2942 3 3464 3510 2`). The line is as long as the arm (`P 2888,3484:2920,3497`,
+  whose east end is the weak line down x 2921 inside the box): the arm's top edge on the diffusion, as the tab's
+  at the standard ties. Chip 2's stripped shot has the same line at 79-94 against 41-67 for the bottom line, and
+  E's ghost over x 2924-2930. Passes in the clean shot, on the columns east of the arm's end.
+
+**So** all fourteen stand as drawn, each with the control R61 asks for. Where a shot does not carry a tie it is
+said above (`in2`: chip 2's stripped shot; the step gate: chip 2's metal shot). What no cut shows is what runs 6-9
+could not either: poly through a box's own dark band.
+
 ### Ports and ambiguities of run 18
 
 No port added or moved (`ports.d/tla.txt` unchanged).
@@ -4099,15 +4180,26 @@ No port added or moved (`ports.d/tla.txt` unchanged).
    y 3332-3340): read as residue, on both metal shots. It is the one place of the four where a chip-2 shot has
    something the controls lack. If the row were narrowed or cut there, both metal shots would show an edge line
    inside the row; they show its south line at y 3342-3344 and poly north of it.
+2. **`rcs_in2`'s tie in chip 2's stripped shot**: under W the two lines across the tail at the box's top are as
+   dark as the tail's free end (46, 54 against 47). The clean shot carries the tie (152, 132 against 50, tan
+   between). If the tail stopped short of the box, `rcs_in2`'s load would have no tie.
+3. **`rcs_n4200`'s neck, its colour in the clean shot**: on y 4192-4196 the neck (x 2921-2930) is pinker (red
+   minus green 38-64, red 137-199) than the strip below (3-33 on y 4206-4212 at x 2924-2927), near what field
+   under E's margin reads north of the box (45-81). Read as diffusion all the same: field there would have the
+   strip's top edge south of it, and that line is absent on the neck's columns in both stripped shots and heavy on
+   both flanks.
 
 ### Not done
 
-- Nothing of the file's own is undrawn. R16 (runs 15, 16), R20 (run 17: all 121 contacts are contacts, no thin metal
-  ends free) and R105 (run 17) are done for this file. Open re-read items that still name it: R24 (run 11's
-  Ambiguities 1 and 3), R30, R39, R40, R42, R61 (the load ties of runs 6-10).
+- Nothing of the file's own is undrawn. Done for this file: R16, R20, R105 (runs 15-17), R24 and R61 (run 18), and
+  earlier R29, R30, R38, R39, R40, R42 (runs 2-12).
+- **Next: R28 for this file** (the places where its wires cross into other blocks: `tools/r28_sheets.py --control`,
+  then `--prefix tla`; a doubtful one at 4x in the chip-2 shots). It is the one open re-read item that still names
+  this file with work in it. R12 and R41 name it for thin E's ten `?M` (below).
 - Not decidable from these photos: thin E's ten `?M` stretches (AMB-032); the two edges of run 14's Ambiguity 1; W's
   metal on the 13 centre rows of `sl_l3`'s tie box, y 3060-3072 (run 17, piece C: no line there is certainly the
-  metal's; drawn `M` on the clean shot's protected centre and the lines at both ends).
+  metal's; drawn `M` on the clean shot's protected centre and the lines at both ends); poly through each tie box's
+  own dark band (runs 6-9, run 18).
 - Geometry, seen in run 17 and not redrawn: thin E's body lies at x 2906-2912 on y 3800-3870, where its east half is
   dark over a lengthwise edge (drawn x 2907-2921); the metal of the pad (4192,3413) is drawn from y 3416, 3 px south
   of the contact's centre (joined all the same).
