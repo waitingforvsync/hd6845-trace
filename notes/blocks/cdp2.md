@@ -23,7 +23,7 @@ the most significant of the five compared bits, s7 the least.**
 
 ## Status
 
-State at the end of run 7, 2027-01-01 (159 transistors, 123 nets in `trace/cdp2.txt`; extracts clean; **no `?` item is
+State at the end of run 8, 2027-01-02 (159 transistors, 123 nets in `trace/cdp2.txt`; extracts clean; **no `?` item is
 left in the file**).
 
 - **Traced, nothing open in them**: row A (R11, five latch bits s3..s7), row C (R10, seven latch bits s1..s7),
@@ -64,6 +64,12 @@ left in the file**).
   their place and drawn firm ("Run 7"): the hold device's strip in the latch cell (twelve copies, `rdp3`'s tests), the
   two boxes of `ga` and the thin metal over its output box, the two stretches of the thin metal on x 8336, and the tie
   of `cdp2_b_hl`'s load. No connection changed.
+- **Re-read items R54 and R55 are done** (run 8, 2027-01-02; "Run 8"): the through line of piece `ga` (`rst_b`) is one
+  metal from the pad (7987,6845) to the pad (7878,8315), with no arm, no contact and no pad on the way; the row y 6845
+  west of the knot is one poly from the pad (7335,6845) to its turn south at x 7808-7828 (`rst_cnt`), and there is
+  field on y 6845 under `eofw`'s metal (x 7830-7850), as `busl` run 19 corrected it; the chain output's row y 6888
+  begins at x 8672, and nothing lies on y 6888 between the knot (x 8090) and there but the pad (8552,6886) of the chain
+  input. No connection changed; the south pad and the line's two horizontal legs are drawn onto their places.
 - What it does (believed; the equations are the extraction's, the reading of `cdp2_w7128` is not traced):
   `cdp2_w7272` is high while RA >= R10; `cdp2_w7128`, the line of the comparator of R11 in `cdp1`'s rows D
   and E, is high while RA <= R11; `cdp2_w7092` = their NAND is latched by `ral_stb` (the RA latches' strobe), and
@@ -102,7 +108,7 @@ left in the file**).
 | 6020-6345 | **row A: five static latch bits** `cdp2_lat` | s3..s7 (x 8790-10745) | traced |
 | 6000-6310, x 7700-8300 | random logic left of row A | - | not traced |
 | 6314-6334 | row A's load strobe `wr_r11` (poly, loops through every cell) | - | traced inside the row; ends not followed |
-| 6350-6900 | channel 2: 13 horizontal poly lines, pitch 43.3, at y 6366, 6410, 6456, 6498, 6542, 6584, 6626, 6672, 6714, 6756, 6802, 6844, 6888. Per-slice metal lines and rails cross over them | - | not traced |
+| 6350-6900 | channel 2: 13 horizontal poly lines, pitch 43.3, at y 6366, 6410, 6456, 6498, 6542, 6584, 6626, 6672, 6714, 6756, 6802, 6844, 6888. Per-slice metal lines and rails cross over them | - | the chain output's line y 6888 here (east of x 8672); the others by `busl`, `amrw`, `slbus`, `fld`, `eof`, `bw` (Ports) |
 | 6940-7480 | **rows B1/B2: 5-bit comparator**, cell `cdp2_cmp` (row C's register against the through tracks) | s3..s7 | traced |
 | 6948-6966 | `cdp2_b_hl`: diffusion line along rows B, x 8705-10762 | - | traced; its metal exit at the left followed to y 7400 |
 | 6900-7480, x 7900-8750 | irregular logic left of rows B | - | not traced |
@@ -274,7 +280,11 @@ poly, **no contact**. So in the sliced part channel 2 only passes through.
 at x 10806-10817 (under a narrow metal line that is not connected to it) and joins the
 line, which runs west across the whole array and turns down at x 8672-8692 to a pad with
 a contact (8683,7018) to a metal line going down at x 8685 (overlay-checked). The
-contact at (8548,6885) that the first run noted sits on a separate pad beside the line.
+contact at (8548,6885) that the first run noted sits on a separate pad beside the line
+(the chain input's, piece `cin`: VSS). **The line begins at x 8672** (run 8, 2027-01-02): west
+of it y 6888 holds only that pad and field as far as x 8090, and west of x 8086 the row on
+y 6888 is `rst_cnt`'s U round the pad (7987,6845) (`busl`, piece `ye`), another net. The line
+y 6845 of the sliced part is `rst_cnt`.
 
 ### Rows B1/B2: 5-bit comparator (traced)
 
@@ -400,9 +410,11 @@ x 7975-8105 with a source box and rail contact (8043,7008) (ring and bright cent
   against 168/186/110 on the real pad of the same row); the boxes are 20 px, the pads of these wires
   35 px. One is `db_b6`'s metal x 8107-8121 (continuous to row C's piece at y 7395, and on north). The
   other, x 7978-8000, is a through line, `rst_b`: north it ends on a pad (7987,6845) whose poly row
-  y 6836-6858 runs west to a pad (7335,6845), where a metal from the west ends (`follow.py 7300 6848 W`:
-  to (6142,6847); not drawn); south it runs by two jogs (x 7950 from y 7388 to 8212) to the pad
-  (7878,8315) in `cdp3`'s ground, an input of the gate cluster beside `cdp3`'s row A.
+  comes from the west on y 6802 and steps down to y 6845 at x 7855-7868 (`trace/busl.txt`, piece `yd`);
+  south it runs by two jogs (x 7950 from y 7390 to 8214) to the pad (7878,8315) in `cdp3`'s ground, an
+  input of the gate cluster beside `cdp3`'s row A. (Corrected 2027-01-02, run 8. This sentence had the
+  pad's row running west on y 6836-6858 to the pad (7335,6845): that pad, its row and the metal from the
+  west are another net, `rst_cnt`, with field between the two rows at x 7830-7850: `busl` run 19, "Run 8".)
 
 ```
 tc1_ns3 = NOT tc2_sr_q            pull-down W 130; load 74/36       (marked: both ties are ?B)
@@ -1107,6 +1119,77 @@ arrangement, not the same cell, and not leaned on: `r7_gh_larr.png`). Read at it
 
 With it `cdp2_w7344` = `cdp2_b_hl` and `cdp2_w7272` = NOT( `cdp2_b_hl` AND `cdp2_b_s7_x` ) are firm for the gate.
 
+### Run 8 (2027-01-02): re-read items R54 and R55, the through line and the knot
+
+Re-reading only: four pieces, nothing drawn but three shapes moved onto their places. **No connection changed**
+(`tools/t.sh cdp2 sameconn.py 256a31f7` and `.venv/bin/python tools/sameconn.py 256a31f7`: `connections identical`).
+Why these were to be read again: the pass that drew the through line also drew the row y 6845 as one poly between two
+pads on one line of sight, and it was two rows on two nets (`busl` run 19; tracing guide, trap 33). Views, in
+`cache/scratch/cdp2/`: `r8_ov1.png`, `r8_ov2.png` (1.6x, every file's trace outlined), `r8_knot_a.png`, `r8_knot_b.png`
+(4x, all four shots), `r8_nleg.png` (4x), `r8_corner.png` (3.4x), `r8_pads.png` (3x), `r8_sleg_a.png`, `r8_sleg_b.png`
+(4x; each of these in both metal shots and the clean shot), `r8_westrow.png` (2.35x) and `r8_chainw.png` (2x; both in
+chip 2's two shots and the clean shot), overlay `r8_pads_ov.png`.
+
+**Piece `thru`: the through line `rst_b`, from the pad (7987,6845) to the pad (7878,8315)** (R54). One metal, as drawn.
+
+| Stretch | What was measured | Result |
+|---|---|---|
+| north leg, x 7981-7996, y 6862-7385 | `tools/t.sh cdp2 tl3_thin.py 7979 7997 6862 7385 --thr 176 --min 8` | dark in both chips only on bars of 8-10 px at y 6873, 6897 (the two edges of `rst_cnt`'s row y 6888), 6938, 6961 (`eof`'s row of `tc2_sr_s`), 7007 (the source's north edge), 7023, 7050 (the gate row), 7066, and 19 px at y 7087-7105 (the output box: run 7, piece `ga`); no stretch dark in one chip only |
+| south leg, x 7943-7957, y 7392-8205 | `tl3_thin.py 7941 7959 7392 8205 --thr 176 --min 8` | bars of 8-10 px only: y 7459, 7482, 7502, 7526 (the rows of `r10_b5_q`, `r10_b6_q`) and eight at y 7828-7990 (the four rows of channel 3); none longer |
+| pad leg, x 7873-7890, y 8220-8298 | `tl3_thin.py 7871 7889 8220 8298` | no dark stretch |
+| the two horizontal legs | `tools/px.py col 7968 7368 7406 2 metal,metal1,acid1b`; `col 7915 8194 8232 2` | metal y 7381-7399 and y 8205-8224 between its edge lines, the clean shot pink (protected) on the same rows; views `r8_corner.png`, `r8_pads.png`: one metal round all four corners in both chips |
+| an arm leaving the line (trap 41) | `tools/eof_marm.py v 7988 6865 7385 --w 14`, `v 7950 7395 8205`, `v 7880 8222 8296`, `h 8212 7890 7942` | no flank without its edge line on any leg |
+| a contact on the way (traps 15, 22) | `tools/tl5_tracks.py v 7988 6862 7385`, `v 7950 7395 8203` | the clean shot is green or neutral under the line only at y 7022 (8 px), 7065 (16 px) and 7088 (28 px): the gate row's edge, the output box's north ring and its floor (run 7: no hole); nothing on the south leg. The metal keeps its width over every row (`r8_nleg.png`, `r8_sleg_a.png`, `r8_sleg_b.png`): no pad |
+| the pad (7987,6845), all round (traps 16, 32) | `tools/bc2_r11.py 7987,6845 --clean`; `tools/px.py col 7988 6858 6882 3 acid1b,metal,acid`; `row 6845 8002 8034 3 metal,metal1,acid1b,acid` | metal arrives from the south only (ring 15-17 px, then the line); north none; west 33 px of open poly (the pad's own row, `busl`'s piece `yd`) before `tc2_sr_q`'s metal x 7913-7931; east ring, 8-11 px of bare ground (chip 2 155-166/136-149/88-93), then the VSS rail's edge. The poly does not go on under the line (clean shot pink, 197-204/107-124/106-127, at y 6864-6876) nor east (chip 2's stripped shot has green at or over red at x 8017-8023) |
+| the pad (7878,8315), all round | `tools/bc2_r11.py 7878,8315 --clean`; `tools/px.py col 7880 8288 8344 3 metal,metal1,acid1b`; `row 8320 7850 7908 3` | metal from the north only (17-18 px); west, ground and a dark line before `cdp3`'s metal x 7827-7847, 39 px away; south and east none. The poly leaves west only (`eof`'s row, piece `p8315`) |
+| the track x 7950 south of the corner (trap 33) | `tools/px.py col 7950 8218 8290 4 metal,metal1` | `cdp3`'s metal from its pad (7943,8300) lies on the south leg's track; between the corner's edge line (y 8226) and that pad's ring (y 8278) 45 px of bare ground in both chips (161-168/131-146/81-91 and 132-153/114-124/68-88) |
+
+Geometry corrected (an outline each; `sameconn.py` above): the south pad is drawn where its hole is, `C 7879,8321` in
+`P 7858,8305:7898,8335` (it stood 6 px north: bright centre y 8318-8326 in chip 2, 8321-8324 in chip 1, the clean shot's
+hole y 8315-8327, x 7874-7886); the two horizontal legs 2 px south (`M 7988,7103 y7390 x7950 y8214 x7880 y8321`). The
+notes and `ports.d/cdp2.txt` go on calling the pad "(7878,8315)"; the port's line gives its extent.
+
+**Piece `knot`: the rows at x 7780-8110, y 6780-6910** (R54's row, R55). As `busl` run 19 corrected it
+(`trace/busl.txt`, pieces `yd`, `ye`; this file keeps the west row to x 7800).
+
+- **Field on y 6845 under `eofw`'s metal.** `tools/px.py row 6845 7799 7880 3 acid1b,acid,metal,metal1`, with the
+  rows y 6802 and y 6888 by the same command as the control: at x 7835-7847 the clean shot is pink on y 6845
+  (197-200/118-124/118-123) and cream on both controls (211-220/153-170/108-116: poly under metal); both metal shots
+  have the metal at x 7835-7841 (171-199 in red). Chip 2's stripped shot is grey-green there in `r8_knot_b.png`.
+- **The west row turns south west of that metal**: open poly at x 7811-7820 on all three rows (chip 2
+  about 121-161/112-128/45-64), the column x 7808-7828 from y 6836 to y 6897 in `r8_knot_a.png`; then east on y 6888 under
+  `eofw`'s metal, `tc2_sr_q`'s and the through line (cream in the clean shot under each, no pad), under the VSS rail, north
+  at x 8070-8087 and on east on y 6845.
+- **The row y 6802 from the west is the pad's**: it turns south at x 7852-7876 and east on y 6836-6852 into the pad
+  (7987,6845), in the open from x 7855 to `tc2_sr_q`'s metal (orange in both metal shots: chip 2 158-169/101-127/55-65
+  at x 7856-7880). A second poly, nested inside that corner 20 px east (outline at x 7895), is the row y 6802 east of
+  the knot (`fld`'s).
+- **The west row, from its pad to the turn** (x 7352-7808, this file's `P 7335,6836:7800,6858`): one poly. `tools/
+  tl5_tracks.py rows row 7290 7840 4 6802 6823 6845 6866 6888`: poly's colours along y 6845 under every metal and in the
+  gaps, pink (field) under each metal on y 6823, 6866 and 6888 east of x 7416; `r8_westrow.png`: the row unbroken in three shots, cream under the metals
+  x 7424, 7468, 7533, the rails x 7573-7623 and x 7704-7752, x 7662 and x 7791, with no pad at any of them. Its pad
+  (7335,6845), all round (`tools/bc2_r11.py 7335,6845 --clean`): the metal from the west ends on it (ring 16-17 px),
+  the row leaves east, nothing south; north a metal passes 31-33 px away with ground between.
+
+**Piece `chainw`: the west end of the chain output's row y 6888** (R55). `tools/tl5_tracks.py rows row 8060 8720 4 6845
+6888 6866` and `r8_chainw.png`: on y 6888 the clean shot has poly's colours at x 8064-8084 (the U's east column), at the
+pad (8552,6886) of the chain input (x 8535-8590, piece `cin`) and from x 8684 on (the chain output, drawn from x 8672);
+everything between is pink under a metal or open ground (single samples of another colour at x 8316, 8344, 8500 and
+8592 are the rims of protected margins), and chip 2's two shots show plain ground in `r8_chainw.png`. Between that pad and
+the row's corner lies the VSS rail x 8595-8645, pink beneath. So the chain output has no row west of x 8672, as drawn.
+
+**The statements that joined the chain output to the west row** (R55). In these notes: "Channel 2 west of the slices: a
+knot" (corrected at its head), the through line's paragraph in Logic (its row "runs west to a pad (7335,6845)":
+corrected where it stands), the Inventory's row for channel 2 and the section "Channel 2" (a line added). The Ports
+table has the two ports of `ports.d/cdp2.txt` it lacked. In the glossary the row `cdp2_w#` is brought up to date. The
+master list's `cdp2` rows no longer carry the statement (`grep -n 6888 notes/work-packages.md`: R55's own row only);
+`notes/blocks/fld.md`'s "every line of channel 2 steps down one position" is for the handoff (true of its three lines,
+not of the line from the pad (7335,6845)).
+
+Not read in this run: the rows y 6714 and y 6756 of the knot north of y 6780 (`fld`'s; outside both items' regions),
+the blemishes on the rails' metal at (7607,6832), (7745,6890) and (8404,6898) (a dark ring each in chip 2's metal shot
+over pink field in the clean shot; the rails are R6's, run 3).
+
 ## Ports
 
 | Name | Layer | Where it crosses | Direction | What |
@@ -1136,6 +1219,8 @@ With it `cdp2_w7344` = `cdp2_b_hl` and `cdp2_w7272` = NOT( `cdp2_b_hl` AND `cdp2
 | `vss` | metal | x 8794, 9184, 9574, 9964, 10354, 10744 (46 wide) at y 5960 and y 7830; x 8013, 8403 at y 7425 and 7830 | - | rails, run on both ways |
 | `vcc` | metal | x 9010 + 390k (50 wide) at y 5960; x 8997 + 390k (54 wide) at y 7830; x 8229, 8619 at y 7425 | - | rails, run on both ways |
 | channel 2 and 3 lines | poly | y 6366-6888 and y 7843-8017 | - | drawn by `busl`, `amrw`, `slbus`, `fld`, `eof`, `bw`; no contact in s3..s7 |
+| `rst_b` | poly | the pad (7878,8315), x 7858-7898 at y 8321: the through line's south end, on west as `eof`'s row (piece `p8315`) | ? | an input of `cdp3`'s gate cluster beside its row A; the line's north end is the pad (7987,6845), reached by `busl`'s row (piece `yd`) |
+| `rst_cnt` | metal | x 7290, y 6840-6856: the metal west of the pad (7335,6845) (`busl`'s piece `hb`) | ? | the pad's row runs east to x 7800 here and on as `busl`'s piece `ye` |
 
 ## Ambiguities
 
@@ -1217,11 +1302,11 @@ Run of 2026-11-20:
 Nothing is undrawn in x 7600-10850, y 5700-8040 (`tools/undrawn.py`, 2026-12-17); `cdp1`'s rows D and E are drawn by
 `trace/cdp1.txt`. No `?` item is left in `trace/cdp2.txt` (run 7). What is left is re-reading.
 
-- **Next**: R54 and R55 (piece `ga`'s through line and the knot, x 7800-8100, y 6800-8330), then R68 (the tracks west of
-  x 8244 where they cross channel 2's rows), then the array items that name `cdp1`-`cdp4`: R66, R71, R73, R74 (channel
-  1's poly lines under the rails), R81, R103; R28 and R33 name the file too. `tools/brief.py cdp2` prints each item's row.
+- **Next**: R68 (the tracks west of x 8244 where they cross channel 2's rows, y 6340-6400), then the array items that
+  name `cdp1`-`cdp4`: R66, R71, R73, R74 (channel 1's poly lines under the rails), R81, R103; R28 and R33 name the file
+  too. `tools/brief.py cdp2` prints each item's row.
 - **Done for this file**: R6 (run 3), R22 (runs 4 and 5), R11 and R101 (run 6; R11 with `eof`'s two contacts in this
-  region), R12, R90 and R96 (run 7).
+  region), R12, R90 and R96 (run 7), R54 and R55 (run 8).
 - Sizes R22 did not read: the comparator's and the left logic's loads; the hold devices; the north edge of the land under
   the two pull-downs of net y in `cdp2_cmp` (drawn y 7322-7324, the lines across the two gates stand at y 7329-7331: 41 and
   43 drawn, 37 and 40 between the lines).
@@ -1651,6 +1736,19 @@ above is now a traced result, subject only to the decoder's numbering of its sel
 lines. Row B therefore compares R10's five low bits with the row address lines `rax_o#`.
 
 ## Channel 2 west of the slices: a knot (2026-11-16)
+
+**Corrected 2027-01-02 (run 8, re-read item R55; `busl` run 19 found it).** The paragraph below is the coordinator's of
+2026-11-16 and is wrong in two places, both about the line y 6844. What the photos show ("Run 8", piece `knot`):
+
+- The lines from the west on y 6714, 6756 and 6802 each step down one position at x 7855-7960 (`fld`'s two and
+  `busl`'s piece `yd`). The one that arrives on y 6845 this way is `rst_b`, and it **ends on the pad (7987,6845)**,
+  whose metal is piece `ga`'s through line.
+- The line from the west on y 6845 (from the pad (7335,6845): `rst_cnt`) does **not** step down to stay on y 6888.
+  It turns south at x 7808-7828, runs east on y 6888 only as far as x 8086, turns north there and goes on east on
+  y 6845 through the whole sliced part: a U round the pad (7987,6845) (`busl`'s piece `ye`).
+- So the line y 6888 of the sliced part, this block's chain output `cdp2_b_s7_x`, is **not** the line y 6844 west of
+  the knot and has nothing to do with the pad (7335,6845): it begins at x 8672, where it turns down to the pad
+  (8683,7018), and between x 8090 and x 8672 there is no row on y 6888.
 
 Found while tracing two lines through it (`notes/blocks/fld.md`): at x 7860-7960 every
 line of channel 2 steps down one position by nested bends (6714 to 6756, 6756 to 6802,

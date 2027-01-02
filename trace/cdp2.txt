@@ -628,7 +628,10 @@ M 8114,7000 y7395 w=14                 # db_b6's metal: on south to where row C'
 M 7988,6845 y7089 w=14
 N M 7988,6950 rst_b
 M 7988,7085 y7107 w=14
-M 7988,7103 y7388 x7950 y8212 x7880 y8315 w=14
+# Run 8 (R54, 2027-01-02): the line re-read along its whole length: one metal from pad to pad, no arm, no contact on
+# the way, no pad but the two at its ends. The two horizontal legs stand at y 7381-7399 and y 8205-8224
+# (tools/px.py col 7968 7368 7406 2, col 7915 8194 8232 2: drawn 2 px south of where they were).
+M 7988,7103 y7390 x7950 y8214 x7880 y8321 w=14
 N M 7988,7200 cdp2_w6845s
 @alias rst_b cdp2_w6845s
 P 7970,6828:8004,6862
@@ -644,8 +647,11 @@ P 7335,6836:7800,6858                 # the poly row of the pad (7335,6845), eas
 P 7318,6828:7352,6862
 C 7335,6845
 M 7290,6848 x7335 w=16                 # a metal from the west ends on that pad (port; follower: to (6142,6847))
-P 7860,8298:7896,8332
-C 7878,8315
+# the south pad (notes and ports call it the pad (7878,8315)): its hole is at (7879,8321) and its poly square
+# x 7862-7898, y 8305-8335 (tools/px.py col 7880 8288 8344 3, row 8320 7850 7908 3; run 8: drawn 6 px south of
+# where it was). Its poly goes on west as trace/eof.txt's row (piece p8315).
+P 7858,8305:7898,8335
+C 7879,8321
 
 # ---- piece gl: the lower of two series gates under the rail x 8375-8425 (x 8205-8600, y 7160-7400)
 #     cdp2_w7272 = NOT( cdp2_b_s7_x AND cdp2_w7344 )
