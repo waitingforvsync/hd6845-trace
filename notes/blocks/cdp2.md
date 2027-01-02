@@ -23,7 +23,7 @@ the most significant of the five compared bits, s7 the least.**
 
 ## Status
 
-State at the end of run 9, 2027-01-02 (159 transistors, 123 nets in `trace/cdp2.txt`; extracts clean; **no `?` item is
+State at the end of run 10, 2027-01-02 (159 transistors, 123 nets in `trace/cdp2.txt`; extracts clean; **no `?` item is
 left in the file**).
 
 - **Traced, nothing open in them**: row A (R11, five latch bits s3..s7), row C (R10, seven latch bits s1..s7),
@@ -77,6 +77,13 @@ left in the file**).
   ends and strip ends of the two cells are free, with field beyond each. One outline changed: node o2's strip in
   `cdp2_cmp` ends at y 7245, not y 7262 (ten copies), and the q metal of row A ends at its pad's ring, y 6062 (five; found
   by the review). No connection changed.
+- **Re-read items R81 and R103, and the rest of R66 and R71** (run 10, 2027-01-02; "Run 10"): the box of `cdp2_cmp`
+  where `_p1` and o2's load plate are joined is read again at its ten copies without the band's width (the sliver in
+  the north band is not field by its tint, against a seen field between two lines elsewhere in the file; the plate is
+  seen inside the box on the south): both joins stand. The end copies of rows A, C and B are as the middle ones except
+  the VSS lands of the latch rows: a smaller land with a square hole at a row's west end (cells `cdp2_lat_vss`,
+  `cdp2_lat_vssw`), a land 21 px shorter with a round hole east of s7. The five free ends left outside the cells are
+  free. No connection changed.
 - What it does (believed; the equations are the extraction's, the reading of `cdp2_w7128` is not traced):
   `cdp2_w7272` is high while RA >= R10; `cdp2_w7128`, the line of the comparator of R11 in `cdp1`'s rows D
   and E, is high while RA <= R11; `cdp2_w7092` = their NAND is latched by `ral_stb` (the RA latches' strobe), and
@@ -1342,6 +1349,98 @@ same picture and left the end as drawn.
 
 Not read in this run: the other ends that `cdp2_ends.py` lists outside the two cells (Not done).
 
+### Run 10 (2027-01-02): re-read items R81, R103 and the rest of R66 and R71
+
+Re-reading only: three pieces. **No connection changed**; the VSS lands of the latch rows' end copies and one edge in
+`cdp2_cmp` are drawn onto their lines (`tools/t.sh cdp2 sameconn.py 535384d0` and `.venv/bin/python tools/sameconn.py
+535384d0`: `connections identical`; 159 transistors, 123 nets, W/L unchanged). Two tools are new: `tools/cdp2_r81.py` (a
+cut at 1 px at every copy of a cell: the three planes, a class letter per pixel, and with `--sum --band A B` one line
+per copy: the dark lines, the sliver between them, and each plane's own maximum between the lines) and
+`tools/cdp2_r81map.py` (a rectangle at 1 px per copy as a brightness map and a tint map). Below, OFF is
+`"-390,0 0,0 390,0 780,0 1170,0 -390,-1778 0,-1778 390,-1778 780,-1778 1170,-1778"` and TAGS
+`"s3 s4 s5 s6 s7 r11s3 r11s4 r11s5 r11s6 r11s7"`: the ten copies of `cdp2_cmp` (the R11 five placed by `trace/cdp1.txt`).
+
+**A lesson for cuts down columns in the clean shot here**: its colour planes lag one another down a column in these rows
+(red and blue about 1.5 px north of green), so a 4 px sliver between two lines reads pink at its top and green at its
+bottom whatever it is. A sliver's tint is taken from each plane's own maximum between the two lines (`--sum`'s "peaks"),
+or from a plateau at least 6 px long, never from one pixel row.
+
+**Piece `r81` (R81): the box `B 9272,7166:9309,7201` of `cdp2_cmp`, ten copies.** `_p1`'s poly enters it from the north
+and o2's load plate from the south; `cdp1` piece `p1` (its notes, "the width does (round 2)") made the north join firm
+on the width of the dark band, which trap 46 says decides nothing. Read again in the clean shot under m3's body:
+
+- *Field's colour at the same x* (col 9292, y 7126-7137): 194-206/113-119/119-129, G/R 0.57-0.60, B/G 1.03-1.09.
+- *North band* (`cdp2_r81.py col 9292 7120 7215 --offsets "$OFF" --tags "$TAGS" --sum --band 7162 7176 --ref
+  field:7126:7137`): a line at y 7165-7166 (100-115/73-92/47-67), a sliver y 7167-7170 whose peaks are
+  106-137/87-113/68-91 (G/R 0.73-0.92, B/G 0.70-0.83), a line at y 7171-7173 (69-104/48-71/45-61). Over line 1 the
+  sliver rises by 4-22 in red, 5-29 in green and 12-33 in blue: red least at eight copies of ten, where field would add
+  red most. **The sliver is not field at any copy.** Its map (`cdp2_r81map.py 9276 7160 9316 7178`, s4 and r11s7): it
+  runs x 9288-9307 on rows 7167-7169, closed on the west by a wall x 9282-9286, and on the east it runs into `_p1`'s
+  step (x 9309 on) with no line across it (r11s7) or a dip to brightness 7 of 25 (s4).
+- *South band* (`... --sum --band 7187 7204`): a line at y 7191-7192 (87-126/77-93/37-49), then a strip y 7193-7199 at
+  full brightness, 191-225/148-175/104-129, G/R 0.73-0.83, B/G 0.69-0.76: the plate's own tint (the plate at
+  y 7205-7209: G/R 0.68-0.76, B/G 0.67-0.74), and a weak line at y 7201-7202 (162-200/85-99/61-82) that runs on east as
+  the plate's north edge. The plate is seen inside the box at every copy.
+- *Controls.* (1) Two nets 9-12 px apart inside the cell: `ne`'s row beside the VSS strip (col 9336, y 7050-7100, under
+  track b) shows one band y 7071-7083 with one minimum and no sliver: the clean shot does not resolve a narrow field
+  there, so "no pink seen" proves nothing by itself. (2) Two nets 9 px apart in the open part of this file: the pad
+  `P 8499,5467:8541,5505` beside node n's strip (row 5486): the pad's edge (minimum x 8541, red 72), a bump x 8543-8547
+  in red only (101-104/58/46-50, G/R 0.56), the strip's line x 8550-8552; chip 2's two shots and chip 1's metal shot
+  have the two minima and the bump too. That is what a narrow field between two lines looks like here, and the north
+  sliver is the opposite (blue and green rise, red least). (3) The box's east side facing open field (row 7184, four
+  copies): one band x 9302-9312, one minimum. (4) An edge across a continuous poly (`y`'s gate under the bus line, col
+  9250): one strong line at y 7412-7413.
+- *Verdict*: both joins stand at all ten copies, and no longer on a width: the north one on the sliver's tint against
+  control 2 and on its open east end, the south one on the plate seen inside the box. Not seen: poly inside line 1
+  (4 px); a `_p1` that lay flush against the box along 24 px and round its north-east corner without entering it would
+  look the same, and no cell of the chip is built so.
+- The chip-1 fringed shot (`--layer acid1`, trap 46's other test) was not used: its planes' lags fitted by `--align`
+  differ between the R10 copies (0) and the R11 copies (-1.75 to -2.5).
+
+**Piece `r103` (R103): the first and last copy of each row of cells.** Mosaics of the end copy beside a middle one
+(`r103_latW_*.png`, `r103_latE_*.png`, `r103_cmpW_*.png`, `r103_cmpE_*.png`), then cuts.
+
+- *West ends of the latch rows* (row A's s3, row C's s1). The cell's VSS land is shared with the slice on its west: at
+  a west end there is none, and **the land is smaller**: its south line stands at y 6202-6208 (clean shot, col 8805 at
+  s3; the middle copies' at y 6222-6230 on the same column of their frame), it has no lower corner (that corner is
+  where the next cell's T1 ends), and its contact is a square hole (metal ring x 8776-8806, y 6159-6191) where the
+  middle copies have an oval 26 x 46 (at s4: (9184,6185)). The strobe's loop runs on 30 px west of its west side along
+  the row's line and ends free under the VSS rail at x 8776 (row 6324: end line x 8774-8776, pink field x 8767-8771,
+  no ring in the rail's metal); the cell does not draw that stub. Nothing else differs: band and pad at the top as
+  drawn, no extra contact. Drawn: the land and its contact are taken out of `cdp2_lat` into two small cells,
+  `cdp2_lat_vss` (ten copies, as before) and `cdp2_lat_vssw` (the two west ends: `C 8793,6174 s=28x30`,
+  `D 8770,6150:8831,6205`), and the two stubs (`P 8776,6314:8810,6334`, `P 7995,7790:8029,7810`).
+- *East ends of the latch rows* (s7 of rows A and C): the closing land east of s7 was drawn as the cell's land. Its top
+  is at y 6171, not 6150 (line y 6169-6174 on cols 10745 and 10767; a middle copy's at y 6145-6150), its east edge x 10774, its
+  hole round, about 26 x 26 at (10741,6194) and (10744,7669). Drawn so. No band or pad lies east of s7, and none is drawn;
+  the strobes run on east as drawn.
+- *Rows B* (`cdp2_cmp`, s3 and s7): the end copies are as the middle ones, edge for edge (top land: north line
+  y 7183-7189, south line y 7231-7238; bottom land: north line y 7401-7406; s7's closing contact `C 10745,7430` is drawn;
+  no land of a next slice's inverter lies east of s7 and none is drawn). One edge is wrong at every copy, found on the
+  way: **the upper VSS land's west edge is at x 9170, not 9160** (line x 9167-9174, pink field x 9157-9164, at s3, s4,
+  s5). Drawn so. At s3 the bottom land's west edge is a band x 9146-9160; left as drawn (9150).
+- The end copies of `cdp2_cmp` in rows D and E are `trace/cdp1.txt`'s placement and were not read here.
+- After the edit: `tools/t.sh cdp2 netlist.py`: 123 nets, 159 transistors, 0 errors, 0 warnings; overlays
+  `r103_ovW.png`, `r103_ovE.png`.
+
+**Piece `ends` (R66, R71): the five free ends outside the two cells that run 9 left.** All free, as drawn.
+
+- *The pass gate's foot in `s0l`* (`P 8412,5359:8427,5388`): an end cap with its own outline in all four shots
+  (`r71_foot.png`, 6x). Row 5370 in the clean shot: the cap's core x 8414-8420, dark x 8421-8433, node a's column from
+  x 8434; col 8420: the cap bright to y 5387, one line y 5390-5393 (85/86/52), node a's diffusion from y 5396. One
+  line, so field between is not shown (control 1 above), but there is no box round the end in any shot, and without a
+  buried contact an overlap would only be the gate it already is.
+- *The pad* `P 8499,5467:8541,5505` *beside node n's strip*: field between, seen (control 2 above).
+- *The load plates against their VCC boxes.* (8608,5401), the box's south end in `s0l`: one line y 5399-5404 and open
+  green field (122/170/100) from y 5408. (8187,7110), the plate's south end in `ga`: its end line at y 7108-7110 in the
+  clean shot and y 7116 in the two metal shots. **South of it the clean shot shows an outlined olive strip, x 8181-8196,
+  from y 7118 to beyond y 7290: that is trap 2's residue in the 30 px gap between `cdp3`'s thin metal (east edge x 8172)
+  and the VCC metal (west edge x 8202), not a poly**: on row 7180 the chip-2 metal shot, the stripped shot and chip 1's
+  metal shot are flat between the two metals' edge lines (x 8174 and x 8200), with no line at x 8183 or x 8194
+  (`cdp2_r81.py row 7180 8168 8206 --layer metal`, `acid`, `metal1`; `r66_gaS2.png`).
+- *The west end of the line* `D 8799,5168:9040,5184` *of piece* `hl`: a rounded end, its line at x 8793-8797 on row
+  5176, pink field under the thin metals west of x 8780 (`r66_hlW.png`). Its east end is a port to `cdp1`.
+
 ## Ports
 
 | Name | Layer | Where it crosses | Direction | What |
@@ -1454,18 +1553,13 @@ Run of 2026-11-20:
 Nothing is undrawn in x 7600-10850, y 5700-8040 (`tools/undrawn.py`, 2026-12-17); `cdp1`'s rows D and E are drawn by
 `trace/cdp1.txt`. No `?` item is left in `trace/cdp2.txt` (run 7). What is left is re-reading.
 
-- **Next**: R81 (this file's ties that were made firm on the width of a dark band: `tools/cdp1_ring.py`,
-  `tools/tr1_band.py`; method `tools/tr1_r81.py`), R103 (the first and last copy of each row of cells: row A's s3 and
-  s7, row C's s1 and s7, rows B's s3 and s7), then R28 and R33, which name the file too. `tools/brief.py cdp2` prints
-  each item's row.
-- **R66 and R71 outside the two cells**: `tools/t.sh cdp2 cdp2_ends.py 7640 6900 8760 7480` (the logic left of rows B)
-  and `... 8330 4757 9075 5800` (the latch `s0l` and the load `hl`) list 27 free ends; run 9 read the five with a
-  diffusion or a box of another net within 14 px beyond the end ("Run 9", piece `ends`). Not read: the pass gate's foot
-  in `s0l` with node a's diffusion round it ((8412-8427, 5388); `px.py col 8420 5350 5420` was not conclusive by itself:
-  it wants a view), the pad (8499-8541, 5467-5505) 9 px west of node n's strip, the two load plates against their VCC
-  boxes ((8187,7110), (8608,5401)), the ends of the line `D 8799,5168:9040,5184` of piece `hl`.
+- **Next**: R28 and R33, which name the file too. `tools/brief.py cdp2` prints each item's row. Nothing else of the
+  Re-read list that names this file is open.
 - **Done for this file**: R6 (run 3), R22 (runs 4 and 5), R11 and R101 (run 6; R11 with `eof`'s two contacts in this
-  region), R12, R90 and R96 (run 7), R54 and R55 (run 8), R68, R73, R74 and the cells of R66 and R71 (run 9).
+  region), R12, R90 and R96 (run 7), R54 and R55 (run 8), R68, R73, R74 and the cells of R66 and R71 (run 9), R81, R103
+  and the free ends outside the cells of R66 and R71 (run 10).
+- Not read for R103: the end copies of `cdp2_cmp` in rows D and E (`trace/cdp1.txt` places them; `cdp1`'s). Not used
+  for R81: the fringed shot's test (its planes' lags differ between copies here).
 - Sizes R22 did not read: the comparator's and the left logic's loads; the hold devices; the north edge of the land under
   the two pull-downs of net y in `cdp2_cmp` (drawn y 7322-7324, the lines across the two gates stand at y 7329-7331: 41 and
   43 drawn, 37 and 40 between the lines). The cell draws its pieces of tracks b and c 6-10 px past their south ends
