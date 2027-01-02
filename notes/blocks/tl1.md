@@ -7,11 +7,18 @@ Package `tl1` (part 1 of 6 of the top-left logic). Trace: `trace/tl1.txt`. Views
 
 ## Status
 
-2027-01-02 08:26 +0000, **run 13** (Tom Seddon, on Claude Fable 5.2; four re-read pieces in one batch: R46, R42, R35(b), R32(b),
-all for this file). **The strip is traced, as run 10 left it; run 13 changed widths and edges at the stacks on rail R1 and no
-connection** (`tools/sameconn.py`: identical, both ways). Full extraction 2,580 nets, 5,421 transistors, 0 errors, 0 warnings;
-`trace/tl1.txt` holds 7 `?` items (thin metal W's, `tla`'s since its run 10; the cells' ties for other packages' copies: Not done).
+2027-01-02 09:11 +0000, **run 14** (Tom Seddon, on Claude Fable 5.2; five re-read pieces in one batch: R32(a), R39, R32(d),
+R32(e), R61, all for this file). **The strip is traced, as run 10 left it; run 14 moved three pieces of one poly wire
+(`tl4_w4068`) 6-7 px onto their bodies and changed no connection** (`tools/sameconn.py`: identical, both ways); nothing
+undrawn was found, and the seven ties that stood on a "saddle" pass the flank test (Logic, "Run 14"). Run 13 before it
+(R46, R42, R35(b), R32(b)) changed widths and edges at the stacks on rail R1. Full extraction 2,580 nets, 5,421
+transistors, 0 errors, 0 warnings; `trace/tl1.txt` holds 7 `?` items (thin metal W's stretch of run 6; the cells' ties for
+other packages' copies: Not done).
 
+- **R32(a), R39, R32(d), R32(e) and R61 are done for this file** (Logic, "Run 14"): every poly row is continuous from its
+  pad to its gates; every free end has ground beyond it; no pass transistor; no box, stub or unit undrawn along the rails
+  or at the other units of each build; nothing leaves a tie box or a node box but what is drawn; the ties of `tl1_ua`,
+  `tl1_ub` (three places each) and of the wide NOR pass the flank test. No Re-read item is left open for this file.
 - **R46 is done for this file** (Logic, "Run 13"): the gap between R1 and thin metal W is field between the gate rows of
   the latch stacks at all three copies (each stack ends under the rail, at a line of its own inside the rail's edge line),
   and **the wide NOR's whole active area runs through the gap to x 2679**: its two pull-downs are 129 wide, not 114. No
@@ -1543,6 +1550,125 @@ Sizes that changed in the extraction: the two stacked gates of `tl1_ua` 71/18 (7
 copies of `tl3`, `tl4`, `tl5`, `lc1`, `lc2`, `bc2`, `eof`); the wide NOR's pull-downs 129/19 and 129/20 (114); the
 inverter's pull-down 50/18 (57/18). Nothing else.
 
+### Run 14 (2027-01-02): re-read items R39, R32 (a), (d), (e) and R61 for this file; three poly pieces moved, no connection
+
+Five pieces, read mostly as text. New tool `tools/tl1_r32.py`: `rows` prints every drawn poly row of a file along its
+centre line in both metal shots, one letter per 2 px (`p` open poly, `g` bare ground, `m` metal, `#` dark), and lists
+every stretch of ground inside a row, every stretch between two metals where neither chip shows poly, and poly beyond a
+drawn end; `cut x|y` prints a cut in any shots. Also `tools/bc4_flank.py` (the flank test), `tools/tla_mat.py` (a
+channel as numbers), `tools/wl_open.py`, `tools/railprof.py`, `tools/undrawn.py`. Views: `cache/scratch/tl1/r14/` (14,
+named below). **Three lines of geometry changed, all of one wire, no connection**: `tools/t.sh tl1 sameconn.py 8e1cc12c`
+and `.venv/bin/python tools/sameconn.py 8e1cc12c` both end `connections identical`; the extraction's sizes are unchanged
+(no transistor lies on the moved pieces).
+
+**Piece A: the rows onto the pads (R32(a)).** `.venv/bin/python tools/tl1_r32.py rows`: the 90 rows and columns of this
+file (the cells' rows at all three places). The measure is `tla` run 11's: in a gap between two metals poly is orange
+in one metal shot or the other between two edge lines, empty ground is plain.
+
+- **No row has a break**: ground in both chips inside a drawn row only inside the two output boxes (x 2560-2568 on the
+  row y 3635, x 2556-2564 on the row y 4894: poly on bare silicon in a buried contact), and no stretch between two metals
+  without open poly but under the rail's own edge line (x 2648-2670 on gate 1 of `tl1_ub`, read in run 12) and inside the
+  wide metal x 2733-2785. Each row onto a pad shows the pad's ring, then poly in the first gap and in every gap after it.
+- **Three pieces of `tl4_w4068`'s poly lay 6-7 px off their bodies** (drawn from 1.8-1.9x views in the first run) and
+  are moved:
+  - the row y 4533-4550 is **y 4540-4556**: orange y 4542-4554 between edge lines y 4534-4538 and y 4556-4560 in both
+    metal shots at x 2222, 2270, 2300 (`tl1_r32.py cut x 2222 4522 4562 --w 5`);
+  - the column x 2134-2150 (y 4995-5795, in the gap between the metals x 2110-2119 and x 2152-2161) is **x 2127-2143**:
+    orange x 2128-2140 in both metal shots and salmon x 2131-2143 in the clean shot between lines x 2122-2125 and
+    x 2143-2149 at y 5100, 5400, 5700 (`tl1_r32.py cut y 5100 2104 2176 --w 5`); on the new centre chip 1's metal shot
+    has open poly for all 810 px;
+  - the column x 2317-2333 (y 4540-4988) under `tla`'s metal x 2322-2332 is **x 2325-2338**, half under the metal and
+    half beside it: in the clean shot salmon x 2326-2336 with pink field x 2316-2324 at y 4580, 4650, 4750, 4850, 4950,
+    and salmon down x 2331 from y 4541 to y 4986 without a break; the two rows at its ends run to x 2338 with it.
+  Overlays `ov_up.png`, `ov_lo.png` (3x, 2.5x; chip 2's metal shot and the clean shot). The wire's first column
+  (x 2170-2187, y 3355-4535) is open poly in chip 1 all the way and is as drawn. The three stretches were `?P` in the
+  first run and firm since; this is their first reading along the whole length.
+
+**Piece B: stubs, pass transistors, boxes with a tab (R39).**
+
+- **Free ends, each with ground seen beyond it.** The cap of the inverter's vertical gate in `tl1_ua` (top y 4388)
+  against the row y 4353-4372 above it, the inverter's own output: down x 2667 (`tl1_r32.py cut x 2667 4346 4404 --w
+  5`, and at -608 and +1345) the row's poly to y 4372, a line y 4374-4376, **ground y 4378-4384** (chip 2
+  114-136/126-131/80-81; the clean shot field's green 84-93/124-151), a line y 4386-4390, the cap from y 4392: two
+  polys, at all three places. The stub on `tl1_ua`'s west box (`P 2532,4537:2575,4557`): poly x 2536-2544, an end line
+  x 2532-2536, ground x 2518-2530 in both chips with field's green in chip 2's stripped shot, at the master and at
+  +1345 (at -608 it is the row of `tl1_w4287`, as drawn). The top of `tl4_w4068`'s first column (y 3282): ground north
+  of y 3272 (and run 12, piece D). Gate 2 of `tl1_ub` against the third pull-down's gate in line with it: ground
+  x 2672-2680 in both chips at all three places.
+- **The four comments that said a poly was not followed** are corrected in `trace/tl1.txt`: gate 2 of `tl1_ub` (it ends
+  at x ~2670; what was "seen to x 2762" is the third pull-down's gate), the vertical at x 2110 (followed in run 5), the
+  top pad's poly east under R1 (drawn to the pad (2826,2553) since the fourth round), the three long stretches of
+  `tl4_w4068` (piece A).
+- **No pass transistor.** Every transistor of this file is a load or a pull-down of a static gate (the twelve
+  equations of `tools/t.sh tl1 netlist.py`); the `?B` items are the two cells' load ties.
+- **Boxes with a tab at the other units of the build.** The NOR against `tla`'s unit 1,562 px south (`b_nor_m.png`,
+  `b_nor_c.png`, 2.3x, chip 2's metal shot and the clean shot): the output box and the tie box under W in both, nothing
+  else. The inverter against `tla`'s 1,041 px north (`b_inv_m.png`, `b_inv_c.png`): the node box and the tie box in
+  both. The latch pair at its three places (`b_lat_m.png`, `b_lat_c.png`, 1.5x): the four boxes of the cells at each,
+  and the one known difference (the west box's poly is a row at -608).
+- **Nothing undrawn along the rails.** R1 and R2 south of `tla`'s pieces (`sw1.png`, `sw2.png`, 2x, every package's
+  trace outlined; `tools/railprof.py 2604 2646 5320 5700`: eight rows of poly over field, all drawn, by this file, `tla`
+  and `amrw`; `tools/undrawn.py 2540 5320 2860 6350`: 3 %, the field under R2 and the strip's last 30 px) and R1 north
+  of y 3005 (`sw3.png`): rows over field, each outlined; the olive boxes between the rows in the clean shot are the
+  open gaps between the metals (plain ground in the metal shot). `.venv/bin/python tools/wl_open.py 2440 3550 2600 5000`
+  (open poly and diffusion of chip 2's shots against the drawing, west of R1): four groups, each a sliver 5 px wide or
+  8 px tall along a metal's margin or an edge line (`tl1_r32.py cut x 2590 4856 4980 --w 5` through the two on the wide
+  NOR: the node is plain from y 4871 to y 4916).
+
+**Piece C: each load's gate poly beyond its tie box (R32(d)).** Cuts with `tl1_r32.py cut` (5 px wide) out of each box
+to 50 px or to the next drawn thing:
+
+| Tie | Beyond it |
+|---|---|
+| the NOR's (2683-2707, 3675-3700), under W | west: ground x 2664-2676 in both metal shots (row y 3689); south: the box's bottom line y 3700-3709, then pink field under W from y 3712 to y 3736 (down x 2695), then the next unit's box |
+| the inverter's (2712-2748, 4291-4318) | south: ground y 4324-4344 (down x 2730), then `tl1_ua`'s row; east: ground x 2750-2774 (row y 4305), then R2 |
+| the wide NOR's (2720-2758, 4937-4958) | south: ground y 4970-4996 (down x 2740), then `tla`'s next plate from y 5003; east: ground x 2764-2772 (row y 4948), then R2 |
+| `tl1_ua`'s and `tl1_ub`'s, three places each | run 9's readings stand (ground west of the bar's end; the tab ends in the box with field from y 4648); the matrices of piece E show the same at the copies |
+| `tl1_ua`'s inverter's load | its gate poly is the output row itself; west of its pad (2562,4361) ground x 2520-2544 in both chips at all three places, east of its end (x 2745) ground |
+
+Nothing goes on from any of them.
+
+**Piece D: the node boxes' edges (R32(e)).** Views with the trace outlined (`e_nor.png` 4x, `e_wnor.png` 3.6x,
+`e_uab.png` 2.9x, `e_inv.png` 4x; chip 2's two shots and the clean shot) and a column just west of each node's west
+edge in both metal shots with chip 2's stripped shot's red minus green: the NOR's node (down x 2538, y 3598-3672), the
+wide NOR's (x 2538, y 4858-4930), the inverter's (x 2528), `tl1_ua`'s west box (x 2524, three places) and `tl1_ub`'s
+column (x 2543, three places). Between the rows that are drawn there is bare ground in both chips and field's green in
+the stripped shot at every one; nothing but the drawn rows leaves a node westward. North and south each node ends on its
+gates; under R1 and east of it the stacks were read in runs 12 and 13.
+
+**Piece E: the seven ties that stood on a saddle (R61), by the flank test.** The test (tracing guide, trap 24;
+`tools/bc4_flank.py`): the entering diffusion's own edge line is heavy on the flanks of the box and only a saddle on
+the box's own columns or rows, with the box's ring in line with it or inside it; the box's field-facing sides are the
+control for "heavy". Clean shot's red unless said; master / 608 north / 1,345 south.
+
+- **`tl1_ua`'s (box 2683-2706, 4500-4522; the node's strip enters from the south).** `tools/bc4_flank.py v 4500 4540
+  2688 2698 2668 2676 2708 2716 --layers acid1b,acid` and with `--at 0,-608`, `--at 0,1345`: the strip's top line at
+  y 4522-4524 reads 28-36 / 27-33 / 33-34 on the west flank and 70-75 / 62-71 / 63-66 on the east flank, and 143 / 134
+  / 126 under the box's centre, between 196-204 in the box and 191-206 on the strip. Chip 2's stripped shot: 33-43 and
+  24-28 on the flanks, 80-91 under the box. The box's field-facing sides (`tools/tla_mat.py acid1b r 2662 2722 3 4494
+  4546 2`): west 26-45, east 46-95; the top band, where the poly enters, 76-100. Both flanks: **passes**.
+- **`tl1_ub`'s (box 2672-2695, 4619-4639; the strip under W enters from the east).** There is one flank only: the
+  strip's top is the box's top. `tools/tla_mat.py acid1b r 2662 2722 3 4610 4662 2` (and at y 4002-4054; `2671 2713 3
+  5957 5999 2`): the strip's west edge line south of the box (x 2689, y 4640-4644) reads 47-54 / 44-55 / 41-48; on the
+  box's rows the same line (x 2692-2695) 108-142 / 126-155 / 133-150, between 165-213 in the box and 151-196 on the
+  strip. Chip 2's stripped shot at the copies: 58-64 on the flank, 95-131 on the box's rows. Field-facing sides: west
+  39-50, south 39-47; the north side, where the tab enters, 81-96. **Passes on its one flank.**
+- **The wide NOR's (box 2720-2758, 4937-4958; the tail's tongue enters from the west).** One flank only: the tail ends
+  with the box (one bottom line y 4956-4958 under both, 30-57). `tools/bc4_flank.py h 2702 2762 4944 4953 4920 4930
+  4961 4967 --layers metal,acid,metal1,acid1b`: the tail's east edge line (x 2724-2726) reads 50-58 in chip 2's metal
+  shot and 78 in its stripped shot on the rows above the box, and 100-115 and 132-141 (no dip: brighter than the tail)
+  on the box's rows; the box's ring on that side (the bar x 2730-2735, 70-93 in both) lies 6-9 px inside the tail's
+  edge. Field-facing sides in chip 2's metal shot: east 57-72, bottom 30-79. Chip 1's two shots are black or dark over
+  the tail's end and do not decide (as run 10 found). **Passes in chip 2's two shots, on its one flank.**
+- **Seen at `tl1_ua`'s tie, all three places** (believed, not used for the result): a second light line under W across
+  the node's strip 12-14 px south of the first (y 4534-4537: clean shot 144-160, chip 2's stripped shot 85-105), as
+  long as the box is wide (x 2683-2707) and absent on both flanks. It is not an outline (those read 25-75). It fits the
+  edge of the buried contact's window lying on the strip; `tl1_ub`'s "second and third saddles" of run 9 (down x 2703,
+  across y 4644-4646) are of the same kind.
+
+The ties stay as drawn. What the test cannot show is what it could not in runs 9 and 10: poly through each box's own
+dark band.
+
 ## Ports
 
 | Name | Layer | Where it crosses | Direction | What |
@@ -1719,22 +1845,14 @@ the way; the row y 2812 ends on a pad (2830,2811) (`n10.png`).
 
 ## Not done
 
-**As it stands after run 13 (2027-01-02): nothing in the strip is undrawn, and nothing of it is left that these photos
-are known to settle.** Re-read items done for this file: R19 and R87 (run 11); R20, R11, R94, R33, R28 (run 12); R46, R42,
-R35(b) and R32(b) (run 13). Re-read items that still name `tl1`, none begun, for the next run of this package
-(`tools/brief.py tl1` prints each with its method; `tools/tl1_r46.py` prints any band of rows or columns at the three
-latch copies side by side):
+**As it stands after run 14 (2027-01-02): nothing in the strip is undrawn, nothing of it is left that these photos
+are known to settle, and no Re-read item that names `tl1` is left open for this file.** Done for `trace/tl1.txt`: R19 and
+R87 (run 11); R20, R11, R94, R33, R28 (run 12); R46, R42, R35(b), R32(b) (run 13); R39, R32 (a), (d), (e) and R61 (run 14).
+R32(c) was done in run 9. What a next run of this package could take is only what other packages' runs send back to it.
 
-- **R39**: poly stubs drawn "not followed" or "seen going on" that end under or beside a rail, the pass transistors whose
-  far side rests on a `?B`, and each box-with-tab at the other units of its build. A start: `grep -n -i 'not followed\|not
-  drawn beyond\|goes on' trace/tl1.txt` gives eleven comments; those of a stub are line 192 (gate 2 of `tl1_ub` "seen to
-  about x 2762", which the line below it already calls another poly), line 493 (the vertical at x 2110 under MA1's metal),
-  line 508 (the top pad's poly east under R1). Not looked at in run 13.
-- **R32** (a), (d), (e): rows drawn onto pads across a gap between two metals (the nine tracks west of x 2540 and their
-  pads), the loads' gate polys 50 px beyond their tie boxes, the NOR node boxes' edges not looked at for a strip to another
-  pull-down (the wide NOR's box y 4874-4914; its east side is read: run 13).
-- **R61**: the ties made firm on a "saddle" argument (run 9: `tl1_ua`'s box south side, `tl1_ub`'s east side; run 10: the
-  wide NOR's): the flank test at each, all three copies.
+- Seen and left in run 14 (under 5 px, or not this file's): the plate's top bar of `tl1_ub` runs 5 px further west than
+  the cell draws it (run 9); `D 2600,6123:2652,6168` and `D 2600,4950:2652,5000` are 2-4 px past their east line (review
+  round 14).
 
 The list below is kept for its record; of its items only these are open, and none is a piece of tracing in this strip:
 
