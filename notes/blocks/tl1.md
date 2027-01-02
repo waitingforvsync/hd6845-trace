@@ -18,7 +18,8 @@ other packages' copies: Not done).
 - **R32(a), R39, R32(d), R32(e) and R61 are done for this file** (Logic, "Run 14"): every poly row is continuous from its
   pad to its gates; every free end has ground beyond it; no pass transistor; no box, stub or unit undrawn along the rails
   or at the other units of each build; nothing leaves a tie box or a node box but what is drawn; the ties of `tl1_ua`,
-  `tl1_ub` (three places each) and of the wide NOR pass the flank test. No Re-read item is left open for this file.
+  `tl1_ub` (three places each) and of the wide NOR pass the flank test. **Two Re-read items still name this file, neither
+  begun: R41 (the one `?M`, y 7889-7945, AMB-069) and R12 (the seven `?` items)**: Not done.
 - **R46 is done for this file** (Logic, "Run 13"): the gap between R1 and thin metal W is field between the gate rows of
   the latch stacks at all three copies (each stack ends under the rail, at a line of its own inside the rail's edge line),
   and **the wide NOR's whole active area runs through the gap to x 2679**: its two pull-downs are 129 wide, not 114. No
@@ -1849,10 +1850,21 @@ the way; the row y 2812 ends on a pad (2830,2811) (`n10.png`).
 
 ## Not done
 
-**As it stands after run 14 (2027-01-02): nothing in the strip is undrawn, nothing of it is left that these photos
-are known to settle, and no Re-read item that names `tl1` is left open for this file.** Done for `trace/tl1.txt`: R19 and
-R87 (run 11); R20, R11, R94, R33, R28 (run 12); R46, R42, R35(b), R32(b) (run 13); R39, R32 (a), (d), (e) and R61 (run 14).
-R32(c) was done in run 9. What a next run of this package could take is only what other packages' runs send back to it.
+**As it stands after run 14 (2027-01-02): nothing in the strip is undrawn. Two Re-read items still name this file, and
+neither is begun; they are the next run's, one batch of two small pieces** (`tools/brief.py tl1` prints each with its
+method). Done for `trace/tl1.txt`: R19 and R87 (run 11); R20, R11, R94, R33, R28 (run 12); R46, R42, R35(b), R32(b)
+(run 13); R39, R32 (a), (d), (e) and R61 (run 14). R32(c) was done in run 9.
+
+- **R41, this file's one stretch**: `?M 2697,7889 y7945 w=14`, the force line's thin metal x 2690-2703 over the tie of
+  `clk_tl`'s load (`tla`'s `D 2700,7890:2725,7930`; AMB-069; Logic, run 6, stretch 5). Run 6 drew it uncertain from the
+  dark stretch and the clean shot's green (trap 27); **the tests of trap 27's last paragraph were never made there**:
+  `tools/eof_edgepair.py` with its controls and `tools/eof_greenw.py` (`tools/tl3_thin.py 2690 2704 7790 8300 --thr 176
+  --min 8` finds the stretch). It is the only uncertain item between `rst_ma` and the clear of the latch `tl1_w6022`.
+- **R12, the seven `?` items** (`grep -n '^?' trace/tl1.txt`): that `?M`, and the two ties inside the cells `tl1_ua` and
+  `tl1_ub` (`?P`, `?D`, `?B` each), which are firm at this file's three places by the items drawn beside the `@inst`
+  lines (run 9) and are kept uncertain in the cells for the copies other packages place (AMB-026, R35). What R12 asks
+  is the nets each joins (`tools/unsure.py`) and, for each, a second shot or the join recorded as an assumption: to be
+  stated for the seven, not yet written up as R12's.
 
 - Seen and left in run 14 (under 5 px, or not this file's): the plate's top bar of `tl1_ub` runs 5 px further west than
   the cell draws it (run 9); `D 2600,6123:2652,6168` and `D 2600,4950:2652,5000` are 2-4 px past their east line (review
