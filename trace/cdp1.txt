@@ -110,7 +110,7 @@ M 9577,3030 y4530 w=52                 # VSS rail, slice 3
 M 9967,3030 y4530 w=52                 # VSS rail, slice 4
 M 10357,3030 y4530 w=52                # VSS rail, slice 5
 M 10738,2950 y4530 w=54                # VSS rail right of slice 5 (third feed)
-M 8340,2987:9145,3037                  # VSS band over slices 0 and 1 (runs on to the left)
+M 8378,2984:9145,3037                  # VSS band over slices 0 and 1; its west end is slice 0's rail edge (edge line x 8372-8376, open ground and poly west of it on rows 3004 and 3030; run 7)
 M 9140,2950:9197,3045                  # first feed from the VSS plane
 M 9548,2987:9905,3037                  # VSS band over slice 3
 M 9900,2950:9987,3042                  # second feed

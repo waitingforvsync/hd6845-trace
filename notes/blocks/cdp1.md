@@ -34,8 +34,9 @@ poly row steps a track under a rail (31 long rows at 173 crossings, the six step
 sides of their staircase, and the staircase itself, six lines in and six out in the same order); the cells' free ends
 are free; the end copies of every row of cells are as drawn, but **each write line runs on 28 px west of its first
 cell as a closed stub under the rail** (two poly pieces added) and slice 0's ground rail widens 20 px further north
-than drawn. No connection changed. **Run 7 (2027-01-02), re-read items R11, R101, R81 and R28** ("Run 7"): nothing
-changed in the trace. The fifteen contacts that two metal items reach are joined as drawn; at each of the 113 contacts
+than drawn. No connection changed. **Run 7 (2027-01-02), re-read items R11, R101, R81 and R28** ("Run 7"): no
+connection changed (one geometry fix from review round 7: the VSS band over slices 0 and 1 ends at slice 0's rail
+edge, x 8378, not at x 8340). The fifteen contacts that two metal items reach are joined as drawn; at each of the 113 contacts
 on a thin vertical metal the metal arrives from the sides it is drawn on and from no other (the q metals of row C end
 on their pads 13 px short of m6, as run 3 drew); the tie of `pt` and the load ties of the two slice-0 gates stand, and
 no longer on a band's width; the ten places where a wire of this file crosses into another block are one wire each.
@@ -1017,7 +1018,8 @@ the same four), then cuts.
 
 ## Run 7 (2027-01-02): re-read items R11, R101, R81 and R28
 
-Four re-read pieces, one batch. **Nothing in the trace changed.** Views in `cache/scratch/cdp1/r11/`, `r101/`, `r81/`,
+Four re-read pieces, one batch. **Nothing in the trace changed** in the four pieces; review round 7 found the VSS band
+over slices 0 and 1 drawn 38 px too far west (geometry only, fixed: "Review"). Views in `cache/scratch/cdp1/r11/`, `r101/`, `r81/`,
 `r28/` (not in git); every number is from a tool in git. New: `tools/cdp1_r101.py`.
 
 ### Piece `r11` (R11, trap 16): the fifteen contacts that two metal items reach
@@ -1350,6 +1352,49 @@ added): `tools/t.sh cdp1 sameconn.py 5887e198` ends `connections identical`, and
 5887e198` ends `connections identical`.
 
 Round 6 (at 5887e198): no findings that change a connection.
+
+**Round 7 (full review of run 7's batch of four re-read pieces, R11, R101, R81 and R28: `r11`, `r101`, `r81`, `r28`),
+2027-01-02 13:07 +0000**, one fresh agent on Claude Fable 5.2, started by the tracing session; 26 images in
+`cache/scratch/cdp1/review-7/`. Told to suspect: `cdp2_cmp`'s m3 across y 5588-5607 (no plain bright body in either
+metal shot); the new tool's "ok" lines, which were not each looked at; the q pads against m6 at c1-c3, read by colour;
+`cdp1_g1tie`, read in chip 2's two shots only; the undecided tint of `pt`'s sliver; whether g2's foot exists and reaches
+its box; B's south side, F's copy outside the region and E at the last slice; place 1 of R28, a diffusion that looks
+like open poly in the clean shot, and the nine rows read from one sheet at 1.4x.
+
+- **What it checked**: m3 at five copies (2 px text maps, both metal shots at 4x): two bars with a yellow body on
+  y 5594-5598 in both chips, both edge lines through at x 8885 and 8909, the clean shot pink x 8884-8912 between green
+  flanks: one metal. The q pads against m6 at c1-c5 and the pads at y 3958 (orange open poly between); m6 against
+  (10680,3354) (green ground y 3328-3334); m4's end at five copies; the XOR's lower pad at five copies; three bit-line
+  contacts; the ends at (9637,4092), (8509,4940), (8727,4937), (8725,3437), (10506,4006); about fifteen of the tool's
+  "ok" lines. `cdp1_g1tie` at four copies, 1 px maps in `metal`, `acid`, `metal1`: the sliver between box and plate is
+  closed at its east end by a wall as dark as the box's own in both chip-2 shots; no ground at any copy. `pt` at four
+  copies: the sliver red over green in `acid1` (G/R 0.69-0.85) where the control gap is green (1.3-1.5). g2's foot: it
+  exists (poly from x 8524-8528 on rows 3752-3758, ground at x 8526-8530 on the control row 3734) and meets the box
+  with one wall; the metal x 8509 keeps its width. R11's A-F, B's south side, E's last slice and F with the five copies
+  among them. R28: place 1 is diffusion (chip 2 179/131/87, stripped red over green by 23), one piece across the
+  metal's edge; the other nine rows continuous for 100 px on both sides at 4x in `metal` and `acid1b`.
+- **Finding 1, geometry only, outside the four pieces, confirmed in part and fixed**: the VSS band over slices 0 and 1
+  (`M 8340,2987:9145,3037`, "runs on to the left") ends at slice 0's rail edge and does not run on west.
+  `tools/px.py row 3004 8316 8396 4`: bare ground x 8332-8368 (chip 2 148-160/131-150/84-93), the edge line
+  x 8372-8376, metal from x 8380; on row 3030 open poly (`r8_b5_q`'s row, 152-165/100-128/44-61) to x 8369, the line
+  x 8372-8375, metal from x 8378 (view `cache/scratch/cdp1/r11/vssband_w.png`, 4x, two shots). No contact lies under
+  the 38 px taken off and no other file draws metal there. Drawn from x 8378, the comment corrected. Its second part,
+  the band's north edge "about 10 px north of the drawn y 2987", is **not** taken: on six columns x 8450-9100 both
+  metal shots have two dark lines there, y 2972-2974 and y 2982-2984, with a band of open poly's tint between them
+  (chip 2 96-115/68-85/35-42, R/G 1.4 as the open row west of the band's end, where metal over poly is 1.1-1.2), and
+  the upper line is at the y of the poly row's north edge where the row lies open (y 2975 on column 8355). The lower
+  line is the metal's: the edge moved 3 px, to y 2984.
+- **Noted by the reviewer, not an error**: chip 2's metal shot has a black stem below the pad (10506,4006), x 10498-10516,
+  y 4020-4037; chip 1's metal and clean shots show ground there and chip 2's stripped shot no outline: an artefact.
+- **Not checked by the reviewer**: the rest of the tool's "ok" lines; `pt` at the other seven copies; m3 between its top
+  and middle contact beyond one view of one copy; E's ground contacts in more than chip 2's metal shot, but for the last
+  slice; `cdp1_g1tie` in chip 1's fringed shot; no cell overlay was redone, since no geometry had changed.
+
+After the fix (`git diff 46fafbd7 -- trace/cdp1.txt`: the band's west end and north edge, its comment; no label
+added): `tools/t.sh cdp1 sameconn.py 46fafbd7` ends `connections identical`, and `.venv/bin/python tools/sameconn.py
+46fafbd7` ends `connections identical`.
+
+Round 7 (at 46fafbd7): no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
 
