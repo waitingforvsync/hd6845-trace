@@ -7,7 +7,7 @@ Package `tl1` (part 1 of 6 of the top-left logic). Trace: `trace/tl1.txt`. Views
 
 ## Status
 
-2027-01-02 07:10 +0000, **run 12** (Tom Seddon, on Claude Fable 5.2; five re-read pieces: R20 kind (2) and its converse, R11,
+2027-01-02 07:25 +0000, **run 12** (Tom Seddon, on Claude Fable 5.2; five re-read pieces: R20 kind (2) and its converse, R11,
 R94, R33, for this file). **The strip is traced, as run 10 left it; run 12 changed one poly row's length in the cell `tl1_ub` and no
 connection** (`P 2582,4702:2670,4722`, drawn 10 px too far east; from review round 12; run 11 changed one contact's length). Full extraction 2,580 nets, 5,421 transistors, 0 errors, 0 warnings; `trace/tl1.txt`
 holds 7 `?` items (thin metal W's, `tla`'s since its run 10; the cells' ties for other packages' copies: Not done).
@@ -1440,8 +1440,8 @@ does run on east under thin W, is orange in the same gap (`row 4575`: chip 2 140
 trace/tl1.txt:189` (a new tool: both ends of a cell's row at each of its copies, both metal shots) prints the 18 rows
 that this line makes in `tl1`, `tl3`, `tl4`, `tl5`, `lc1`, `lc2`, `bc2` and `trace/eof.txt`: an end line 9-12 px inside
 the drawn end and ground's colour (blue 72-90) over the last 6 px, in both chips, at each. Now `P 2582,4702:2670,4722`.
-Nothing is drawn within 15 px of the old end at any copy, and the extraction's connections are the same ("Review",
-round 12). The transistor is unchanged (the channel ends at the stack's edge, x 2657).
+Nothing is drawn within 15 px of the old end at this file's three places (the reviewer), and with every trace file
+loaded the extraction's connections are the same ("Review", round 12). The transistor is unchanged (the channel ends at the stack's edge, x 2657).
 
 Also from that round, nothing changed: the copy's VCC contact (2803,3839) (`s=22x40`) is the north part of one long ring,
 y about 3822-3898, whose south part `tla` draws as `C 2805,3887`; both on the same VCC box under R2 (`r20_d1.png`, and
@@ -2198,7 +2198,7 @@ Round 11 (at 392df7ab): no findings that change a connection.
 
 ### Twelfth round of work (run 12, Tom Seddon: re-read items R20 kind (2), R11, R94, R33 for this file)
 
-Round 12 (full review of a batch of five re-read pieces, 2027-01-02 07:15 +0000, a fresh agent on Claude Fable 5.2, at
+Round 12 (full review of a batch of five re-read pieces, started 2027-01-02 07:08 +0000, a fresh agent on Claude Fable 5.2, at
 commit 1c6b1211; 29 images in `cache/scratch/tl1/review-12/`). Pieces: A, every contact of the file (R20, kind 2); B,
 the thin metals' free end and dark stretches (R20 the other way round); C, the two contacts of `tools/padjoin.py` (R11);
 D, the two free poly ends (R94); E, the stack under R1 at the master and two copies (R33). Told to suspect: in A the
