@@ -186,7 +186,7 @@ P 2540,4668:2573,4688                 # east end of tl1_w4678's row, on the box
 D 2580,4670:2657,4782
 D 2650,4670:2702,4698
 P 2540,4708:2590,4728
-P 2582,4702:2680,4722
+P 2582,4702:2670,4722                 # ends at x 2668-2671 (an end line, bare ground from x 2674 in both metal shots, here and at the copies: tools/tl1_rowend.py trace/tl1.txt:189; drawn to x 2680 until run 12, review round 12)
 # gate 2: from a pad with a contact (2555,4767) under the south end of the thin metal
 # x 2557-2573; its poly runs on east past the rail, under thin metal W (salmon there,
 # y 4745-4763) and further (seen to about x 2762: not drawn beyond x 2715)

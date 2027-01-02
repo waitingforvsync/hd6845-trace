@@ -8,8 +8,8 @@ Package `tl1` (part 1 of 6 of the top-left logic). Trace: `trace/tl1.txt`. Views
 ## Status
 
 2027-01-02 07:10 +0000, **run 12** (Tom Seddon, on Claude Fable 5.2; five re-read pieces: R20 kind (2) and its converse, R11,
-R94, R33, for this file). **The strip is traced, as run 10 left it; run 12 changed nothing in the trace** (run 11 changed one
-contact's length and no connection). Full extraction 2,580 nets, 5,421 transistors, 0 errors, 0 warnings; `trace/tl1.txt`
+R94, R33, for this file). **The strip is traced, as run 10 left it; run 12 changed one poly row's length in the cell `tl1_ub` and no
+connection** (`P 2582,4702:2670,4722`, drawn 10 px too far east; from review round 12; run 11 changed one contact's length). Full extraction 2,580 nets, 5,421 transistors, 0 errors, 0 warnings; `trace/tl1.txt`
 holds 7 `?` items (thin metal W's, `tla`'s since its run 10; the cells' ties for other packages' copies: Not done).
 
 - **R20 is done for this file** (Logic, "Run 12"): all 75 contacts are contacts, each looked at in four shots (54 on poly:
@@ -1325,10 +1325,11 @@ digit of red per pixel; views `cache/scratch/tl1/r87/v1.png`, `v2.png`, 2.8x, al
 
 So AMB-024's reading stands with evidence of its own: the output's box, both gates and the load are on one node.
 
-### Run 12 (2027-01-02): re-read items R20 (kind 2), R11, R94, R33 for this file; no geometry changed
+### Run 12 (2027-01-02): re-read items R20 (kind 2), R11, R94, R33 for this file; one row's length changed
 
-Five pieces, each a re-read at the places themselves with the tools earlier runs of these items left; **nothing in
-`trace/tl1.txt` changed**. Views in `cache/scratch/tl1/`, named below; the lists in `cache/scratch/tl1/r20-all.txt`,
+Five pieces, each a re-read at the places themselves with the tools earlier runs of these items left; **none of them
+changed anything in `trace/tl1.txt`**; the review of them found one row of the cell `tl1_ub` drawn 10 px too long (end of
+this section; geometry only). Views in `cache/scratch/tl1/`, named below; the lists in `cache/scratch/tl1/r20-all.txt`,
 `r20-under.txt`.
 
 **Piece A: every contact of the file (R20, kind 2: a contact on a metal over or beside a box accepted from a bright centre
@@ -1429,6 +1430,22 @@ the clean shot's colour and both metal shots' red) and `row 4425,4460,4483,4503,
 
 So every reading these notes took from the tool is as drawn, and the one place where the tool is wrong was never drawn
 from it.
+
+**From review round 12: the east end of the lower unit's first gate row** (`tl1_ub`, the row of `rst_ck` at the master;
+geometry only). The row was drawn `P 2582,4702:2680,4722`. It ends at x 2668-2671: on its centre line both metal shots
+have an end line there and bare ground from x 2674 (`tools/px.py row 4712 2650 2690 3 metal,metal1,acid1b`: chip 2
+136-160/110-142/72-84, chip 1 119-147/102-125/73-81 at x 2674-2680), where the third gate's row of the upper unit, which
+does run on east under thin W, is orange in the same gap (`row 4575`: chip 2 140-156/117-129/51-69, chip 1
+135-144/71-87/38-48). **The same at every copy that lies in the open**: `.venv/bin/python tools/tl1_rowend.py
+trace/tl1.txt:189` (a new tool: both ends of a cell's row at each of its copies, both metal shots) prints the 18 rows
+that this line makes in `tl1`, `tl3`, `tl4`, `tl5`, `lc1`, `lc2`, `bc2` and `trace/eof.txt`: an end line 9-12 px inside
+the drawn end and ground's colour (blue 72-90) over the last 6 px, in both chips, at each. Now `P 2582,4702:2670,4722`.
+Nothing is drawn within 15 px of the old end at any copy, and the extraction's connections are the same ("Review",
+round 12). The transistor is unchanged (the channel ends at the stack's edge, x 2657).
+
+Also from that round, nothing changed: the copy's VCC contact (2803,3839) (`s=22x40`) is the north part of one long ring,
+y about 3822-3898, whose south part `tla` draws as `C 2805,3887`; both on the same VCC box under R2 (`r20_d1.png`, and
+the reviewer's `review-12/a_r2copy.png`, 4.4x, four shots).
 
 ## Ports
 
@@ -2178,6 +2195,55 @@ The fix changed one contact's extent and the notes (commit before it 392df7ab):
     .venv/bin/python tools/sameconn.py 392df7ab      ->  connections identical
 
 Round 11 (at 392df7ab): no findings that change a connection.
+
+### Twelfth round of work (run 12, Tom Seddon: re-read items R20 kind (2), R11, R94, R33 for this file)
+
+Round 12 (full review of a batch of five re-read pieces, 2027-01-02 07:15 +0000, a fresh agent on Claude Fable 5.2, at
+commit 1c6b1211; 29 images in `cache/scratch/tl1/review-12/`). Pieces: A, every contact of the file (R20, kind 2); B,
+the thin metals' free end and dark stretches (R20 the other way round); C, the two contacts of `tools/padjoin.py` (R11);
+D, the two free poly ends (R94); E, the stack under R1 at the master and two copies (R33). Told to suspect: in A the
+three pads on the thin metal x 2742 beside `?B` boxes, the pads where one chip's metal shot is blotchy or the tool's ring
+measure says "none", the contact under chip 1's blot, the three long contacts on R2, and a contact in the photos that the
+file does not draw; in B the bright oval in chip 2's stripped shot under the force line's end, and whether the control
+box (2563,4677) is a pass-over; in C whether each rail is one metal across the joint; in D whether the poly at
+(2179,3290) runs on north and whether anything leaves the corner (2380,2506) southwards; in E the field gap under the
+rail's middle and its copies, the stack's east edge, and the gate rows' ends.
+
+What it checked. A: all 75 contacts as tiles in four shots, 17 at 4x (the eight beside boxes and the flagged ones), the
+rest at 2.4-2.6x: each of the 54 on poly a widened pad with a square ring, a green hole and pits, the three on x 2742
+on their own pad 27 px clear of the `?B` boxes; all 21 on diffusion with ring and pits, the three long ones contact along
+the whole drawn length. The converse: `tools/bd1_audit.py --only tl1` gives no undrawn metal, and its "no contact drawn"
+holes on x 2565 and x 2742 are diffusion or boxes under the metal. B: the box (2563,4677) is a pass-over (clean shot
+202-207/174-180 at its centre against 152-161/165-169 at the contact (2562,4361); the metal 10-12 px wide); at the end
+(2699,18731) no pad or ring in either metal shot and solid poly in both chip-1 stripped shots; chip 2's greenish patch
+is a stripe x 2696-2706 from y 18702 to y 18732 that starts north of the row, so not hole-shaped (`tools/textmap.py
+--acid`), and the master's end (16250,4353) has none; the eleven stretches in the strip and the three with nothing
+beneath show no pad or hole. C: R1 and RB are each one metal across the joint (`tools/textmap.py`, both chips). D: the
+poly at (2179,3290) ends at y 3276-3280 (ground north of it in both metal shots, blue 75-82 against 43-53 on the poly;
+pink under both neighbouring metals from y 3150 to y 3311); (2380,2506) is a corner with nothing leaving south. E: the
+field gap at y 4649-4664 between edge lines at y 4640-4648 and y 4667-4671 (grey-khaki centre, pink flanks), the same at
+both copies; the stack's east edge within 6 px of the drawing. Four survey views at 1.4x with every trace outlined:
+nothing undrawn in the strip.
+
+Findings: **none that changes a connection.** Two, geometry only, each checked here and confirmed:
+
+1. `P 2582,4702:2680,4722` (the lower unit's first gate row, in the cell `tl1_ub`) ends at about x 2666-2670, not
+   x 2680: bare ground at x 2674-2682 in both metal shots at the master and at the copies y 4104 and y 6057. Confirmed
+   (Logic, "Run 12", last part: the same at all 18 rows the line makes in eight files, `tools/tl1_rowend.py`). **Fixed**:
+   `P 2582,4702:2670,4722`.
+2. The copy's contact (2803,3839) is the north part of one long ring whose south part is `tla`'s `C 2805,3887`; both
+   VCC. Confirmed; nothing to change (Logic, "Run 12").
+
+Not checked by the reviewer: the force line's 75 stretches of run 7's kinds (a)-(d) beyond five samples; the copies of
+`tl1_ua` and `tl1_ub` that other files place, apart from `tl5`'s contact in piece C; what makes chip 2's green stripe at
+the force line's end.
+
+The fix changed one row's length, a comment and the notes (commit before it 1c6b1211):
+
+    tools/t.sh tl1 sameconn.py 1c6b1211              ->  connections identical
+    .venv/bin/python tools/sameconn.py 1c6b1211      ->  connections identical
+
+Round 12 (at 1c6b1211): no findings that change a connection.
 
 ## Note (coordinator, from the handoffs of 2026-11-17/18)
 
