@@ -7,8 +7,8 @@ merged, or by `tools/claim.py release` if it is abandoned.
 |---|---|
 | Who | tom-seddon |
 | Claimed | 2027-01-01 22:09 +0000 |
-| Updated | 2027-01-01 23:13 +0000 |
-| Region | 7600-10850 x 5700-8450; 8330-10850 x 4757-5700 |
-| What | R12, R90, R96: the seven ? items of trace/cdp2.txt (the load tie of cdp2_b_hl, piece ga's two ?B and ?M, two ?M on x 8336, the latch cell's ?D) |
+| Updated | 2027-01-02 00:06 +0000 |
+| Region | 7800-8100 x 6800-8330; 7300-8700 x 6800-6900 |
+| What | R54, R55: piece ga's through line (the metal x 7988 south, the legs to the pad (7878,8315)) and the knot of channel 2 west of the slices, with every statement that joins the chain output to the west row |
 | Branch | cdp2 |
 | Status | tracing (part merged 057e644 at 2027-01-02 00:05 +0000) |
