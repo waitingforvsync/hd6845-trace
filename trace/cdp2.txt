@@ -409,7 +409,8 @@ C 9186,7205 s=28x30
 D 9220,7195:9258,7230                # under the gate
 P 9228,7180:9248,7262                # gate; the poly comes in from the left at y 7243-7262
 P 9150,7243:9248,7262
-D 9251,7176:9279,7262                # o2
+D 9251,7176:9279,7245                # o2: ends at the load strip's south edge (run 9, R66: drawn to y 7262 until then; the clean shot
+                                     #   under the bus line's margin is tan to y 7229 and pink, field, from y 7250 at all ten copies)
 D 9251,7170:9305,7194                #   and its arm to the right under m3 (no contact to m3),
 D 9272,7214:9350,7245                # load strip of o2, to the VCC land
 P 9282,7201:9345,7258                # load gate block

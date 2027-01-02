@@ -23,7 +23,7 @@ the most significant of the five compared bits, s7 the least.**
 
 ## Status
 
-State at the end of run 8, 2027-01-02 (159 transistors, 123 nets in `trace/cdp2.txt`; extracts clean; **no `?` item is
+State at the end of run 9, 2027-01-02 (159 transistors, 123 nets in `trace/cdp2.txt`; extracts clean; **no `?` item is
 left in the file**).
 
 - **Traced, nothing open in them**: row A (R11, five latch bits s3..s7), row C (R10, seven latch bits s1..s7),
@@ -70,6 +70,12 @@ left in the file**).
   field on y 6845 under `eofw`'s metal (x 7830-7850), as `busl` run 19 corrected it; the chain output's row y 6888
   begins at x 8672, and nothing lies on y 6888 between the knot (x 8090) and there but the pad (8552,6886) of the chain
   input. No connection changed; the south pad and the line's two horizontal legs are drawn onto their places.
+- **Re-read items R68, R73, R74, R66 and R71** (run 9, 2027-01-02; "Run 9"): every vertical metal west of s3 lies
+  where it is drawn across channel 2's rows, and no metal there is in no file (R68 is done with it); the latch cell's
+  two metal pieces that are on nothing (track b's and track c's) have no arm, pad or contact in any of the twelve
+  copies; the 27 long rows of the file are straight under all 124 rail crossings and of the layer drawn; the free poly
+  ends and strip ends of the two cells are free, with field beyond each. One outline changed: node o2's strip in
+  `cdp2_cmp` ends at y 7245, not y 7262 (ten copies). No connection changed.
 - What it does (believed; the equations are the extraction's, the reading of `cdp2_w7128` is not traced):
   `cdp2_w7272` is high while RA >= R10; `cdp2_w7128`, the line of the comparator of R11 in `cdp1`'s rows D
   and E, is high while RA <= R11; `cdp2_w7092` = their NAND is latched by `ral_stb` (the RA latches' strobe), and
@@ -1191,6 +1197,138 @@ Not read in this run: the rows y 6714 and y 6756 of the knot north of y 6780 (`f
 the blemishes on the rails' metal at (7607,6832), (7745,6890) and (8404,6898) (a dark ring each in chip 2's metal shot
 over pink field in the clean shot; the rails are R6's, run 3).
 
+### Run 9 (2027-01-02): re-read items R68 (west of s3), R73, R74, R66 and R71
+
+Re-reading only: four pieces. **No connection changed**; one outline did (the strip of node o2 in `cdp2_cmp`, 17 px
+shorter: `tools/t.sh cdp2 sameconn.py 8ba90da8` and `.venv/bin/python tools/sameconn.py 8ba90da8`: `connections
+identical`). Three tools are new: `tools/cdp2_r68.py` (every drawn metal that crosses a row, against both metal shots
+there, and the metal nobody draws), `tools/cdp2_ends.py` (the free ends of the poly and diffusion drawn in a window,
+and what is drawn within 16 px of each: places to read, it reads no photo) and `tools/cdp2_cols.py` (one column or row
+of pixels at every copy of a cell). Views in `cache/scratch/cdp2/r9/` (not in git).
+
+**Piece `r68w`: the vertical metals west of s3 where they cross channel 2's rows. All as drawn.**
+
+R68 was left with "the slices west of x 8244". West of s3 there is no row A: what crosses the top of channel 2 there
+are s1's and s2's rails, the thin metals of the left logic and `tc2`'s pieces, which end at y 6400 where this file's,
+`eof`'s and `eofw`'s begin. Read: every metal that any file draws across y 6340-6420 between x 7600 and x 8960.
+
+- `.venv/bin/python tools/cdp2_r68.py 7600 8960 6345 6369 6388 6412` (on the line y 6366, where bare poly is orange,
+  on the line y 6410, and on bare ground above and between them): 20 to 24 drawn metals a row, each with metal's
+  yellow inside its drawn span in at least one chip, and **no yellow in both chips that no file draws**, on all four
+  rows. Neither chip has a run at three places: (8510, 6345), 20 px below that metal's end pad (its ring); (8946, 6345),
+  the south end of s3's free piece of track b, which ends at y 6335 (run 3; the cell draws it to y 6345); (8554, 6412),
+  dim over the line y 6410 (171/151/57 and 184/127/57; run 3 has the bar at y 6419-6430). Where one chip alone fails, a
+  thin metal lies on the poly line, and the clean shot under its centre is the protected salmon of poly under metal
+  (210-224/162-177/110-120), not open poly.
+- `tc2`'s pieces and those that take over from them at y 6400 lie on one x each: x 7600-7620 / 7600-7623, 7652-7670 /
+  7655-7669, 7695-7752 / 7704-7752, 7782-7800 / 7785-7797 (`eof`), 7827-7847 / 7829-7843 (`eofw`), 7913-7931, 8030-8075 /
+  8030-8076, 8206-8248 / 8205-8251.
+- The whole channel, `cdp2_r68.py 7600 8760 6434 6456 6477 6499 6521 6543 6564 6586 6607 6629 6651 6673 6694 6716 6737
+  6759 6781 6803 6824 6846 6867 6890` (on each of the other eleven lines and between them): no undrawn metal (the one
+  run it prints, x 8550-8557 at y 6890, is the contact pad (8552,6886) on which the metal x 8554 ends); neither chip has
+  a run at (8290, 6607) and (8554, 6629) of this file's, at `cdp3`'s (8335, 6694), its end pad, and (8161, 6737 and
+  6803), and at `eof`'s pad (8727,6717).
+- Views `r68_7590.png`, `r68_8040.png`, `r68_8490.png` (2.8x; both metal shots and the clean shot, every file's trace
+  outlined; x 7590-8950, y 6322-6432): each metal's body lies between its outlines in both chips; the line y 6366 is open
+  poly in the gaps without metal (x 7935-8030, 8130-8200, 8650-8715, 8740-8770); `tc2`'s metal x 7879 ends on its pad on
+  the line at (7879,6369).
+
+This file's metals there: x 8290 (piece `wn`), s2's VSS rail x 8400, x 8510, x 8554 (piece `cin`), s2's VCC rail x 8620,
+s1's rails x 8053 and 8228 (from y 6395), and x 7611, 7662, 7728, 7922 of the left logic. With `cdp3`'s reading of s3-s7
+(2026-12-17) **R68 is done**.
+
+**Piece `r73`: the latch cell's two metal pieces that are on nothing. As drawn in all twelve copies.**
+
+R73 asks of a metal drawn "dead" or in pieces through repeated rows: does one row have the arm or contact the others
+lack? The cell `cdp2_lat` has two such metals: track b's piece (`M 9336,6075 y6345`) and track c's (`M 9509,6084
+y6338`). As drawn, track b's is a free piece in row A's s3 (`cdp2_a_s3_mfloat`) and in row C's s2..s7
+(`cdp2_c_s#_bfloat`), the through track in row A's s4..s7, and `cdp3`'s through line in row C's s1; track c's is a free
+piece in row A's s3..s7 and row C's s2..s7 (`cdp2_c_s#_mfloat`), and `tc2_sr_s`'s metal in row C's s1.
+
+- Flanks: `.venv/bin/python tools/eof_marm.py v X Y0 Y1 --w 20` on all 24 (track b: x 9336 + dx, y 6090-6330 in row A
+  and y 7566-7806 in row C; track c: x 9509 + dx, y 6100-6325 and y 7576-7801): no flank without an edge line at any.
+  The dark bars stand at the same place of the cell in every copy (track b: y 6101-6114, 6132-6143, 6187-6195,
+  6245-6251, 6300-6305; track c: y 6104-6115, 6131-6141, 6163-6169, 6188-6200, 6249-6255, 6311-6317), none over 17 px.
+- Ends, `.venv/bin/python tools/tl5_tracks.py v X Y0 Y1` ("no metal in both"): track c's south end in row A (x 9119,
+  9509, 9899, 10289, 10679; y 6300-6380): no metal from y 6332-6334 to y 6379 at all five, and the clean shot open
+  ground at y 6351; in row C (y 7776-7860): from y 7807-7809 on at s2..s7, and only bars of 10-12 px at s1 (x 8338: it
+  runs on south, as drawn); its north end in row C (y 7500-7580): no metal to y 7556-7568 at s2..s7. Track b's south
+  end in row C: no metal from y 7807-7810 on at s2..s7, bars only at s1 (x 8165: `cdp3`'s line runs on); s3's piece in
+  row A: no metal at y 6051-6084 and from y 6335.
+- Mosaics of the twelve copies, 1.7x: `r73_b_metal.png`, `r73_b_acid1b.png` (x 9306-9366, y 6055-6365 of the master),
+  `r73_c_metal.png`, `r73_c_acid1b.png` (x 9479-9539, y 6060-6360): no ring, pad or arm on either metal in any copy;
+  the copies differ at their ends only, as drawn; the clean shot is the same under all twelve.
+
+**Piece `r74`: the long rows under the rails. Straight, and of the layer drawn.**
+
+`.venv/bin/python tools/rdp3_r74.py --file cdp2 --byrow` (27 rows of 290 px or more, 124 crossings under metal of
+38 px or more; each row placed by its two edge lines in both metal shots at seven columns across the metal):
+
+- Channel 1's lines y 5783, 5826, 5870, 5913, 5956, 6000, 6042 (2 to 12 crossings each): no step, largest offset of any
+  column 1-6 px (the lines are 43 px apart), clean shot red over green by 45-57 (poly; the strips drawn as diffusion
+  17-29).
+- The chain output's line y 6888 (11 crossings): no step (largest 6 px); `cdp2_b_hl`'s diffusion line y 6957 (11): red
+  over green by 18-29, diffusion.
+- The strobes' rows y 6324 (`wr_r11`, five pieces, 10 crossings) and y 7800 (`wr_r10`, seven, 14), and the rows y 6847,
+  7086, 7300, 7344, 7472, 7513 of the left logic: offsets 0-8 px.
+- `rdp3_r74.py --file cdp2` prints the eleven crossings flagged STEP: at each, one column of the seven has no pair of
+  lines in either chip (the column 7 px inside the west edge of a VCC rail, beside the cell's VCC contact, or the
+  column at the end of a cell's piece), and the columns on both sides of it stand at +0 to +2 px. No row leaves its
+  place under a rail. Four crossings are flagged for the layer on the clean shot's blue alone (121-128 against a limit
+  of 121, or 76 at the east end of the diffusion line); their red minus green is the drawn layer's.
+
+Channels 2 and 3 are other files' rows (`bw` read channel 3's, 2026-12-22).
+
+**Piece `ends`: the free ends of the two cells (R66, R71). As drawn, but node o2's strip is 17 px shorter.**
+
+`tools/t.sh cdp2 cdp2_ends.py 9155 6075 9600 6345` (`cdp2_lat`, master s4) and `... 9150 6940 9605 7480` (`cdp2_cmp`)
+list the ends that no box, contact or other shape of the layer takes up: nine and six, and eight gate ends. Most are
+corners the tool does not see as joined, a pad's side, or a gate's end beside its own drain. Read in the photos:
+
+- **`cdp2_lat`: the foot of n2's poly** (`P 9366,6166:9398,6245`) 6 px north of the VCC land, under the VCC rail.
+  `tools/t.sh cdp2 px.py col 9384 6222 6272 2 acid1b,metal1,metal,acid`: salmon (216-218/166-174/110-115) to y 6228, the
+  poly's end line at y 6236-6242 (78/50/45), a lighter band y 6244-6250 (141-171/107-132/97-122: blue 10-13 under
+  green, where the poly has it 55 under), the land's own line at y 6252-6256, the land from y 6258. Two lines 15 px
+  apart with ground between; the poly does not reach the land. `.venv/bin/python tools/cdp2_cols.py col 9384 6229 6262 3
+  --off "<the twelve copies>"`: the same at all twelve (line at y 6235-6241, band 153-199/110-141/100-133, line at
+  y 6253). **Free, as drawn.**
+- **`cdp2_cmp`: the south end of node o2's strip** (`D 9251,7176:9279,7262`), between the bus line's metal (x 9238-9254)
+  and m3's (x 9280-9298), 26 px north of the load strip of `ne`. `tools/cdp2_cols.py col 9256 7226 7271 3 --off "-390,0
+  0,0 390,0 780,0 1170,0 -390,-1778 0,-1778 390,-1778 780,-1778 1170,-1778"` (the clean shot under the bus line's
+  margin): tan (187-209/172-186/118-129) to y 7226-7229, the edge at y 7232-7247, then **pink, field**
+  (180-206/92-120/105-129) from y 7250-7253 to y 7271, at all ten copies (five here, five in `cdp1`'s rows). Chip 2's
+  metal shot at x 9266 (`--layers metal`): one edge line at y 7244-7247 in all ten, plain ground to y 7268, then the
+  edge of `ne`'s load gate. View `ends_o2.png` (4.4x, the clean shot and both metal shots). **The strip ends at
+  y 7245**, level with the south edge of o2's load strip, and nothing lies between it and `ne`'s load but field. Drawn
+  17 px long since the first run; now `D 9251,7176:9279,7245`. A free end either way.
+- **`cdp2_cmp`: the tops of the c gate and the q gate of net y** (`P 9456,7318:9477,7432`, `P 9543,7316:9563,7397`),
+  16-18 px south of net y's own diffusion (y 7285-7300). `tools/cdp2_cols.py col 9553 7284 7335 3 --layers
+  acid1b,metal,metal1,acid` (under the next slice's VSS rail): tan at y 7287-7293, the edge, pink field
+  (191-194/95-121/109-128) at y 7305-7314, poly from y 7317. `... col 9466 ...` (in the open): tan to y 7293, the edge,
+  khaki (107-146/101-151/62-100) at y 7308-7314 with bare ground in chip 2's metal shot (141/130/73) and red equal to
+  green in its stripped shot (139/134/80), poly from y 7320. **Free ends with field beyond, as drawn.**
+- The hold device's strip of `cdp2_lat` has no free end (both its ends read at the twelve copies in run 7).
+
+Five ends outside the cells that the tool lists with a diffusion or a box within 14 px (`cdp2_ends.py 7640 6900 8760
+7480` and `8330 4757 9075 5800`), by `tools/t.sh cdp2 px.py row Y X0 X1 3 acid1b,metal,metal1,acid`:
+
+- the west ends of the two series gates' upper rows (x 8350; rows 7128 and 7300, x 8300-8372), 13 px east of the L of
+  diffusion of each load's tie: tan under the thin metal x 8336 to x 8333, its edge at x 8336-8339, pink field at
+  x 8342-8348 (181-192/110-129/97-124; chip 2's metal shot bare ground at x 8342, 169-175/138-159/85-91), the row's
+  end line at x 8348, orange poly from x 8351 in both metal shots. Free, as drawn.
+- the west end of `cdp2_b_hl`'s land (x 8705; row 6955, x 8664-8716), beside the chain output's poly column
+  (x 8672-8692): the column's poly at x 8682-8694 in chip 2's two shots, its east line at x 8697-8700, green in the
+  clean shot at x 8700-8703 (91/133/60), the land's own line at x 8706-8709; ground west of the column. Two nets, as
+  drawn; the band is 6 px, so this stands on the two separate lines and the clean shot's green, not on its width.
+- in the latch `s0l`: the west end of the gate row y 5489 (x 8376; row 5489, x 8340-8392), 8 px east of the hold
+  device's strip (x 8349-8368): the strip plain at x 8352-8364 with no poly on it in any shot, its east line at
+  x 8367-8370, a khaki sliver at x 8373-8379 in the clean shot (131/123/67), poly from x 8379-8382. The row does not
+  cross the strip. And the west end of the row y 5659 (x 8386), 14 px east of the box (8342-8371, 5645-5674): the box's
+  line at x 8367-8373, ground at x 8376-8382 in both metal shots (119-131/89-130/46-71) and green-khaki in the clean
+  shot, the poly's end line at x 8385. Free, as drawn.
+
+Not read in this run: the other ends that `cdp2_ends.py` lists outside the two cells (Not done).
+
 ## Ports
 
 | Name | Layer | Where it crosses | Direction | What |
@@ -1303,17 +1441,26 @@ Run of 2026-11-20:
 Nothing is undrawn in x 7600-10850, y 5700-8040 (`tools/undrawn.py`, 2026-12-17); `cdp1`'s rows D and E are drawn by
 `trace/cdp1.txt`. No `?` item is left in `trace/cdp2.txt` (run 7). What is left is re-reading.
 
-- **Next**: R68 (the tracks west of x 8244 where they cross channel 2's rows, y 6340-6400), then the array items that
-  name `cdp1`-`cdp4`: R66, R71, R73, R74 (channel 1's poly lines under the rails), R81, R103; R28 and R33 name the file
-  too. `tools/brief.py cdp2` prints each item's row.
+- **Next**: R81 (this file's ties that were made firm on the width of a dark band: `tools/cdp1_ring.py`,
+  `tools/tr1_band.py`; method `tools/tr1_r81.py`), R103 (the first and last copy of each row of cells: row A's s3 and
+  s7, row C's s1 and s7, rows B's s3 and s7), then R28 and R33, which name the file too. `tools/brief.py cdp2` prints
+  each item's row.
+- **R66 and R71 outside the two cells**: `tools/t.sh cdp2 cdp2_ends.py 7640 6900 8760 7480` (the logic left of rows B)
+  and `... 8330 4757 9075 5800` (the latch `s0l` and the load `hl`) list 27 free ends; run 9 read the five with a
+  diffusion or a box of another net within 14 px beyond the end ("Run 9", piece `ends`). Not read: the pass gate's foot
+  in `s0l` with node a's diffusion round it ((8412-8427, 5388); `px.py col 8420 5350 5420` was not conclusive by itself:
+  it wants a view), the pad (8499-8541, 5467-5505) 9 px west of node n's strip, the two load plates against their VCC
+  boxes ((8187,7110), (8608,5401)), the ends of the line `D 8799,5168:9040,5184` of piece `hl`.
 - **Done for this file**: R6 (run 3), R22 (runs 4 and 5), R11 and R101 (run 6; R11 with `eof`'s two contacts in this
-  region), R12, R90 and R96 (run 7), R54 and R55 (run 8).
+  region), R12, R90 and R96 (run 7), R54 and R55 (run 8), R68, R73, R74 and the cells of R66 and R71 (run 9).
 - Sizes R22 did not read: the comparator's and the left logic's loads; the hold devices; the north edge of the land under
   the two pull-downs of net y in `cdp2_cmp` (drawn y 7322-7324, the lines across the two gates stand at y 7329-7331: 41 and
-  43 drawn, 37 and 40 between the lines).
+  43 drawn, 37 and 40 between the lines). The cell draws its pieces of tracks b and c 6-10 px past their south ends
+  (to y 6345 and 6338; the metals end at y 6332-6335).
 - The implant of the hold device (depletion, gate at VSS) is believed, not seen (Logic, row A).
 - The strobes `wr_r10`, `wr_r11` east of x 10895 are `wrs`'s; channels 2 and 3 are drawn by `busl`, `amrw`, `slbus`,
   `fld`, `eof`, `bw`; row D is `cdp3`'s row A (R14).
+
 
 ## Review
 
